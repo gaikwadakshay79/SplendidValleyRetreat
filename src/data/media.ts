@@ -24,52 +24,6 @@ export const mediaLibrary: Record<MediaKey, MediaItem> = {
   'dorm-beds': { alt: 'Design view inside a dormitory: upholstered beds, bedside table and curtained windows', placeholder: false },
   'dorm-inside': { alt: 'Cutaway design view of both dormitories with beds, sitting areas and bathrooms', placeholder: false },
   duplex: { alt: 'The two tiled duplex roofs above the forest, with the treehouse beyond', position: '50% 100%', placeholder: false },
-  'food-welcome-drink': {
-    alt: 'A glass of green mint lemonade with a mint sprig',
-    placeholder: true,
-    credit: {
-      author: 'Evening42',
-      licence: 'CC BY-SA 4.0',
-      source: 'https://commons.wikimedia.org/wiki/File:Homemade_Mint_Lemonade,Bangladesh.jpg',
-    },
-  },
-  'food-evening-snacks': {
-    alt: 'Crisp kanda bhaji on a steel plate with red chutney',
-    placeholder: true,
-    credit: {
-      author: 'Adityakerkar',
-      licence: 'CC BY-SA 4.0',
-      source: 'https://commons.wikimedia.org/wiki/File:Kanda_Bhaji.JPG',
-    },
-  },
-  'food-barbecue': {
-    alt: 'Paneer and pepper skewers on a grill',
-    placeholder: true,
-    credit: {
-      author: 'Namitakhaire',
-      licence: 'CC BY-SA 4.0',
-      source: 'https://commons.wikimedia.org/wiki/File:Paneer_Tikka_Kabab.JPG',
-    },
-  },
-  'food-dinner': {
-    alt: 'A Maharashtrian thali with chapati, papad, vegetables and curries',
-    placeholder: true,
-    credit: {
-      author: 'Advaitj11',
-      licence: 'CC BY-SA 4.0',
-      source: 'https://commons.wikimedia.org/wiki/File:Maharashtrian_Thali_2.JPG',
-    },
-  },
-  'food-breakfast': {
-    alt: 'A plate of kanda pohe',
-    position: '50% 85%',
-    placeholder: true,
-    credit: {
-      author: 'JayanandS',
-      licence: 'CC BY-SA 4.0',
-      source: 'https://commons.wikimedia.org/wiki/File:Kanda_Pohe.jpg',
-    },
-  },
   'room-standin': {
     alt: 'A bright hotel room with a double bed and timber floor',
     placeholder: true,

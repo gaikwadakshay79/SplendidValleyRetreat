@@ -61,7 +61,6 @@ export interface PackageItem {
   line: string;
   tag?: 'Limited' | 'Unlimited';
   icon: PackageIcon;
-  image: MediaKey;
   /** The dinner choice: one of these per guest. */
   options?: Thali[];
 }
@@ -121,6 +120,7 @@ export interface Contact {
 export interface BookingPayload {
   name: string;
   phone: string;
+  email?: string;
   room: string;
   guests: number;
   /** Dates as shown to the retreat, for example "12 Dec 2026". */
@@ -130,9 +130,8 @@ export interface BookingPayload {
 }
 
 export interface BookingResult {
-  channel: 'api' | 'whatsapp';
-  /** The WhatsApp link, when that is the channel. */
-  href?: string;
+  /** `sent`: a service accepted the enquiry. `whatsapp`: the guest still has to send it there. */
+  channel: 'sent' | 'whatsapp';
 }
 
 export interface NavItem {

@@ -71,56 +71,6 @@
       2400
     ]
   },
-  "food-barbecue": {
-    "width": 1920,
-    "height": 1280,
-    "widths": [
-      480,
-      800,
-      1200,
-      1600
-    ]
-  },
-  "food-breakfast": {
-    "width": 1920,
-    "height": 1424,
-    "widths": [
-      480,
-      800,
-      1200,
-      1600
-    ]
-  },
-  "food-dinner": {
-    "width": 1920,
-    "height": 1440,
-    "widths": [
-      480,
-      800,
-      1200,
-      1600
-    ]
-  },
-  "food-evening-snacks": {
-    "width": 1920,
-    "height": 1226,
-    "widths": [
-      480,
-      800,
-      1200,
-      1600
-    ]
-  },
-  "food-welcome-drink": {
-    "width": 1920,
-    "height": 1255,
-    "widths": [
-      480,
-      800,
-      1200,
-      1600
-    ]
-  },
   "gardens": {
     "width": 2636,
     "height": 1664,

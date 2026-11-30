@@ -39,7 +39,6 @@ export const pageSeo = {
     description:
       'The stay package from welcome drink and barbecue to unlimited thali dinner and breakfast, plus a veg and non-veg Maharashtrian menu with prices.',
     crumb: 'Food',
-    image: 'food-dinner',
   },
   amenities: {
     path: '/amenities',

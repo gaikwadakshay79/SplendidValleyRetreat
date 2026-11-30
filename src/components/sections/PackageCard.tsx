@@ -1,6 +1,5 @@
 import { Coffee, ConciergeBell, CupSoda, Flame, Sunrise, type LucideIcon } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import { Picture } from '@/components/common/Picture';
 import { Reveal } from '@/components/motion/Reveal';
 import { usePackage } from '@/hooks/useContent';
 import type { PackageIcon } from '@/types';
@@ -14,7 +13,7 @@ const icons: Record<PackageIcon, LucideIcon> = {
   breakfast: Sunrise,
 };
 
-/** The poster's "Included in package" list, printed on cream. */
+/** The poster's "Included in package" list: the offer on green, the five servings on cream. */
 export function PackageCard() {
   const { data: items, isError, refetch } = usePackage();
   if (isError) return <LoadError what="The package" retry={() => void refetch()} />;
@@ -22,10 +21,18 @@ export function PackageCard() {
   return (
     <Reveal className="card-print">
       <div className="card-print__head">
-        <h2 id="package-title">Included in package</h2>
-        <p className="text-md font-normal">Five servings, from your arrival to the next morning.</p>
+        <div>
+          <h2 id="package-title">Included in package</h2>
+          <p className="mt-sm text-md">Five servings, from your arrival to the next morning.</p>
+        </div>
+        <div className="flex flex-col items-start gap-md">
+          <p className="text-sm">Ask for the package rate when you book.</p>
+          <Link to="/contact" className="btn">
+            Book your stay
+          </Link>
+        </div>
       </div>
-      <ol>
+      <ol className="card-print__list">
         {items?.map((item, index) => {
           const Icon = icons[item.icon];
           return (
@@ -33,10 +40,7 @@ export function PackageCard() {
               <span className="serving__no" aria-hidden="true">
                 {String(index + 1).padStart(2, '0')}
               </span>
-              <span className="serving__icon" aria-hidden="true">
-                <Icon size={28} strokeWidth={1.25} />
-              </span>
-              <div className="serving__copy">
+              <div className="min-w-0">
                 <div className="serving__title">
                   <h3>{item.title}</h3>
                   {item.tag ? <span className="serving__tag">{item.tag}</span> : null}
@@ -53,25 +57,11 @@ export function PackageCard() {
                   </dl>
                 ) : null}
               </div>
-              <figure className="serving__pic" data-slot={item.image}>
-                <Picture media={item.image} sizes="(min-width: 60rem) 340px, 100vw" />
-              </figure>
+              <Icon className="serving__icon" size={24} strokeWidth={1.25} aria-hidden="true" />
             </li>
           );
         })}
       </ol>
-      <div className="card-print__foot">
-        <p className="text-md">
-          Ask for the package rate when you book. Pictures are stand-ins,{' '}
-          <Link to="/credits" className="underline">
-            credited here
-          </Link>
-          .
-        </p>
-        <Link to="/contact" className="btn">
-          Book your stay
-        </Link>
-      </div>
     </Reveal>
   );
 }

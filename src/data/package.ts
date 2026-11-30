@@ -7,14 +7,12 @@ export const packageItems: PackageItem[] = [
     title: 'Welcome drink',
     line: 'A refreshing start to your happy stay.',
     icon: 'drink',
-    image: 'food-welcome-drink',
   },
   {
     id: 'evening-snacks',
     title: 'Evening tea and snacks',
     line: 'Tea with kanda bhaji, batata bhaji and batata wada.',
     icon: 'tea',
-    image: 'food-evening-snacks',
   },
   {
     id: 'barbecue',
@@ -22,7 +20,6 @@ export const packageItems: PackageItem[] = [
     line: 'Paneer tikka or chicken tikka.',
     tag: 'Limited',
     icon: 'grill',
-    image: 'food-barbecue',
   },
   {
     id: 'dinner',
@@ -30,7 +27,6 @@ export const packageItems: PackageItem[] = [
     line: 'A veg thali or a chicken thali.',
     tag: 'Unlimited',
     icon: 'dinner',
-    image: 'food-dinner',
     options: [
       {
         name: 'Veg thali',
@@ -47,6 +43,5 @@ export const packageItems: PackageItem[] = [
     title: 'Breakfast',
     line: 'Pohe, upma or idli chutney, with tea or coffee.',
     icon: 'breakfast',
-    image: 'food-breakfast',
   },
 ];

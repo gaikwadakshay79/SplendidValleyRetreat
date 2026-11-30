@@ -15,8 +15,14 @@ export const siteConfig = {
 /** The main reservations contact. */
 export const mainContact: Contact = people[0];
 
-/** The booking endpoint of a future API. When set, it is used instead of WhatsApp. */
+/** The booking endpoint of a future API. When set, it is used instead of Web3Forms. */
 export const bookingEndpoint: string = import.meta.env.VITE_CONTACT_ENDPOINT ?? '';
+
+/**
+ * Web3Forms access key: enquiries are emailed to the inbox it belongs to.
+ * Web3Forms designs this key to be public, so it is safe in client-side code.
+ */
+export const web3formsKey: string = '657c1eb1-cfbb-4a74-9da0-748dcac66bcd';
 
 export function whatsappHref(phone: string, text?: string): string {
   return `https://wa.me/${phone.replace(/\D/g, '')}${text ? `?text=${encodeURIComponent(text)}` : ''}`;

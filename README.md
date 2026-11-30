@@ -25,11 +25,11 @@ The website of Splendid Valley Retreat (SVR), Wadghar, Panshet. A static site on
 
 ## Pictures
 
-Save a file over `media/originals/<key>.jpg` and run `npm run media`. Entries with `placeholder: true` in `src/data/media.ts` (the food pictures and the deluxe room) are licensed stand-ins from Wikimedia Commons, credited on `/credits`. When you replace one, set `placeholder: false` and delete its `credit`. To add room photographs, add the file, describe it in `src/data/media.ts`, list its key in the room's `images` and set `pictureKind` in `src/data/rooms.ts`.
+Save a file over `media/originals/<key>.jpg` and run `npm run media`. Entries with `placeholder: true` in `src/data/media.ts` (the deluxe room) are licensed stand-ins from Wikimedia Commons, credited on `/credits`. When you replace one, set `placeholder: false` and delete its `credit`. To add room photographs, add the file, describe it in `src/data/media.ts`, list its key in the room's `images` and set `pictureKind` in `src/data/rooms.ts`.
 
 ## Booking form
 
-With no settings it opens WhatsApp to the first contact with the enquiry written out. Set `VITE_CONTACT_ENDPOINT` to post it as JSON instead. All settings are in `.env.example`.
+Enquiries are emailed through [Web3Forms](https://web3forms.com) to the inbox of the access key `web3formsKey` in `src/config/site.ts`. The key is public by design. After sending, and if sending fails, the guest is also offered WhatsApp to the first contact with the enquiry written out. Set `VITE_CONTACT_ENDPOINT` to post enquiries there as JSON instead. With neither, the form opens WhatsApp. All of it is in `src/lib/api/booking.ts`.
 
 ## 360° views and the hero
 

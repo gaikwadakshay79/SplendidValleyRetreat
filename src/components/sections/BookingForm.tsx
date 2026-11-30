@@ -1,8 +1,10 @@
 import { App, DatePicker, Form, Input, InputNumber, Select } from 'antd';
 import dayjs, { type Dayjs } from 'dayjs';
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { mainContact, siteConfig } from '@/config/site';
 import { useRooms, useSubmitBooking } from '@/hooks/useContent';
+import { bookingWhatsApp } from '@/lib/api/booking';
+import type { BookingPayload } from '@/types';
 
 interface BookingFormProps {
   /** Room id from the page address (?room=hill-view-suite). */
@@ -12,6 +14,7 @@ interface BookingFormProps {
 interface FormValues {
   name: string;
   phone: string;
+  email?: string;
   room: string;
   guests: number;
   checkIn: Dayjs;
@@ -19,15 +22,15 @@ interface FormValues {
   message?: string;
 }
 
-type Status = { tone: 'neutral' | 'error'; text: string; href?: string } | null;
+type Status = { tone: 'neutral' | 'error'; text: string; link?: { href: string; label: string } } | null;
 
 const ANY_ROOM = 'any';
 const SHOWN = 'D MMM YYYY';
 
 /**
  * The booking enquiry, on Ant Design's Form. Where it goes is decided in
- * src/lib/api/booking.ts. It never claims a message was sent unless an endpoint
- * accepted it: with WhatsApp it says the guest still has to press send.
+ * src/lib/api/booking.ts. It never claims an enquiry was sent unless a service
+ * accepted it, and WhatsApp stays open to the guest either way.
  */
 export function BookingForm({ initialRoom }: BookingFormProps) {
   const [form] = Form.useForm<FormValues>();
@@ -36,6 +39,8 @@ export function BookingForm({ initialRoom }: BookingFormProps) {
   const { data: rooms } = useRooms();
   const submit = useSubmitBooking();
   const [status, setStatus] = useState<Status>(null);
+  /** A box people never see. Spam bots tick it, and their enquiry is dropped. */
+  const botcheck = useRef<HTMLInputElement>(null);
 
   const options = [
     ...(rooms ?? []).map((room) => ({ value: room.id, label: room.name })),
@@ -45,39 +50,47 @@ export function BookingForm({ initialRoom }: BookingFormProps) {
 
   const onFinish = (values: FormValues) => {
     setStatus(null);
-    submit.mutate(
-      {
-        name: values.name.trim(),
-        phone: values.phone.trim(),
-        room: options.find((option) => option.value === values.room)?.label ?? 'Not sure yet',
-        guests: values.guests,
-        checkIn: values.checkIn.format(SHOWN),
-        checkOut: values.checkOut.format(SHOWN),
-        message: values.message?.trim() || undefined,
+    const sent = `Your enquiry is in. ${mainContact.name} will call or message you.`;
+    if (botcheck.current?.checked) {
+      form.resetFields();
+      setStatus({ tone: 'neutral', text: sent });
+      return;
+    }
+    const payload: BookingPayload = {
+      name: values.name.trim(),
+      phone: values.phone.trim(),
+      email: values.email?.trim() || undefined,
+      room: options.find((option) => option.value === values.room)?.label ?? 'Not sure yet',
+      guests: values.guests,
+      checkIn: values.checkIn.format(SHOWN),
+      checkOut: values.checkOut.format(SHOWN),
+      message: values.message?.trim() || undefined,
+    };
+    const href = bookingWhatsApp(payload);
+
+    submit.mutate(payload, {
+      onSuccess: (result) => {
+        if (result.channel === 'sent') {
+          form.resetFields();
+          setStatus({ tone: 'neutral', text: sent, link: { href, label: 'Message us on WhatsApp too' } });
+          notification.success({ message: 'Your enquiry is in', description: `${mainContact.name} will call or message you.` });
+          return;
+        }
+        window.open(href, '_blank', 'noopener');
+        setStatus({
+          tone: 'neutral',
+          text: `WhatsApp opens with your enquiry written to ${mainContact.name}. Press send there to deliver it.`,
+          link: { href, label: 'Open WhatsApp again' },
+        });
       },
-      {
-        onSuccess: (result) => {
-          if (result.channel === 'api') {
-            form.resetFields();
-            setStatus({ tone: 'neutral', text: 'Your enquiry is in. We will call or message you.' });
-            notification.success({ message: 'Your enquiry is in', description: 'We will call or message you.' });
-            return;
-          }
-          if (result.href) window.open(result.href, '_blank', 'noopener');
-          setStatus({
-            tone: 'neutral',
-            text: `WhatsApp opens with your enquiry written to ${mainContact.name}. Press send there to deliver it.`,
-            href: result.href,
-          });
-        },
-        onError: (error) => {
-          setStatus({
-            tone: 'error',
-            text: `The enquiry was not sent. ${error.message} Your entries are still here, or call ${mainContact.phone}.`,
-          });
-        },
+      onError: (error) => {
+        setStatus({
+          tone: 'error',
+          text: `The enquiry was not sent. ${error.message} Your entries are still here. Try again, call ${mainContact.phone}, or`,
+          link: { href, label: 'send it on WhatsApp' },
+        });
       },
-    );
+    });
   };
 
   return (
@@ -140,9 +153,18 @@ export function BookingForm({ initialRoom }: BookingFormProps) {
           <InputNumber min={1} max={60} precision={0} />
         </Form.Item>
       </div>
+      <Form.Item
+        name="email"
+        label="Email"
+        rules={[{ type: 'email', message: 'That address looks incomplete. Write it as name@example.com.' }]}
+      >
+        <Input type="email" inputMode="email" autoComplete="email" maxLength={160} />
+      </Form.Item>
       <Form.Item name="message" label="Anything we should know">
         <Input.TextArea rows={4} maxLength={1000} placeholder="Veg or chicken thali, arrival time, an occasion" />
       </Form.Item>
+
+      <input ref={botcheck} type="checkbox" name="botcheck" className="visually-hidden" tabIndex={-1} aria-hidden="true" />
 
       <div className="mt-lg flex flex-col items-start gap-md">
         <button type="submit" className="btn" disabled={submit.isPending} aria-busy={submit.isPending}>
@@ -150,9 +172,9 @@ export function BookingForm({ initialRoom }: BookingFormProps) {
         </button>
         <p className={`min-h-[1lh] text-sm ${status?.tone === 'error' ? 'text-error' : 'text-ink-2'}`} role="status" aria-live="polite">
           {status?.text}{' '}
-          {status?.href ? (
-            <a className="link" href={status.href} target="_blank" rel="noreferrer">
-              Open WhatsApp again
+          {status?.link ? (
+            <a className="link" href={status.link.href} target="_blank" rel="noreferrer">
+              {status.link.label}
             </a>
           ) : null}
         </p>
