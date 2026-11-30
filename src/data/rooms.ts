@@ -1,0 +1,86 @@
+import type { Room } from '@/types';
+
+/**
+ * Sizes come from the SpacePlanner drawings (Small_Cottage, Mirrored_Cottage_Pair,
+ * Dormitories_v7_Reference_Veranda). The duplex has no drawing yet. The deluxe
+ * room's area and price are the previous site's Standard Deluxe.
+ */
+export const rooms: Room[] = [
+  {
+    id: 'small-cottage',
+    name: 'Small Cottage',
+    summary: 'A glass-fronted A-frame for two, with a verandah over the valley.',
+    units: 2,
+    guests: 2,
+    size: '8 × 16 ft',
+    sizes: [
+      { part: 'Room', value: '8 × 11 ft' },
+      { part: 'Bathroom', value: '8 × 5 ft' },
+      { part: 'Shared verandah', value: '20 × 5 ft' },
+    ],
+    features: ['A-frame roof', 'glass front', 'raised on a platform'],
+    images: ['small-cottage'],
+    pictureKind: 'photo',
+  },
+  {
+    id: 'cottage',
+    name: 'Cottage',
+    summary: 'A pitched-roof cottage on stilts, with its own tea deck.',
+    units: 2,
+    guests: 2,
+    extra: '1',
+    size: '10 × 12 ft',
+    sizes: [
+      { part: 'Room', value: '10 × 12 ft' },
+      { part: 'Bathroom', value: '5 × 8 ft' },
+      { part: 'Tea deck', value: '10 × 6 ft' },
+    ],
+    features: ['Double bed', 'air conditioning', 'private tea deck'],
+    images: ['cottage', 'cottage-inside'],
+    pictureKind: 'design',
+  },
+  {
+    id: 'dormitory',
+    name: 'Dormitory',
+    summary: 'One big room for a group, with a sitting area and a deep verandah.',
+    units: 2,
+    guests: 6,
+    extra: '5 to 6',
+    size: '20 × 24 ft',
+    sizes: [
+      { part: 'Dormitory', value: '20 × 24 ft' },
+      { part: 'Bathroom', value: '5 × 8 ft' },
+      { part: 'Verandah', value: '20 × 8 ft' },
+    ],
+    features: ['Two queen beds and a double', 'air conditioning', 'TV and sitting area', 'wardrobe'],
+    images: ['dorm', 'dorm-beds', 'dorm-inside'],
+    pictureKind: 'design',
+  },
+  {
+    id: 'duplex',
+    name: 'Duplex',
+    summary: 'Two floors under a tiled roof, with a private pool inside.',
+    units: 2,
+    guests: 2,
+    extra: '2',
+    size: '',
+    sizes: [],
+    features: ['Internal pool', 'two floors'],
+    images: ['duplex'],
+    pictureKind: 'building',
+  },
+  {
+    id: 'deluxe-room',
+    name: 'Deluxe Room',
+    summary: 'A room for two, with space for one more.',
+    units: 2,
+    guests: 2,
+    extra: '1',
+    size: 'About 430 sq ft',
+    sizes: [],
+    features: ['Wi-Fi'],
+    price: 2500,
+    images: ['room-standin'],
+    pictureKind: 'stand-in',
+  },
+];

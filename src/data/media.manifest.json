@@ -1,0 +1,237 @@
+{
+  "cafe-treehouse": {
+    "width": 3124,
+    "height": 2343,
+    "widths": [
+      480,
+      800,
+      1200,
+      1600,
+      2400
+    ]
+  },
+  "cottage-inside": {
+    "width": 1600,
+    "height": 1068,
+    "widths": [
+      480,
+      800,
+      1200,
+      1600
+    ]
+  },
+  "cottage": {
+    "width": 1600,
+    "height": 1068,
+    "widths": [
+      480,
+      800,
+      1200,
+      1600
+    ]
+  },
+  "dorm-beds": {
+    "width": 1654,
+    "height": 1027,
+    "widths": [
+      480,
+      800,
+      1200,
+      1600
+    ]
+  },
+  "dorm-inside": {
+    "width": 1716,
+    "height": 1144,
+    "widths": [
+      480,
+      800,
+      1200,
+      1600
+    ]
+  },
+  "dorm": {
+    "width": 1716,
+    "height": 1144,
+    "widths": [
+      480,
+      800,
+      1200,
+      1600
+    ]
+  },
+  "duplex": {
+    "width": 3148,
+    "height": 2023,
+    "widths": [
+      480,
+      800,
+      1200,
+      1600,
+      2400
+    ]
+  },
+  "food-barbecue": {
+    "width": 1920,
+    "height": 1280,
+    "widths": [
+      480,
+      800,
+      1200,
+      1600
+    ]
+  },
+  "food-breakfast": {
+    "width": 1920,
+    "height": 1424,
+    "widths": [
+      480,
+      800,
+      1200,
+      1600
+    ]
+  },
+  "food-dinner": {
+    "width": 1920,
+    "height": 1440,
+    "widths": [
+      480,
+      800,
+      1200,
+      1600
+    ]
+  },
+  "food-evening-snacks": {
+    "width": 1920,
+    "height": 1226,
+    "widths": [
+      480,
+      800,
+      1200,
+      1600
+    ]
+  },
+  "food-misal": {
+    "width": 1920,
+    "height": 1280,
+    "widths": [
+      480,
+      800,
+      1200,
+      1600
+    ]
+  },
+  "food-pithla": {
+    "width": 1920,
+    "height": 1198,
+    "widths": [
+      480,
+      800,
+      1200,
+      1600
+    ]
+  },
+  "food-tea": {
+    "width": 1920,
+    "height": 1440,
+    "widths": [
+      480,
+      800,
+      1200,
+      1600
+    ]
+  },
+  "food-welcome-drink": {
+    "width": 1920,
+    "height": 1255,
+    "widths": [
+      480,
+      800,
+      1200,
+      1600
+    ]
+  },
+  "gardens": {
+    "width": 2636,
+    "height": 1664,
+    "widths": [
+      480,
+      800,
+      1200,
+      1600,
+      2400
+    ]
+  },
+  "hills": {
+    "width": 2560,
+    "height": 1536,
+    "widths": [
+      480,
+      800,
+      1200,
+      1600,
+      2400
+    ]
+  },
+  "ridge": {
+    "width": 4096,
+    "height": 2176,
+    "widths": [
+      480,
+      800,
+      1200,
+      1600,
+      2400
+    ]
+  },
+  "roof-terrace": {
+    "width": 1716,
+    "height": 1285,
+    "widths": [
+      480,
+      800,
+      1200,
+      1600
+    ]
+  },
+  "room-standin": {
+    "width": 1920,
+    "height": 1280,
+    "widths": [
+      480,
+      800,
+      1200,
+      1600
+    ]
+  },
+  "small-cottage": {
+    "width": 1562,
+    "height": 1042,
+    "widths": [
+      480,
+      800,
+      1200
+    ]
+  },
+  "treehouse": {
+    "width": 2304,
+    "height": 2304,
+    "widths": [
+      480,
+      800,
+      1200,
+      1600
+    ]
+  },
+  "valley": {
+    "width": 4096,
+    "height": 2688,
+    "widths": [
+      480,
+      800,
+      1200,
+      1600,
+      2400
+    ]
+  }
+}
