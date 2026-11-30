@@ -5,7 +5,7 @@ import { CtaClose } from '@/components/sections/CtaClose';
 import { MenuBoard } from '@/components/sections/MenuBoard';
 import { PackageCard } from '@/components/sections/PackageCard';
 import { RoomCards } from '@/components/sections/RoomCards';
-import { ValleyCloud } from '@/components/three-d/ValleyCloud';
+import { ViewCloud } from '@/components/three-d/ViewCloud';
 import { siteConfig } from '@/config/site';
 import { pageSeo } from '@/data/seo';
 import { useRooms } from '@/hooks/useContent';
@@ -33,15 +33,15 @@ export function Component() {
             </div>
             <dl className="enter ticks facts">
               <div>
-                <dt>Stays</dt>
+                <dt>Rooms</dt>
                 <dd className="num">
-                  {stays} <span className="u">in all</span>
+                  {stays} <span className="u">in total</span>
                 </dd>
               </div>
               <div>
-                <dt>To choose from</dt>
+                <dt>Room types</dt>
                 <dd className="num">
-                  {rooms?.length} <span className="u">types</span>
+                  {rooms?.length} <span className="u">kinds</span>
                 </dd>
               </div>
               <div>
@@ -53,7 +53,7 @@ export function Component() {
             </dl>
           </div>
         </div>
-        <ValleyCloud callout={{ label: 'Small cottage', figure: '8 × 16', unit: 'ft' }} />
+        <ViewCloud callout={{ label: 'Small cottage', figure: '8 × 16', unit: 'ft' }} />
       </section>
 
       <section id="package" className="section" aria-labelledby="package-title">

@@ -61,7 +61,7 @@ export function useSeo({ title, description, path, image, type = 'website', noin
 
     document.title = fullTitle;
     upsertMeta('name', 'description', description);
-    upsertMeta('name', 'robots', noindex ? 'noindex' : null);
+    upsertMeta('name', 'robots', noindex || import.meta.env.VITE_NOINDEX === 'true' ? 'noindex' : null);
     upsertLink('canonical', noindex ? null : url);
     upsertMeta('property', 'og:site_name', siteName);
     upsertMeta('property', 'og:type', type);

@@ -3,7 +3,6 @@
   "short_name": "SVR Panshet",
   "description": "A hillside stay in the Panshet forest, near Pune.",
   "lang": "en-IN",
-  "id": "/",
   "start_url": ".",
   "scope": ".",
   "display": "standalone",

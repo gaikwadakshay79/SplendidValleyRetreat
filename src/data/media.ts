@@ -5,7 +5,7 @@ import type { MediaItem, MediaKey } from '@/types';
  * its extension. To replace one, overwrite the original, run `npm run media`,
  * rewrite `alt`, set `placeholder: false` and delete `credit`.
  *
- * Drone photographs are the retreat's own (28 November 2026). Cottage and dorm
+ * Drone photographs are the retreat's own (November 2026). Cottage and dorm
  * pictures are views of the drawings. Entries with `placeholder: true` are
  * licensed stand-ins from Wikimedia Commons, credited on /credits.
  */

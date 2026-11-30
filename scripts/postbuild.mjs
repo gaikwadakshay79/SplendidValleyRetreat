@@ -35,6 +35,10 @@ const manifest = JSON.parse(await fs.readFile(path.join(root, 'src', 'data', 'me
 const env = loadEnv('production', root, 'VITE_');
 const siteUrl = (env.VITE_SITE_URL || business.url).replace(/\/$/, '');
 
+/** The folder the site is served from, without a trailing slash. */
+const base = (env.VITE_BASE_PATH ?? '').replace(/^\/+|\/+$/g, '').replace(/^(?=.)/, '/');
+const previewOnly = env.VITE_NOINDEX === 'true';
+
 const escapeHtml = (value) =>
   String(value).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
@@ -55,7 +59,7 @@ function headFor({ title, description, path: pathname, image, noindex = false, p
   const tags = [
     `<title>${fullTitle}</title>`,
     `<meta name="description" content="${text}" />`,
-    noindex ? '<meta name="robots" content="noindex" />' : '<meta name="robots" content="index, follow, max-image-preview:large" />',
+    noindex || previewOnly ? '<meta name="robots" content="noindex" />' : '<meta name="robots" content="index, follow, max-image-preview:large" />',
     noindex ? null : `<link rel="canonical" href="${escapeHtml(absolute(pathname))}" />`,
     `<meta name="geo.region" content="IN-MH" />`,
     `<meta name="geo.placename" content="${escapeHtml(`${business.address.line}, ${business.address.town}`)}" />`,
@@ -87,7 +91,7 @@ const pages = Object.values(pageSeo);
 function plain(page) {
   const links = pages
     .filter((item) => !item.noindex)
-    .map((item) => `<li><a href="${item.path}">${escapeHtml(item.crumb)}</a></li>`)
+    .map((item) => `<li><a href="${base}${item.path}">${escapeHtml(item.crumb)}</a></li>`)
     .join('');
   return (
     `<noscript>\n      <div class="shell section">\n        <h1>${escapeHtml(formatTitle(page.title))}</h1>\n` +

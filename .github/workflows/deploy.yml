@@ -7,12 +7,16 @@
 # One-time setup on GitHub: Settings > Pages > Build and deployment >
 # Source "Deploy from a branch", Branch "deploy", folder "/ (root)".
 #
-# Optional repository variables (Settings > Secrets and variables > Actions >
-# Variables):
-#   PAGES_CUSTOM_DOMAIN    overrides the live domain, www.svrpanshet.com. The site
-#                          is built for the root of the domain and a CNAME file
-#                          is published with it, so a deploy cannot drop it.
-#   VITE_CONTACT_ENDPOINT  where the contact form posts (see the README).
+# By default the site is built for its GitHub Pages folder,
+# https://agbuilds.online/<repository>/, and kept out of search results, because
+# that address is a preview. To go live on its own domain, set the repository
+# variable PAGES_CUSTOM_DOMAIN (Settings > Secrets and variables > Actions >
+# Variables) to www.svrpanshet.com and push again: the site is then built for the
+# root of that domain, can be indexed, and a CNAME file is published with it.
+#
+# Other optional variables:
+#   PAGES_PREVIEW_HOST     host of the preview, agbuilds.online when not set.
+#   VITE_CONTACT_ENDPOINT  where the booking form posts (see the README).
 #   VITE_API_BASE_URL      a content API, if one is ever used (see the README).
 
 name: Publish to the deploy branch
@@ -33,6 +37,7 @@ concurrency:
 jobs:
   publish:
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     steps:
       - name: Check out main
         uses: actions/checkout@v5
@@ -46,16 +51,23 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      # The site lives at the root of its custom domain.
       - name: Work out the site's address
         env:
-          CUSTOM_DOMAIN: ${{ vars.PAGES_CUSTOM_DOMAIN || 'www.svrpanshet.com' }}
+          CUSTOM_DOMAIN: ${{ vars.PAGES_CUSTOM_DOMAIN }}
+          PREVIEW_HOST: ${{ vars.PAGES_PREVIEW_HOST || 'agbuilds.online' }}
         run: |
-          base="/"
-          url="https://$CUSTOM_DOMAIN"
+          repository="${GITHUB_REPOSITORY#*/}"
+          if [ -n "$CUSTOM_DOMAIN" ]; then
+            base="/"
+            url="https://$CUSTOM_DOMAIN"
+          else
+            base="/$repository/"
+            url="https://$PREVIEW_HOST/$repository"
+            echo "VITE_NOINDEX=true" >> "$GITHUB_ENV"
+          fi
           echo "VITE_BASE_PATH=$base" >> "$GITHUB_ENV"
           echo "VITE_SITE_URL=$url" >> "$GITHUB_ENV"
-          echo "Building for $url (base path $base)"
+          echo "Building for $url (base path $base)" >> "$GITHUB_STEP_SUMMARY"
 
       - name: Lint
         run: npm run lint
@@ -71,15 +83,22 @@ jobs:
       - name: Publish dist to the deploy branch
         working-directory: dist
         env:
-          CUSTOM_DOMAIN: ${{ vars.PAGES_CUSTOM_DOMAIN || 'www.svrpanshet.com' }}
+          CUSTOM_DOMAIN: ${{ vars.PAGES_CUSTOM_DOMAIN }}
           GITHUB_TOKEN: ${{ github.token }}
         run: |
+          test -f index.html && test -f sitemap.xml
           touch .nojekyll
-          echo "$CUSTOM_DOMAIN" > CNAME
+          echo "* -text" > .gitattributes
+          if [ -n "$CUSTOM_DOMAIN" ]; then echo "$CUSTOM_DOMAIN" > CNAME; fi
           git init --quiet --initial-branch=deploy
           git config user.name "github-actions[bot]"
+          git config http.postBuffer 524288000
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add --all
           git commit --quiet --message "Deploy ${GITHUB_SHA::7} from main"
           git push --force "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" deploy
-          echo "Published $(git rev-list --count HEAD) commit to the deploy branch."
+          # Proof that the branch really holds one commit, and this one.
+          git fetch --quiet "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" deploy
+          test "$(git rev-list --count FETCH_HEAD)" = 1
+          test "$(git rev-parse FETCH_HEAD)" = "$(git rev-parse HEAD)"
+          echo "The deploy branch holds 1 commit: $(git log -1 --format=%s)" >> "$GITHUB_STEP_SUMMARY"

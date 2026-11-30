@@ -22,7 +22,7 @@ export function Component() {
 
   return (
     <>
-      <PageHero title="Look around before you come." lead="Three views from the air, taken on 28 November 2026. Drag to turn." />
+      <PageHero title="Look around before you come." lead="Five views from the air, taken in November 2026. Drag to turn." />
       <section className="pb-3xl" aria-label="360° view">
         <div className="shell">
           {isError ? <LoadError what="The 360° view" retry={() => void refetch()} /> : null}

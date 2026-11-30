@@ -31,9 +31,11 @@ Save a file over `media/originals/<key>.jpg` and run `npm run media`. Entries wi
 
 With no settings it opens WhatsApp to the first contact with the enquiry written out. Set `VITE_CONTACT_ENDPOINT` to post it as JSON instead. All settings are in `.env.example`.
 
-## 360° view
+## 360° views and the hero
 
-Three drone spheres, stitched with `scripts/stitch` (see its header; needs Python with opencv-python, numpy, scipy, pillow). Tiles are in `public/tours/svr/`. Empty the list in `src/data/panoramas.ts` to hide it.
+Five scenes exported from OpenPanoStudio are in `public/tours/svr/tiles/`; `data.js` there sets their names, order and opening views. Empty the list in `src/data/panoramas.ts` to hide the viewer. The exports are 8K a face; the 8192 level (folder `5` of each scene) was left out, so the tiles stop at 4096 and total about 140 MB.
+
+The home hero is scene `0-1` bent to its estimated depth for the parallax. `python -I scripts/hero-view.py` rebuilds its picture and depth map in `public/hero/`.
 
 ## Logo and icons
 
@@ -42,3 +44,9 @@ The logo was traced into `src/assets/brand/`: `logo.svg` (whole), `emblem.svg` (
 ## SEO
 
 `npm run build` writes every page's own title, description, canonical address, link preview, structured data and no-JavaScript text into its static HTML, plus `sitemap.xml`, `robots.txt` and `404.html`. The address is `business.url` in `src/data/business.ts`; `VITE_SITE_URL` overrides it. Structured data is in `src/data/schema.ts`. After going live, add the site to Google Search Console and submit `/sitemap.xml`.
+
+## Deployment
+
+Every push to `main` runs `.github/workflows/deploy.yml`: it lints, builds, and replaces the `deploy` branch with one commit holding only the built site. Never commit to `deploy` by hand. In **Settings > Pages**, deploy from branch `deploy`, folder `/ (root)`.
+
+By default it is built for the preview at `https://agbuilds.online/SplendidValleyRetreat/` and kept out of search results. To go live, set the repository variable `PAGES_CUSTOM_DOMAIN` to `www.svrpanshet.com` (Settings > Secrets and variables > Actions > Variables), point the domain's DNS at GitHub Pages, and push again.

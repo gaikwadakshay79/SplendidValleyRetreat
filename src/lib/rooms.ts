@@ -5,8 +5,8 @@ export const guestsLine = (room: Room): string => `${room.guests}${room.extra ? 
 
 /** Said under a picture that is not a photograph of the finished room. */
 export const pictureNote: Record<PictureKind, string> = {
-  photo: 'Photographed 28 November 2026',
+  photo: 'Photographed November 2026',
   design: 'Design view',
-  building: 'Being built, photographed 28 November 2026',
+  building: 'Being built, photographed November 2026',
   'stand-in': 'Stand-in picture',
 };
