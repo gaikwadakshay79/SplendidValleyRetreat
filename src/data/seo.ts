@@ -4,10 +4,15 @@
  */
 export interface PageSeo {
   path: string;
+  /** Under about 60 characters, so search results show it whole. */
   title: string;
+  /** About 120 to 155 characters. */
   description: string;
-  /** Media key of the picture used for link previews. */
-  image: string;
+  /** Short name in breadcrumbs. */
+  crumb: string;
+  /** Media key of the link preview. Without one, the logo card (/brand/share.jpg) is used. */
+  image?: string;
+  noindex?: boolean;
 }
 
 export const siteName = 'Splendid Valley Retreat';
@@ -15,45 +20,53 @@ export const siteName = 'Splendid Valley Retreat';
 export const pageSeo = {
   home: {
     path: '/',
-    title: 'Splendid Valley Retreat, Panshet | Good food, great view',
+    title: 'Splendid Valley Retreat, Panshet | Cottages near Pune',
     description:
-      'A hillside stay at Wadghar, Panshet. Cottages, dormitories, duplexes and rooms, with a food package from the welcome drink to breakfast.',
-    image: 'valley',
+      'A hillside stay in the Panshet forest near Pune. Cottages, dormitories and duplexes for couples and groups, with Maharashtrian food. Call to book.',
+    crumb: 'Home',
   },
   rooms: {
     path: '/rooms',
-    title: 'Cottages, dormitories and rooms',
-    description: 'Small cottages, cottages, dormitories, duplexes with internal pools and deluxe rooms, with sizes and guests.',
+    title: 'Cottages, Dormitories and Duplexes',
+    description:
+      'Stay in Panshet: A-frame small cottages, cottages with a tea deck, group dormitories, duplexes with an internal pool and deluxe rooms. Sizes and guests.',
+    crumb: 'Rooms',
     image: 'small-cottage',
   },
   dining: {
     path: '/dining',
-    title: 'Food package and menu',
-    description: 'What the food package includes, and the Maharashtrian menu with prices.',
+    title: 'Food Package and Maharashtrian Menu',
+    description:
+      'The stay package from welcome drink and barbecue to unlimited thali dinner and breakfast, plus a veg and non-veg Maharashtrian menu with prices.',
+    crumb: 'Food',
     image: 'food-dinner',
   },
   amenities: {
     path: '/amenities',
-    title: 'The retreat in 360°',
-    description: 'Look around the café, the treehouse deck, the lawns and the hills at Splendid Valley Retreat.',
+    title: 'Café, Treehouse and 360° Views',
+    description:
+      'Look around Splendid Valley Retreat in 360°: the open-air café, roof terrace, treehouse deck, lawns and the forested hills of Panshet.',
+    crumb: 'The retreat',
     image: 'cafe-treehouse',
   },
   contact: {
     path: '/contact',
-    title: 'Book your stay',
-    description: 'Call, WhatsApp or send your dates to Splendid Valley Retreat, Wadghar, Panshet.',
-    image: 'valley',
+    title: 'Book Your Stay in Panshet',
+    description:
+      'Book a cottage, dormitory or room at Splendid Valley Retreat, Wadghar, Panshet. Call or WhatsApp Monali Gaikwad on +91 97628 11807, or send your dates.',
+    crumb: 'Contact',
   },
   credits: {
     path: '/credits',
-    title: 'Photo credits',
+    title: 'Photo Credits',
     description: 'Credits and sources of the stand-in photographs shown on this site.',
-    image: 'valley',
+    crumb: 'Photo credits',
+    noindex: true,
   },
 } satisfies Record<string, PageSeo>;
 
 export type PageKey = keyof typeof pageSeo;
 
 export function formatTitle(title: string): string {
-  return title.includes(siteName) ? title : `${title} | ${siteName}`;
+  return title.includes(siteName) ? title : `${title} | SVR Panshet`;
 }

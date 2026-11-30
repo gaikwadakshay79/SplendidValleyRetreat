@@ -13,8 +13,6 @@ export interface SeoInput {
   type?: 'website' | 'article';
   /** Keeps the page out of search results (the 404 page). */
   noindex?: boolean;
-  /** Structured data. Only state what is verified. */
-  jsonLd?: Record<string, unknown>;
 }
 
 function upsertMeta(attribute: 'name' | 'property', key: string, content: string | null) {
@@ -50,18 +48,15 @@ function upsertLink(rel: string, href: string | null) {
  * tags. scripts/postbuild.mjs writes the same values into the static HTML of
  * every route at build time; this hook keeps them right while navigating.
  *
- * Canonical and absolute image URLs appear only when VITE_SITE_URL is set,
- * so the site never publishes a guessed domain.
+ * Structured data is only in the static HTML (src/data/schema.ts).
  */
-export function useSeo({ title, description, path, image, type = 'website', noindex = false, jsonLd }: SeoInput) {
-  const serialisedJsonLd = jsonLd ? JSON.stringify(jsonLd) : null;
-
+export function useSeo({ title, description, path, image, type = 'website', noindex = false }: SeoInput) {
   useEffect(() => {
     const fullTitle = formatTitle(title);
     const base = siteConfig.url;
     const url = base ? `${base}${path === '/' ? '/' : path}` : null;
     // VITE_SITE_URL already includes any sub-path, so the picture's path is taken from the site's root.
-    const imagePath = image ? mediaSharePath(image) : null;
+    const imagePath = image ? mediaSharePath(image) : '/brand/share.jpg';
     const imageUrl = base && imagePath ? `${base}${imagePath}` : null;
 
     document.title = fullTitle;
@@ -79,16 +74,5 @@ export function useSeo({ title, description, path, image, type = 'website', noin
     upsertMeta('name', 'twitter:title', fullTitle);
     upsertMeta('name', 'twitter:description', description);
     upsertMeta('name', 'twitter:image', imageUrl);
-
-    const existing = document.getElementById('structured-data');
-    if (serialisedJsonLd) {
-      const script = existing ?? document.createElement('script');
-      script.id = 'structured-data';
-      script.setAttribute('type', 'application/ld+json');
-      script.textContent = serialisedJsonLd;
-      if (!existing) document.head.appendChild(script);
-    } else {
-      existing?.remove();
-    }
-  }, [title, description, path, image, type, noindex, serialisedJsonLd]);
+  }, [title, description, path, image, type, noindex]);
 }

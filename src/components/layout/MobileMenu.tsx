@@ -47,7 +47,6 @@ export default function MobileMenu({ open, onClose }: MobileMenuProps) {
           <div className="shell flex h-header shrink-0 items-center justify-between">
             <Link to="/" className="wordmark" onClick={onClose}>
               <LogoMark className="wordmark__mark" />
-              <span className="wordmark__name">{siteConfig.shortName}</span>
               <span className="visually-hidden">{siteConfig.name}, home</span>
             </Link>
             <button type="button" className="icon-btn" aria-label="Close the menu" onClick={onClose}>

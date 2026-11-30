@@ -10,13 +10,11 @@
  *      description, canonical URL, Open Graph and Twitter tags. Any static
  *      host then serves /rooms, /dining and the rest directly.
  *   2. It writes dist/404.html (noindex) for hosts that use one as a fallback.
- *   3. It writes robots.txt, and sitemap.xml when the site's address is known.
+ *   3. It writes robots.txt and sitemap.xml.
+ *   4. It writes each page's structured data (src/data/schema.ts).
  *
- * The site's address comes from VITE_SITE_URL. Until it is set, no canonical
- * URL and no sitemap are written: a guessed domain is worse than none.
- *
- * Titles and descriptions are read from src/data/seo.ts through Node's built-in TypeScript support, which is
- * why this needs Node 22.18 or newer.
+ * The site's address is business.url, or VITE_SITE_URL when set. Everything is
+ * read through Node's built-in TypeScript support, so it needs Node 22.18+.
  */
 import fs from 'node:fs/promises';
 import path from 'node:path';
@@ -28,82 +26,117 @@ const dist = path.join(root, 'dist');
 const fromSrc = (file) => import(pathToFileURL(path.join(root, 'src', file)).href);
 
 const { pageSeo, siteName, formatTitle } = await fromSrc('data/seo.ts');
+const { business } = await fromSrc('data/business.ts');
+const { contacts } = await fromSrc('data/contacts.ts');
+const { mediaLibrary } = await fromSrc('data/media.ts');
+const { schemaFor } = await fromSrc('data/schema.ts');
+const manifest = JSON.parse(await fs.readFile(path.join(root, 'src', 'data', 'media.manifest.json'), 'utf8'));
 
 const env = loadEnv('production', root, 'VITE_');
-const siteUrl = (env.VITE_SITE_URL ?? '').replace(/\/$/, '');
+const siteUrl = (env.VITE_SITE_URL || business.url).replace(/\/$/, '');
 
 const escapeHtml = (value) =>
   String(value).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
 const absolute = (pathname) => `${siteUrl}${pathname === '/' ? '/' : pathname}`;
 
-function headFor({ title, description, pathname, image, type = 'website', noindex = false }) {
+/** The link preview: the page's own photograph, or the logo card. */
+function preview(key) {
+  if (!key) return { url: `${siteUrl}/brand/share.jpg`, width: 1200, height: 630, alt: `${siteName}, Panshet Forest` };
+  const { width, height } = manifest[key];
+  const shown = Math.min(1200, width);
+  return { url: `${siteUrl}/media/${key}-1200.jpg`, width: shown, height: Math.round((height * shown) / width), alt: mediaLibrary[key].alt };
+}
+
+function headFor({ title, description, path: pathname, image, noindex = false, page }) {
   const fullTitle = escapeHtml(formatTitle(title));
   const text = escapeHtml(description);
+  const share = preview(image);
   const tags = [
     `<title>${fullTitle}</title>`,
     `<meta name="description" content="${text}" />`,
-    noindex ? '<meta name="robots" content="noindex" />' : null,
-    siteUrl && !noindex ? `<link rel="canonical" href="${escapeHtml(absolute(pathname))}" />` : null,
+    noindex ? '<meta name="robots" content="noindex" />' : '<meta name="robots" content="index, follow, max-image-preview:large" />',
+    noindex ? null : `<link rel="canonical" href="${escapeHtml(absolute(pathname))}" />`,
+    `<meta name="geo.region" content="IN-MH" />`,
+    `<meta name="geo.placename" content="${escapeHtml(`${business.address.line}, ${business.address.town}`)}" />`,
+    `<meta name="geo.position" content="${business.geo.latitude};${business.geo.longitude}" />`,
     `<meta property="og:site_name" content="${escapeHtml(siteName)}" />`,
-    `<meta property="og:type" content="${type}" />`,
+    `<meta property="og:type" content="website" />`,
+    `<meta property="og:locale" content="en_IN" />`,
     `<meta property="og:title" content="${fullTitle}" />`,
     `<meta property="og:description" content="${text}" />`,
-    siteUrl && !noindex ? `<meta property="og:url" content="${escapeHtml(absolute(pathname))}" />` : null,
-    siteUrl && image ? `<meta property="og:image" content="${escapeHtml(`${siteUrl}/media/${image}-1200.jpg`)}" />` : null,
-    `<meta name="twitter:card" content="${siteUrl && image ? 'summary_large_image' : 'summary'}" />`,
+    noindex ? null : `<meta property="og:url" content="${escapeHtml(absolute(pathname))}" />`,
+    `<meta property="og:image" content="${escapeHtml(share.url)}" />`,
+    `<meta property="og:image:width" content="${share.width}" />`,
+    `<meta property="og:image:height" content="${share.height}" />`,
+    `<meta property="og:image:alt" content="${escapeHtml(share.alt)}" />`,
+    `<meta name="twitter:card" content="summary_large_image" />`,
     `<meta name="twitter:title" content="${fullTitle}" />`,
     `<meta name="twitter:description" content="${text}" />`,
-    siteUrl && image ? `<meta name="twitter:image" content="${escapeHtml(`${siteUrl}/media/${image}-1200.jpg`)}" />` : null,
+    `<meta name="twitter:image" content="${escapeHtml(share.url)}" />`,
+    page && !noindex
+      ? `<script id="structured-data" type="application/ld+json">${JSON.stringify(schemaFor(page, siteUrl)).replace(/</g, '\\u003c')}</script>`
+      : null,
   ];
   return tags.filter(Boolean).join('\n    ');
 }
 
-const pages = Object.values(pageSeo).map((page) => ({
-  pathname: page.path,
-  title: page.title,
-  description: page.description,
-  image: page.image,
-}));
+const pages = Object.values(pageSeo);
+
+/** What a visitor or crawler without JavaScript reads. */
+function plain(page) {
+  const links = pages
+    .filter((item) => !item.noindex)
+    .map((item) => `<li><a href="${item.path}">${escapeHtml(item.crumb)}</a></li>`)
+    .join('');
+  return (
+    `<noscript>\n      <div class="shell section">\n        <h1>${escapeHtml(formatTitle(page.title))}</h1>\n` +
+    `        <p>${escapeHtml(page.description)}</p>\n        <ul>${links}</ul>\n` +
+    `        <p>To book, call ${escapeHtml(contacts[0].name)} on <a href="tel:${contacts[0].phone.replace(/\s/g, '')}">${contacts[0].phone}</a>.</p>\n` +
+    `      </div>\n    </noscript>`
+  );
+}
 
 const shell = await fs.readFile(path.join(dist, 'index.html'), 'utf8');
 const marker = /<!--seo:start-->[\s\S]*?<!--seo:end-->/;
 if (!marker.test(shell)) {
   throw new Error('dist/index.html has no <!--seo:start--> ... <!--seo:end--> block. Keep it in index.html.');
 }
-const render = (page) => shell.replace(marker, `<!--seo:start-->\n    ${headFor(page)}\n    <!--seo:end-->`);
+const render = (page) =>
+  shell
+    .replace(marker, () => `<!--seo:start-->\n    ${headFor(page)}\n    <!--seo:end-->`)
+    .replace(/<noscript>[\s\S]*?<\/noscript>/, () => plain(page));
 
 for (const page of pages) {
   const file =
-    page.pathname === '/' ? path.join(dist, 'index.html') : path.join(dist, ...page.pathname.split('/'), 'index.html');
+    page.path === '/' ? path.join(dist, 'index.html') : path.join(dist, ...page.path.split('/'), 'index.html');
   await fs.mkdir(path.dirname(file), { recursive: true });
-  await fs.writeFile(file, render(page));
+  await fs.writeFile(file, render({ ...page, page }));
 }
 
 await fs.writeFile(
   path.join(dist, '404.html'),
   render({
-    pathname: '/404',
-    title: 'Page Not Found',
+    path: '/404',
+    title: 'Page not found',
     description: 'This address does not match anything on the Splendid Valley Retreat site.',
     noindex: true,
   }),
 );
 
-const robots = ['User-agent: *', 'Allow: /', siteUrl ? `\nSitemap: ${siteUrl}/sitemap.xml` : null].filter(Boolean);
-await fs.writeFile(path.join(dist, 'robots.txt'), `${robots.join('\n')}\n`);
+await fs.writeFile(path.join(dist, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${siteUrl}/sitemap.xml\n`);
 
-if (siteUrl) {
-  const today = new Date().toISOString().slice(0, 10);
-  const urls = pages
-    .map((page) => `  <url><loc>${escapeHtml(absolute(page.pathname))}</loc><lastmod>${today}</lastmod></url>`)
-    .join('\n');
-  await fs.writeFile(
-    path.join(dist, 'sitemap.xml'),
-    `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`,
-  );
-  console.log(`postbuild: ${pages.length} pages, 404.html, robots.txt and sitemap.xml for ${siteUrl}`);
-} else {
-  console.log(`postbuild: ${pages.length} pages, 404.html and robots.txt written.`);
-  console.log('postbuild: VITE_SITE_URL is not set, so no canonical URLs and no sitemap.xml were written.');
-}
+const today = new Date().toISOString().slice(0, 10);
+const listed = pages.filter((page) => !page.noindex);
+const urls = listed
+  .map(
+    (page) =>
+      `  <url><loc>${escapeHtml(absolute(page.path))}</loc><lastmod>${today}</lastmod>` +
+      `<image:image><image:loc>${escapeHtml(preview(page.image).url)}</image:loc></image:image></url>`,
+  )
+  .join('\n');
+await fs.writeFile(
+  path.join(dist, 'sitemap.xml'),
+  `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n${urls}\n</urlset>\n`,
+);
+console.log(`postbuild: ${pages.length} pages, 404.html, robots.txt and a ${listed.length}-page sitemap.xml for ${siteUrl}`);

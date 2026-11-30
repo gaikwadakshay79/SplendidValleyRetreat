@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { LogoMark } from '@/components/brand/Mark';
+import { LogoFull } from '@/components/brand/Mark';
 import { primaryNav } from '@/config/navigation';
 import { phoneHref, siteConfig } from '@/config/site';
 
@@ -11,9 +11,9 @@ export function Footer() {
   return (
     <footer className="site-footer">
       <div className="shell">
-        <div className="flex items-end justify-between gap-xl">
+        <div className="flex flex-col-reverse items-start justify-between gap-xl sm:flex-row sm:items-end">
           <p className="statement">{siteConfig.closing}</p>
-          <LogoMark className="footer-mark" />
+          <LogoFull className="footer-mark" />
         </div>
 
         <div className="mt-2xl grid grid-cols-2 gap-x-col gap-y-xl lg:grid-cols-12">

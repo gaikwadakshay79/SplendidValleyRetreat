@@ -1,13 +1,24 @@
 {
-  "name": "Splendid Valley Retreat",
-  "short_name": "SVR",
-  "description": "A hillside stay at Wadghar, Panshet.",
+  "name": "Splendid Valley Retreat, Panshet",
+  "short_name": "SVR Panshet",
+  "description": "A hillside stay in the Panshet forest, near Pune.",
+  "lang": "en-IN",
+  "id": "/",
   "start_url": ".",
   "scope": ".",
   "display": "standalone",
+  "categories": [
+    "travel",
+    "lifestyle"
+  ],
   "background_color": "#05170e",
   "theme_color": "#05170e",
   "icons": [
+    {
+      "src": "favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    },
     {
       "src": "icon-192.png",
       "sizes": "192x192",

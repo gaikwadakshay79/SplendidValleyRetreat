@@ -1,33 +1,19 @@
+import { business } from '@/data/business';
+import { contacts as people } from '@/data/contacts';
 import type { Contact } from '@/types';
-
-/** Reservations, main contact first. */
-const contacts: [Contact, ...Contact[]] = [
-  { name: 'Monali Gaikwad', phone: '+91 97628 11807' },
-  { name: 'Swapnil Agale', phone: '+91 83808 96471' },
-  { name: 'Raj Dhone', phone: '+91 84211 26437' },
-  { name: 'Vishal Bharekar', phone: '+91 97635 79869' },
-];
 
 /** Business details, in one place. Every page reads from here. */
 export const siteConfig = {
-  name: 'Splendid Valley Retreat',
-  shortName: 'SVR',
-  place: 'Panshet',
-  tagline: 'Good food. Great view. Memories that stay.',
+  ...business,
   closing: 'Relax in nature. Indulge in goodness.',
-  description:
-    'Splendid Valley Retreat is a hillside stay at Wadghar, Panshet, with rooms, Maharashtrian food and forested hills around it.',
-  /** Public address of the live site, without a trailing slash. Set VITE_SITE_URL to fill it. */
-  url: (import.meta.env.VITE_SITE_URL ?? '').replace(/\/$/, ''),
+  /** Public address of the site, without a trailing slash. */
+  url: (import.meta.env.VITE_SITE_URL || business.url).replace(/\/$/, ''),
   locale: 'en_IN',
-  address: { line: 'Wadghar', town: 'Panshet', postcode: '402302' },
-  mapUrl: 'https://www.google.com/maps/search/?api=1&query=Splendid+Valley+Retreat+Wadghar+Panshet',
-  email: 'swapnilagale26@gmail.com',
-  contacts,
+  contacts: people,
 };
 
 /** The main reservations contact. */
-export const mainContact: Contact = contacts[0];
+export const mainContact: Contact = people[0];
 
 /** The booking endpoint of a future API. When set, it is used instead of WhatsApp. */
 export const bookingEndpoint: string = import.meta.env.VITE_CONTACT_ENDPOINT ?? '';

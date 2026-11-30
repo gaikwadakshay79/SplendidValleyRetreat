@@ -6,32 +6,13 @@ import { MenuBoard } from '@/components/sections/MenuBoard';
 import { PackageCard } from '@/components/sections/PackageCard';
 import { RoomCards } from '@/components/sections/RoomCards';
 import { ValleyCloud } from '@/components/three-d/ValleyCloud';
-import { mainContact, siteConfig } from '@/config/site';
+import { siteConfig } from '@/config/site';
 import { pageSeo } from '@/data/seo';
 import { useRooms } from '@/hooks/useContent';
 import { useSeo } from '@/hooks/useSeo';
 
-const structuredData = {
-  '@context': 'https://schema.org',
-  '@type': 'LodgingBusiness',
-  name: siteConfig.name,
-  description: siteConfig.description,
-  slogan: siteConfig.tagline,
-  telephone: mainContact.phone.replace(/\s/g, ''),
-  email: siteConfig.email,
-  address: {
-    '@type': 'PostalAddress',
-    streetAddress: siteConfig.address.line,
-    addressLocality: siteConfig.address.town,
-    postalCode: siteConfig.address.postcode,
-    addressRegion: 'Maharashtra',
-    addressCountry: 'IN',
-  },
-  ...(siteConfig.url ? { url: siteConfig.url, logo: `${siteConfig.url}/brand/logo.png` } : {}),
-};
-
 export function Component() {
-  useSeo({ ...pageSeo.home, jsonLd: structuredData });
+  useSeo(pageSeo.home);
   const { data: rooms } = useRooms();
   const stays = rooms?.reduce((sum, room) => sum + room.units, 0);
 
@@ -41,7 +22,7 @@ export function Component() {
         <div className="shell">
           <div className="stage-hero__copy">
             <h1 className="enter">{siteConfig.tagline}</h1>
-            <p className="lead enter">A hillside stay at Wadghar, Panshet, with forest all around.</p>
+            <p className="lead enter">A hillside stay in the Panshet forest, near Pune.</p>
             <div className="enter flex flex-wrap gap-sm">
               <Link to="/contact" className="btn">
                 Book your stay

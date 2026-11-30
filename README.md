@@ -14,12 +14,14 @@ The website of Splendid Valley Retreat (SVR), Wadghar, Panshet. A static site on
 
 | What | File |
 | --- | --- |
-| Phone numbers, email, address, taglines | `src/config/site.ts` |
+| Phone numbers | `src/data/contacts.ts` |
+| Name, email, tagline | `src/data/business.ts` |
 | Rooms and prices | `src/data/rooms.ts` |
 | Food package | `src/data/package.ts` |
 | Menu | `src/data/menu.ts` |
 | Places list on The retreat page | `src/pages/Amenities.tsx` |
 | Page titles and descriptions | `src/data/seo.ts` |
+| Address, map position, site address | `src/data/business.ts` |
 
 ## Pictures
 
@@ -32,3 +34,11 @@ With no settings it opens WhatsApp to the first contact with the enquiry written
 ## 360° view
 
 Three drone spheres, stitched with `scripts/stitch` (see its header; needs Python with opencv-python, numpy, scipy, pillow). Tiles are in `public/tours/svr/`. Empty the list in `src/data/panoramas.ts` to hide it.
+
+## Logo and icons
+
+The logo was traced into `src/assets/brand/`: `logo.svg` (whole), `emblem.svg` (without the words), `emblem-small.svg` (lighter, for the header) and `stag.svg` (one flat shape, for icons). `npm run icons` rebuilds the favicons, app icons, `public/brand/logo.png` and the link preview `public/brand/share.jpg`.
+
+## SEO
+
+`npm run build` writes every page's own title, description, canonical address, link preview, structured data and no-JavaScript text into its static HTML, plus `sitemap.xml`, `robots.txt` and `404.html`. The address is `business.url` in `src/data/business.ts`; `VITE_SITE_URL` overrides it. Structured data is in `src/data/schema.ts`. After going live, add the site to Google Search Console and submit `/sitemap.xml`.

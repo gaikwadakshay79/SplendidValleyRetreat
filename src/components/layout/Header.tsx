@@ -35,11 +35,10 @@ function Wordmark() {
   return (
     <Link to="/" className="wordmark" aria-label={`${siteConfig.name}, ${siteConfig.place}, home`}>
       <LogoMark className="wordmark__mark" />
-      <span className="wordmark__name">{siteConfig.shortName}</span>
       <span className="wordmark__place">
-        Splendid Valley
+        Splendid Valley Retreat
         <br />
-        Retreat, {siteConfig.place}
+        {siteConfig.place} Forest
       </span>
     </Link>
   );

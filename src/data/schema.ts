@@ -1,0 +1,118 @@
+import { business } from './business.ts';
+import { contacts } from './contacts.ts';
+import { menu } from './menu.ts';
+import { rooms } from './rooms.ts';
+import type { PageSeo } from './seo.ts';
+
+/**
+ * Structured data (schema.org) for each page. scripts/postbuild.mjs writes it
+ * into the page's static HTML. Only facts the site itself shows go in here: no
+ * ratings, reviews or prices that are not confirmed.
+ */
+type Json = Record<string, unknown>;
+
+const tel = (phone: string) => phone.replace(/\s/g, '');
+
+function lodging(site: string): Json {
+  return {
+    '@type': ['Resort', 'LocalBusiness'],
+    '@id': `${site}/#retreat`,
+    name: business.name,
+    alternateName: [`${business.shortName} ${business.place}`, `${business.name} ${business.place} Forest`],
+    url: `${site}/`,
+    description: business.description,
+    slogan: business.tagline,
+    logo: `${site}/brand/logo.png`,
+    image: ['small-cottage', 'cafe-treehouse', 'valley'].map((key) => `${site}/media/${key}-1200.jpg`),
+    telephone: tel(contacts[0].phone),
+    email: business.email,
+    address: {
+      '@type': 'PostalAddress',
+      streetAddress: business.address.line,
+      addressLocality: business.address.town,
+      postalCode: business.address.postcode,
+      addressRegion: business.address.state,
+      addressCountry: business.address.country,
+    },
+    geo: { '@type': 'GeoCoordinates', ...business.geo },
+    hasMap: business.mapUrl,
+    currenciesAccepted: 'INR',
+    numberOfRooms: rooms.reduce((sum, room) => sum + room.units, 0),
+    amenityFeature: business.amenities.map((name) => ({ '@type': 'LocationFeatureSpecification', name, value: true })),
+    contactPoint: contacts.map((person) => ({
+      '@type': 'ContactPoint',
+      contactType: 'reservations',
+      name: person.name,
+      telephone: tel(person.phone),
+      areaServed: 'IN',
+    })),
+  };
+}
+
+const roomList = (site: string): Json => ({
+  '@type': 'ItemList',
+  name: `Rooms at ${business.name}`,
+  itemListElement: rooms.map((room, index) => ({
+    '@type': 'ListItem',
+    position: index + 1,
+    item: {
+      '@type': 'Accommodation',
+      name: room.name,
+      description: room.summary,
+      url: `${site}/rooms#${room.id}`,
+      occupancy: { '@type': 'QuantitativeValue', value: room.guests, unitText: 'guests' },
+      amenityFeature: room.amenities.map((name) => ({ '@type': 'LocationFeatureSpecification', name, value: true })),
+      containedInPlace: { '@id': `${site}/#retreat` },
+    },
+  })),
+});
+
+const restaurantMenu = (site: string): Json => ({
+  '@type': 'Menu',
+  name: `${business.name} menu`,
+  url: `${site}/dining`,
+  inLanguage: 'en-IN',
+  hasMenuSection: menu.flatMap((group) =>
+    group.courses.filter((course) => course.dishes.some((dish) => dish.price)).map((course) => ({
+      '@type': 'MenuSection',
+      name: `${group.label}: ${course.title}`,
+      hasMenuItem: course.dishes.filter((dish) => dish.price).map((dish) => ({
+        '@type': 'MenuItem',
+        name: dish.name,
+        description: dish.line,
+        ...(group.id === 'veg' ? { suitableForDiet: 'https://schema.org/VegetarianDiet' } : {}),
+        ...(dish.price ? { offers: { '@type': 'Offer', price: dish.price, priceCurrency: 'INR' } } : {}),
+      })),
+    })),
+  ),
+});
+
+export function schemaFor(page: PageSeo, site: string): Json {
+  const url = page.path === '/' ? `${site}/` : `${site}${page.path}`;
+  const graph: Json[] = [
+    { '@type': 'WebSite', '@id': `${site}/#website`, url: `${site}/`, name: business.name, inLanguage: 'en-IN', publisher: { '@id': `${site}/#retreat` } },
+    lodging(site),
+    {
+      '@type': 'WebPage',
+      '@id': `${url}#page`,
+      url,
+      name: page.title,
+      description: page.description,
+      inLanguage: 'en-IN',
+      isPartOf: { '@id': `${site}/#website` },
+      about: { '@id': `${site}/#retreat` },
+    },
+  ];
+  if (page.path !== '/') {
+    graph.push({
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: `${site}/` },
+        { '@type': 'ListItem', position: 2, name: page.crumb, item: url },
+      ],
+    });
+  }
+  if (page.path === '/rooms') graph.push(roomList(site));
+  if (page.path === '/dining') graph.push(restaurantMenu(site));
+  return { '@context': 'https://schema.org', '@graph': graph };
+}
