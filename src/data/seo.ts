@@ -52,7 +52,7 @@ export const pageSeo = {
     path: '/contact',
     title: 'Book Your Stay in Panshet',
     description:
-      'Book a cottage, dormitory or room at Splendid Valley Retreat, Wadghar, Panshet. Call or WhatsApp Monali Gaikwad on +91 97628 11807, or send your dates.',
+      'Book a cottage, dormitory or room at Splendid Valley Retreat, Wadghar, Panshet. Call or WhatsApp Monali Gaikwad on +91 75882 87879, or send your dates.',
     crumb: 'Contact',
   },
   credits: {
