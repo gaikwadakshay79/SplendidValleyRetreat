@@ -1,8 +1,8 @@
 import { MapPin, Phone } from 'lucide-react';
-import { WhatsAppIcon } from '@/components/brand/BrandIcons';
+import { GmailIcon, InstagramIcon, WhatsAppIcon } from '@/components/brand/BrandIcons';
 import { mainContact, phoneHref, siteConfig, whatsappHref } from '@/config/site';
 
-/** Reservations held at the bottom of every page: call, WhatsApp and the map. */
+/** Reservations held at the bottom of every page: the map, Instagram, email, WhatsApp and a call. */
 export function ContactBar() {
   const { name, phone } = mainContact;
   const icon = { size: 18, strokeWidth: 1.5, 'aria-hidden': true } as const;
@@ -14,12 +14,22 @@ export function ContactBar() {
           <a className="contact-bar__email num" href={phoneHref(phone)} aria-label={`Call ${name} on ${phone}`}>
             {phone}
           </a>
-          <p className="contact-bar__person">Reservations, {name}</p>
+          <p className="contact-bar__person"><span className="max-sm:hidden">Reservations, </span>{name}</p>
         </div>
         <ul className="contact-bar__actions">
           <li>
             <a className="icon-btn contact-bar__btn" href={siteConfig.mapUrl} aria-label="Open the map" title="Map" target="_blank" rel="noreferrer">
               <MapPin {...icon} />
+            </a>
+          </li>
+          <li>
+            <a className="icon-btn contact-bar__btn" href={siteConfig.instagram.url} aria-label="Instagram" title="Instagram" target="_blank" rel="noreferrer">
+              <InstagramIcon size={18} />
+            </a>
+          </li>
+          <li>
+            <a className="icon-btn contact-bar__btn" href={`mailto:${siteConfig.email}`} aria-label="Email" title="Email">
+              <GmailIcon size={18} />
             </a>
           </li>
           <li>

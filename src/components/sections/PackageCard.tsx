@@ -26,7 +26,7 @@ export function PackageCard() {
           <p className="mt-sm text-md">Five servings, from your arrival to the next morning.</p>
         </div>
         <div className="flex flex-col items-start gap-md">
-          <p className="text-sm">Ask for the package rate when you book.</p>
+          <p className="text-sm">Food is included in every stay.</p>
           <Link to="/contact" className="btn">
             Book your stay
           </Link>

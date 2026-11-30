@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { Frame } from '@/components/common/Picture';
 import { Reveal } from '@/components/motion/Reveal';
+import { inr } from '@/config/site';
 import { useRooms } from '@/hooks/useContent';
 import { guestsLine, pictureNote } from '@/lib/rooms';
 import { LoadError } from './LoadError';
@@ -26,6 +27,7 @@ export function RoomCards() {
               <p className="text-md text-ink num">{guestsLine(room)}</p>
             </div>
             <p className="mt-2xs text-md text-ink-2">{room.size || room.amenities[0]}</p>
+            {room.price ? <p className="mt-2xs text-md text-ink num">{inr(room.price)} per person a night</p> : null}
             {room.pictureKind === 'photo' ? null : <p className="label mt-2xs">{pictureNote[room.pictureKind]}</p>}
           </Link>
         </Reveal>

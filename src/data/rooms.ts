@@ -3,7 +3,8 @@ import type { Room } from '@/types';
 /**
  * Sizes come from the SpacePlanner drawings (Small_Cottage, Mirrored_Cottage_Pair,
  * Dormitories_v7_Reference_Veranda). The duplex has no drawing yet. The deluxe
- * room's area and price are the previous site's Standard Deluxe.
+ * room's area is the previous site's Standard Deluxe. Prices are per person a
+ * night with food, as given by the retreat.
  */
 export const rooms: Room[] = [
   {
@@ -14,6 +15,7 @@ export const rooms: Room[] = [
     guests: 2,
     size: '8 × 16 ft',
     amenities: ['Attached bathroom', 'glass front', 'shared verandah', 'Wi-Fi'],
+    price: 1800,
     images: ['small-cottage'],
     pictureKind: 'photo',
   },
@@ -26,6 +28,7 @@ export const rooms: Room[] = [
     extra: '1',
     size: '10 × 12 ft',
     amenities: ['Double bed', 'air conditioning', 'attached bathroom', 'wardrobe', 'private tea deck', 'Wi-Fi'],
+    price: 2200,
     images: ['cottage', 'cottage-inside'],
     pictureKind: 'design',
   },
@@ -38,6 +41,7 @@ export const rooms: Room[] = [
     extra: '5 to 6',
     size: '20 × 24 ft',
     amenities: ['Two queen beds and a double', 'air conditioning', 'TV', 'sitting area', 'wardrobe', 'attached bathroom', 'verandah', 'Wi-Fi'],
+    price: 2500,
     images: ['dorm', 'dorm-beds', 'dorm-inside'],
     pictureKind: 'design',
   },
@@ -50,6 +54,7 @@ export const rooms: Room[] = [
     extra: '2',
     size: '',
     amenities: ['Internal pool', 'two floors', 'Wi-Fi'],
+    price: 6000,
     images: ['duplex'],
     pictureKind: 'building',
   },

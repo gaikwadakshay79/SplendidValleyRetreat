@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import { GmailIcon, InstagramIcon } from '@/components/brand/BrandIcons';
 import { LogoFull } from '@/components/brand/Mark';
 import { primaryNav } from '@/config/navigation';
 import { phoneHref, siteConfig } from '@/config/site';
@@ -7,7 +8,7 @@ const year = new Date().getFullYear();
 
 /** Statement footer: the poster's closing line set large, then the real links. */
 export function Footer() {
-  const { address, contacts, email } = siteConfig;
+  const { address, contacts, email, instagram } = siteConfig;
   return (
     <footer className="site-footer">
       <div className="shell">
@@ -42,6 +43,12 @@ export function Footer() {
                 Open the map
               </a>
             </p>
+            <p className="mt-xs flex items-center gap-xs">
+              <InstagramIcon size={18} className="shrink-0 text-accent" />
+              <a className="link text-md" href={instagram.url} target="_blank" rel="noreferrer">
+                Instagram
+              </a>
+            </p>
           </div>
 
           <div className="col-span-2 lg:col-span-5 lg:col-start-8">
@@ -55,8 +62,9 @@ export function Footer() {
                   </a>
                 </li>
               ))}
-              <li className="text-md">
-                <a className="link break-words" href={`mailto:${email}`}>
+              <li className="flex items-center gap-xs text-md">
+                <GmailIcon size={18} className="shrink-0 text-accent" />
+                <a className="link min-w-0 break-words" href={`mailto:${email}`}>
                   {email}
                 </a>
               </li>

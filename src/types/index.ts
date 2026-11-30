@@ -41,7 +41,7 @@ export interface Room {
   /** Headline size, for example "8 × 16 ft". Empty while it is not confirmed. */
   size: string;
   amenities: string[];
-  /** Rupees a night. Leave out until the rate is confirmed. */
+  /** Rupees per person a night, food included. Leave out until the rate is confirmed. */
   price?: number;
   images: MediaKey[];
   pictureKind: PictureKind;

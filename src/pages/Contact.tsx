@@ -1,5 +1,6 @@
 import { useSearchParams } from 'react-router-dom';
 import { AntdProvider } from '@/app/AntdProvider';
+import { GmailIcon, InstagramIcon } from '@/components/brand/BrandIcons';
 import { BookingForm } from '@/components/sections/BookingForm';
 import { PageHero } from '@/components/sections/PageHero';
 import { People } from '@/components/sections/People';
@@ -10,7 +11,7 @@ import { useSeo } from '@/hooks/useSeo';
 export function Component() {
   useSeo(pageSeo.contact);
   const [searchParams] = useSearchParams();
-  const { address, email } = siteConfig;
+  const { address, email, instagram } = siteConfig;
 
   return (
     <>
@@ -40,9 +41,18 @@ export function Component() {
               <a className="link" href={siteConfig.mapUrl} target="_blank" rel="noreferrer">
                 Open the map
               </a>
-              <a className="link break-words" href={`mailto:${email}`}>
-                {email}
-              </a>
+              <p className="flex max-w-full items-center gap-xs">
+                <InstagramIcon size={20} className="shrink-0 text-accent" />
+                <a className="link min-w-0 break-words" href={instagram.url} aria-label={`Instagram ${instagram.handle}`} target="_blank" rel="noreferrer">
+                  {instagram.handle}
+                </a>
+              </p>
+              <p className="flex max-w-full items-center gap-xs">
+                <GmailIcon size={20} className="shrink-0 text-accent" />
+                <a className="link min-w-0 break-words" href={`mailto:${email}`}>
+                  {email}
+                </a>
+              </p>
             </div>
           </div>
         </div>

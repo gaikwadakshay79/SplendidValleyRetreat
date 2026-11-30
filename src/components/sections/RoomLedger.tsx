@@ -58,7 +58,7 @@ export function RoomLedger() {
                   </div>
                   <div>
                     <dt>Rate</dt>
-                    <dd className="num">{room.price ? `${inr(room.price)} a night` : 'Ask for your dates'}</dd>
+                    <dd className="num">{room.price ? `${inr(room.price)} per person a night, food included` : 'Ask for your dates'}</dd>
                   </div>
                 </dl>
               </div>

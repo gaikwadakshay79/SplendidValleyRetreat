@@ -1,7 +1,7 @@
 import type { SVGProps } from 'react';
 
 /*
- * WhatsApp and Instagram as outline icons, drawn on the same 24px grid and
+ * WhatsApp, Instagram and Gmail as outline icons, drawn on the same 24px grid and
  * 1.5 stroke as the site's other icons. Line shapes after Tabler Icons (MIT).
  * They take their colour from `currentColor`.
  */
@@ -36,6 +36,16 @@ export function WhatsAppIcon(props: BrandIconProps) {
     <IconSvg {...props}>
       <path d="M3 21l1.65-3.8a9 9 0 1 1 3.4 2.9L3 21" />
       <path d="M9 10a.5.5 0 0 0 1 0V9a.5.5 0 0 0-1 0v1a5 5 0 0 0 5 5h1a.5.5 0 0 0 0-1h-1a.5.5 0 0 0 0 1" />
+    </IconSvg>
+  );
+}
+
+export function GmailIcon(props: BrandIconProps) {
+  return (
+    <IconSvg {...props}>
+      <rect x="2.5" y="5" width="19" height="14" rx="2" />
+      <path d="M7 19V9.6l5 3.9 5-3.9V19" />
+      <path d="M3.2 6.6L7 9.6M20.8 6.6L17 9.6" />
     </IconSvg>
   );
 }

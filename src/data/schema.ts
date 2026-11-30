@@ -36,6 +36,7 @@ function lodging(site: string): Json {
     },
     geo: { '@type': 'GeoCoordinates', ...business.geo },
     hasMap: business.mapUrl,
+    sameAs: [business.instagram.url],
     currenciesAccepted: 'INR',
     numberOfRooms: rooms.reduce((sum, room) => sum + room.units, 0),
     amenityFeature: business.amenities.map((name) => ({ '@type': 'LocationFeatureSpecification', name, value: true })),
