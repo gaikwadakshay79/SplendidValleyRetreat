@@ -1,4 +1,4 @@
-import { Frame } from '@/components/common/Picture';
+import { Carousel } from '@/components/common/Carousel';
 import { Reveal } from '@/components/motion/Reveal';
 import { CtaClose } from '@/components/sections/CtaClose';
 import { LoadError } from '@/components/sections/LoadError';
@@ -32,11 +32,16 @@ export function Component() {
 
       <section className="section" aria-labelledby="places-title">
         <div className="shell grid grid-cols-1 gap-x-col gap-y-xl lg:grid-cols-12">
-          <Reveal className="lg:col-span-6">
-            <Frame media="cafe-treehouse" sizes="(min-width: 64rem) 48vw, 100vw" frameClassName="aspect-[4/3] w-full" />
+          <Reveal className="pic-fill lg:col-span-7">
+            <Carousel
+              images={['cafe-treehouse', 'roof-terrace', 'treehouse', 'gardens', 'ridge']}
+              label="Pictures of the retreat"
+              sizes="(min-width: 64rem) 55vw, 100vw"
+              frameClassName="h-full"
+            />
           </Reveal>
-          <Reveal index={1} className="lg:col-span-5 lg:col-start-8">
-            <h2 id="places-title">Where you spend the day</h2>
+          <Reveal index={1} className="lg:col-span-5">
+            <h2 id="places-title" className="level-top">Where you spend the day</h2>
             <ul className="rows mt-xl">
               {places.map((place) => (
                 <li key={place.title} className="py-md">
@@ -45,22 +50,6 @@ export function Component() {
                 </li>
               ))}
             </ul>
-          </Reveal>
-        </div>
-      </section>
-      <section className="section" aria-label="Photographs of the retreat">
-        <div className="shell grid grid-cols-1 gap-col sm:grid-cols-2 lg:grid-cols-12">
-          <Reveal className="lg:col-span-7">
-            <Frame media="roof-terrace" sizes="(min-width: 64rem) 55vw, 100vw" frameClassName="aspect-[4/3] w-full" />
-          </Reveal>
-          <Reveal index={1} className="lg:col-span-5">
-            <Frame media="treehouse" sizes="(min-width: 64rem) 40vw, 100vw" frameClassName="aspect-[4/3] w-full lg:aspect-auto lg:h-full" />
-          </Reveal>
-          <Reveal className="lg:col-span-5">
-            <Frame media="gardens" sizes="(min-width: 64rem) 40vw, 100vw" frameClassName="aspect-[4/3] w-full" />
-          </Reveal>
-          <Reveal index={1} className="lg:col-span-7">
-            <Frame media="ridge" sizes="(min-width: 64rem) 55vw, 100vw" frameClassName="aspect-[4/3] w-full lg:aspect-auto lg:h-full" />
           </Reveal>
         </div>
       </section>

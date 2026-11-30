@@ -111,36 +111,6 @@
       1600
     ]
   },
-  "food-misal": {
-    "width": 1920,
-    "height": 1280,
-    "widths": [
-      480,
-      800,
-      1200,
-      1600
-    ]
-  },
-  "food-pithla": {
-    "width": 1920,
-    "height": 1198,
-    "widths": [
-      480,
-      800,
-      1200,
-      1600
-    ]
-  },
-  "food-tea": {
-    "width": 1920,
-    "height": 1440,
-    "widths": [
-      480,
-      800,
-      1200,
-      1600
-    ]
-  },
   "food-welcome-drink": {
     "width": 1920,
     "height": 1255,

@@ -16,11 +16,11 @@ export function Component() {
           <PackageCard />
         </div>
       </section>
-      <section className="section" aria-labelledby="menu-title">
+      <section id="menu" className="section" aria-labelledby="menu-title">
         <div className="shell grid grid-cols-1 gap-x-col gap-y-xl lg:grid-cols-12">
           <Reveal className="lg:col-span-4">
             <h2 id="menu-title">The menu</h2>
-            <p className="lead mt-lg">Maharashtrian dishes, priced per plate.</p>
+            <p className="lead mt-lg">Maharashtrian dishes, priced per plate. Ask us where no price is shown.</p>
           </Reveal>
           <div className="lg:col-span-8">
             <MenuBoard />

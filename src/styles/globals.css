@@ -614,22 +614,50 @@
   }
 
   /* Rooms: pictures on the left, the measured facts on the right. */
-  .room-row { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-xl) var(--gap-columns); padding-block: var(--space-2xl); scroll-margin-top: calc(var(--header-h) - var(--space-3xl)); }
-  @media (min-width: 64rem) { .room-row { grid-template-columns: repeat(12, minmax(0, 1fr)); align-items: start; } }
-  .facts--fill { width: fit-content; }
-  .sizes > div { display: grid; grid-template-columns: 9rem minmax(0, 1fr); gap: var(--space-md); padding-block: var(--space-sm); border-top: var(--rule-hair) solid var(--color-rule); }
+  .room-row { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-xs) var(--gap-columns); padding-block: var(--space-2xl); scroll-margin-top: calc(var(--header-h) - var(--space-3xl)); }
+  @media (min-width: 64rem) { .room-row { grid-template-columns: repeat(12, minmax(0, 1fr)); } }
+  /* The details run the height of the picture: title at its top edge, the button on its bottom edge. */
+  .room-row__details { display: flex; flex-direction: column; justify-content: space-between; gap: var(--space-lg); }
+  .room-row__note { grid-column: 1 / -1; }
+  @media (max-width: 63.99rem) { .room-row__note { order: 1; } .room-row__details { order: 2; padding-top: var(--space-md); } }
+  /* A picture at least 3:2 that grows to the height of the text beside it. */
+  .pic-fill { display: grid; grid-template-columns: minmax(0, 1fr); }
+  .pic-fill::before { content: ""; grid-area: 1 / 1; padding-top: 66.667%; }
+  .pic-fill > * { grid-area: 1 / 1; min-height: 0; height: 100%; }
+  .pic-fill .carousel__track, .pic-fill .carousel__slide { height: 100%; }
+  .level-top { margin-top: -0.12em; }
+  /* Three equal columns. The rows below start their labels under the first and their values under the second. */
+  .room-row h2 { margin-top: -0.12em; }
+  .facts--grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .facts--grid dd { white-space: normal; }
+  .sizes { margin-top: var(--space-md); }
+  .sizes > div { display: grid; grid-template-columns: 33.3333% minmax(0, 1fr); align-items: baseline; padding-block: var(--space-sm); border-top: var(--rule-hair) solid var(--color-rule); }
   .sizes > div:last-child { border-bottom: var(--rule-hair) solid var(--color-rule); }
-  .sizes dt { color: var(--color-muted); font-size: var(--text-sm); line-height: 1.7; }
-  .sizes dd { margin: 0; color: var(--color-ink); font-size: var(--text-md); }
+  .sizes dt, .sizes dd { padding-inline: var(--space-lg); }
+  .sizes dd { border-left: var(--rule-hair) solid transparent; }
+  .sizes dt { color: var(--color-muted); font-size: var(--text-sm); }
+  .sizes dd { margin: 0; color: var(--color-ink); font-size: var(--text-md); line-height: 1.5; }
   /* Design views keep their own light ground and colours. */
   .frame--design img { filter: none; }
-  @media (max-width: 40rem) { .facts--fill { width: 100%; } .sizes > div { grid-template-columns: 7rem minmax(0, 1fr); } }
+  @media (max-width: 40rem) { .sizes dt, .sizes dd { padding-inline: var(--space-sm); } }
+
+  /* One picture at a time, swiped or stepped. */
+  .carousel { position: relative; min-width: 0; }
+  .carousel__track { display: flex; align-items: stretch; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; border-radius: min(1vw, var(--radius-card)); }
+  .carousel__track::-webkit-scrollbar { display: none; }
+  .carousel__slide { flex: 0 0 100%; min-width: 0; scroll-snap-align: start; scroll-snap-stop: always; }
+  .carousel__controls { position: absolute; right: var(--space-sm); bottom: var(--space-sm); display: flex; align-items: center; gap: var(--space-2xs); padding: var(--space-2xs); border-radius: var(--radius-pill); background: var(--scrim); }
+  .carousel__controls .icon-btn { width: 44px; height: 44px; background: transparent; box-shadow: none; }
+  .carousel__controls .icon-btn:hover:not(:disabled) { background: var(--color-paper-3); }
+  .carousel__controls .icon-btn:disabled { color: var(--color-muted); }
+  .carousel__count { min-width: 3.5rem; color: var(--color-ink); font-size: var(--text-sm); line-height: 1; text-align: center; }
 
   /* The menu: dish, what it is, price. */
-  .dish { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: var(--space-2xs) var(--space-lg); padding-block: var(--space-md); border-top: var(--rule-hair) solid var(--color-rule); }
-  .dish h3 { font-size: var(--text-lg); }
-  .dish p { grid-column: 1; font-size: var(--text-md); }
+  .dish { display: grid; align-content: start; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: var(--space-2xs) var(--space-lg); padding-block: var(--space-md); border-top: var(--rule-hair) solid var(--color-rule); }
+  .dish__name { color: var(--color-ink); font-size: var(--text-lg); font-weight: 400; line-height: 1.25; font-variation-settings: "SHRP" 100; }
+  .dish__line { grid-column: 1; font-size: var(--text-md); }
   .dish__price { grid-column: 2; grid-row: 1; color: var(--color-accent); font-size: var(--text-lg); }
+  .dish__price--ask { color: var(--color-muted); font-size: var(--text-md); }
 
   .wide-photo { position: relative; display: flex; align-items: flex-end; min-height: min(84svh, 820px); isolation: isolate; overflow: clip; }
   .wide-photo > picture { position: absolute; inset: 0; z-index: -2; }

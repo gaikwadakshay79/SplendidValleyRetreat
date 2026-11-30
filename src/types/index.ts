@@ -40,9 +40,7 @@ export interface Room {
   extra?: string;
   /** Headline size, for example "8 × 16 ft". Empty while it is not confirmed. */
   size: string;
-  /** Approximate sizes from the drawings, part by part. */
-  sizes: Array<{ part: string; value: string }>;
-  features: string[];
+  amenities: string[];
   /** Rupees a night. Leave out until the rate is confirmed. */
   price?: number;
   images: MediaKey[];
@@ -73,14 +71,21 @@ export type MenuGroupId = 'veg' | 'non-veg';
 export interface Dish {
   name: string;
   line: string;
-  /** Rupees. */
-  price: number;
+  /** Rupees. Leave out until the price is confirmed. */
+  price?: number;
+  /** Also shown in the short menu on the home page. */
+  featured?: boolean;
+}
+
+export interface MenuCourse {
+  title: string;
+  dishes: Dish[];
 }
 
 export interface MenuGroup {
   id: MenuGroupId;
   label: string;
-  dishes: Dish[];
+  courses: MenuCourse[];
 }
 
 /** Where a 360° panorama looks when it opens. Angles in degrees. */

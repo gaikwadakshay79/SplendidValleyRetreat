@@ -112,7 +112,7 @@ export function Component() {
             <p className="lead mt-lg">More from the kitchen, priced per plate.</p>
           </Reveal>
           <div className="lg:col-span-8">
-            <MenuBoard />
+            <MenuBoard short />
           </div>
         </div>
       </section>

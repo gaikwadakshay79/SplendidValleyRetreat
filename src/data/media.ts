@@ -70,33 +70,6 @@ export const mediaLibrary: Record<MediaKey, MediaItem> = {
       source: 'https://commons.wikimedia.org/wiki/File:Kanda_Pohe.jpg',
     },
   },
-  'food-tea': {
-    alt: 'Milky tea in a clay cup',
-    placeholder: true,
-    credit: {
-      author: 'Ravi Dwivedi',
-      licence: 'CC BY-SA 4.0',
-      source: 'https://commons.wikimedia.org/wiki/File:Tea_served_in_Kulhar_in_India.jpg',
-    },
-  },
-  'food-misal': {
-    alt: 'Kolhapuri misal pav with onion, lemon and buttermilk',
-    placeholder: true,
-    credit: {
-      author: 'Ankushkr2020',
-      licence: 'CC BY-SA 4.0',
-      source: 'https://commons.wikimedia.org/wiki/File:Kolhapuri_Misal_Pav.jpg',
-    },
-  },
-  'food-pithla': {
-    alt: 'Bhakri beside a pan of yellow pitla',
-    placeholder: true,
-    credit: {
-      author: 'Om Bankar',
-      licence: 'CC BY-SA 4.0',
-      source: 'https://commons.wikimedia.org/wiki/File:Pithla_Bhakri_NMM_Soc_Thane_Maharashtra_01.jpg',
-    },
-  },
   'room-standin': {
     alt: 'A bright hotel room with a double bed and timber floor',
     placeholder: true,

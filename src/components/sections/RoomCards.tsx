@@ -25,7 +25,7 @@ export function RoomCards() {
               <h3>{room.name}</h3>
               <p className="text-md text-ink num">{guestsLine(room)}</p>
             </div>
-            <p className="mt-2xs text-md text-ink-2">{room.size || room.features[0]}</p>
+            <p className="mt-2xs text-md text-ink-2">{room.size || room.amenities[0]}</p>
             {room.pictureKind === 'photo' ? null : <p className="label mt-2xs">{pictureNote[room.pictureKind]}</p>}
           </Link>
         </Reveal>
