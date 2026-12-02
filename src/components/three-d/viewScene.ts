@@ -1,7 +1,7 @@
 import { withBase } from '@/lib/paths';
 
 /** Must match scripts/hero-view.py, which makes the two files. */
-const AZ = [-125, 25] as const;
+export const AZ = [-125, 25] as const;
 const EL = [-45, 28] as const;
 
 /** Layout per mesh vertex: x, y, z in metres (z north), u, v, and 1 for sky. */

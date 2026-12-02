@@ -550,7 +550,7 @@
   .num .u, .u { color: var(--color-muted); font-size: 0.75em; font-weight: 300; }
 
   /* Home hero: words on plain ground, the point cloud beside them. */
-  .stage-hero { position: relative; display: flex; align-items: center; min-height: max(100svh, 700px); isolation: isolate; overflow: clip; }
+  .stage-hero { position: relative; display: flex; align-items: center; min-height: max(100svh, 700px); isolation: isolate; overflow: clip; touch-action: pan-y pinch-zoom; }
   .stage-hero h1 { max-width: 12ch; font-size: clamp(2.75rem, 5.4vw, 5.25rem); line-height: 1; }
   .stage-hero__copy { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-lg); max-width: 520px; padding-block: calc(var(--header-h) + var(--space-lg)) calc(var(--contact-bar-h) + var(--space-lg)); }
   .cloud { position: absolute; inset: 0; z-index: -1; }
@@ -580,9 +580,10 @@
   }
   @media (max-width: 40rem) {
     .stage-hero .btn { padding-inline: var(--space-md); }
-    .facts { width: 100%; justify-content: flex-start; }
-    .facts > div { padding-inline: var(--space-sm); }
-    .facts dd { font-size: var(--text-md); }
+    /* The two facts share the box evenly, each centred in its half, so the frame has no empty end. */
+    .facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); width: 100%; }
+    .facts > div { align-items: center; padding-inline: var(--space-sm); text-align: center; }
+    .facts dd { font-size: var(--text-lg); }
   }
 
   /* The package: the offer on the poster's green, its five servings on the poster's cream. */
@@ -870,10 +871,10 @@
 
   /* ---- Tablet (40rem to 64rem): two-column layouts with no orphans and no oversized pictures. */
   @media (min-width: 40rem) and (max-width: 63.99rem) {
-    /* A lone last room card spans the row and lies on its side: drawing left, details right. */
-    .room-cards > li:last-child:nth-child(odd) { grid-column: 1 / -1; }
-    .room-cards > li:last-child:nth-child(odd) .room-card { flex-direction: row; }
-    .room-cards > li:last-child:nth-child(odd) .room-art.room-card__art { width: 42%; flex: none; aspect-ratio: auto; }
+    /* Every room card spans the row and lies on its side: drawing left, details right. */
+    .room-cards > li { grid-column: 1 / -1; }
+    .room-cards .room-card { flex-direction: row; }
+    .room-cards .room-art.room-card__art { width: 40%; flex: none; aspect-ratio: auto; }
     /* Rooms page: the drawing beside the details, square, instead of a tall empty frame above them. */
     .room-row { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: start; }
     .room-row .pic-fill::before { padding-top: 100%; }
@@ -932,6 +933,10 @@
   .contact-side .person__phone { display: block; min-height: 0; margin-top: var(--space-3xs); font-size: var(--text-lg); line-height: 1.3; white-space: nowrap; }
   /* Small phones (360px and under): numbers stay on one line, buttons stack instead of spilling out. */
   @media (max-width: 24rem) {
+    /* Small phones: one amenity a line, so none breaks over two, and a wider swipe card. */
+    .room-card .room-card__amenities { grid-template-columns: minmax(0, 1fr); }
+    .room-cards.swipe-row > li { flex-basis: 88%; }
+    .facts dd { font-size: var(--text-md); }
     .contact-side .person { gap: var(--space-xs); }
     .contact-side .person__phone { font-size: var(--text-md); }
     .contact-side .person .icon-btn { width: 40px; height: 40px; }

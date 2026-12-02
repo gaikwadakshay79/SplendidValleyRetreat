@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Picture } from '@/components/common/Picture';
-import { direction, loadViewScene, MESH_STRIDE, POINT_STRIDE, type ViewScene } from './viewScene';
+import { AZ, direction, loadViewScene, MESH_STRIDE, POINT_STRIDE, type ViewScene } from './viewScene';
 
 const PROJECT = `
 uniform vec3 eye; uniform float yaw; uniform vec2 focal; uniform vec2 shift;
@@ -13,25 +13,26 @@ vec4 project(vec3 p, out float bearing) {
 }`;
 
 const SHEET_VERTEX = `
-attribute vec3 p; attribute vec2 uv; attribute float sky;
+attribute vec3 p; attribute vec2 uv;
 ${PROJECT}
-varying vec2 t; varying float s; varying float b;
-void main() { t = uv; s = sky; gl_Position = project(p, b); }`;
+varying vec2 t; varying float b;
+void main() { t = uv; gl_Position = project(p, b); }`;
 
 const SHEET_FRAGMENT = `
 precision mediump float;
 uniform sampler2D picture; uniform vec3 paper; uniform vec3 gold; uniform float sweep;
-varying vec2 t; varying float s; varying float b;
+varying vec2 t; varying float b;
 void main() {
-  vec3 c = texture2D(picture, t).rgb;
+  vec4 texel = texture2D(picture, t);
+  vec3 c = texel.rgb;
+  // The picture's alpha is a pixel-sharp sky matte (scripts/hero-view.py): 1 is land, 0.5 is sky.
+  float sky = clamp((1.0 - texel.a) * 2.008, 0.0, 1.0);
   float l = dot(c, vec3(0.3, 0.55, 0.15));
-  // Sky seen between leaves, which the depth map is too coarse to mark.
-  float gap = smoothstep(0.01, 0.06, c.b - c.r) * smoothstep(0.42, 0.56, l) * step(t.y, 0.4);
   // Late light: the greens deepen, pale things stay cream, the sky sinks into the page.
   c = mix(vec3(l), c, 0.9) * vec3(0.94, 0.97, 0.86);
   c = mix(c * c * 1.1, c, 0.66) * 1.08;
-  c = mix(c, paper + c * 0.26, max(smoothstep(0.2, 1.0, s), gap));
-  c += gold * exp(-abs(b - sweep) * 11.0) * 0.12 * (1.0 - s);
+  c = mix(c, paper + c * 0.26, sky);
+  c += gold * exp(-abs(b - sweep) * 11.0) * 0.12 * (1.0 - sky);
   gl_FragColor = vec4(c, 1.0);
 }`;
 
@@ -83,14 +84,21 @@ function compile(gl: WebGLRenderingContext, vertex: string, fragment: string): W
 }
 
 const SWEEP_SECONDS = 8;
+/** Degrees kept clear of the slice's edges, for the widening of the frame above and below the horizon. */
+const MARGIN = 5;
+const RAD = Math.PI / 180;
+const clamp = (value: number) => Math.max(-1, Math.min(1, value));
 /** The ridge of the right-hand small cottage, where the callout's leader ends. */
-const RIDGE = { azimuth: -37.9, elevation: -13.4, metres: 35 } as const;
+const RIDGE = { azimuth: -37.9, elevation: -13.4 } as const;
 
 /**
- * The home hero's scene: one of the retreat's own 360° views, bent to its
- * estimated depth, so near and far move apart as the view drifts, as the pointer
- * moves and as the page scrolls. A band of light scans it as points. It stops off
- * screen, holds one still frame under reduced motion, and without WebGL shows a
+ * The home hero's scene: a 150° slice of one of the retreat's own 360° views.
+ * The camera stays where the drone was and only turns, as in the tour, so the
+ * photograph is never pulled out of shape. It looks slowly left and right, never
+ * up or down, and follows the mouse, a sideways drag on a phone and the
+ * phone's tilt where the browser allows it without asking. It never turns past
+ * the slice's edges. A band of light scans it as points. It stops off screen,
+ * holds one still frame under reduced motion, and without WebGL shows a
  * photograph.
  */
 export function ViewCloud({ callout }: { callout?: { label: string; figure: string; unit: string } }) {
@@ -130,7 +138,9 @@ export function ViewCloud({ callout }: { callout?: { label: string; figure: stri
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
-      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, picture);
+      // Straight alpha: the matte is read as a number, not as transparency.
+      gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, picture);
       gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
 
       const locate = (program: WebGLProgram) => {
@@ -153,11 +163,18 @@ export function ViewCloud({ callout }: { callout?: { label: string; figure: stri
       const [rx, ry, rz] = direction(RIDGE.azimuth, RIDGE.elevation);
       let frame = 0;
       let visible = true;
-      let pointerX = 0;
-      let pointerY = 0;
+      const hero = canvas.closest<HTMLElement>('.stage-hero') ?? canvas;
+      // Each input is -1..1, left to right; they add up and ease together. The view only turns sideways.
+      const input = { mouseX: 0, dragX: 0, tiltX: 0 };
       let easedX = 0;
-      let easedY = 0;
       let started = 0;
+      let last = 0;
+      /** Where the cottages' ridge lands on screen, before the lens shift. */
+      const project = (yaw: number, focalX: number, focalY: number) => {
+        const x = Math.cos(yaw) * rx - Math.sin(yaw) * rz;
+        const z = Math.sin(yaw) * rx + Math.cos(yaw) * rz;
+        return [(x * focalX) / z, (ry * focalY) / z] as const;
+      };
 
       const draw = (now: number) => {
         const width = canvas.clientWidth;
@@ -171,6 +188,10 @@ export function ViewCloud({ callout }: { callout?: { label: string; figure: stri
         }
         if (!started) started = now;
         const seconds = (now - started) / 1000;
+        // Eased by time, not by frame, so a 120 Hz screen moves like a 60 Hz one.
+        const step = Math.min(0.1, last ? (now - last) / 1000 : 0);
+        last = now;
+        const ease = 1 - Math.exp(-step * 3);
         const aspect = width / height;
         const wide = aspect > 1.15;
         // On a wide screen the cottages sit right of the words; on a phone they are centred.
@@ -178,20 +199,27 @@ export function ViewCloud({ callout }: { callout?: { label: string; figure: stri
         const focalX = focalY / aspect;
         const shiftX = wide ? 0.2 : 0;
         const shiftY = wide ? 0.4 : 0.5;
-        const yaw = ((wide ? -53 : -40) * Math.PI) / 180;
-        easedX += (pointerX - easedX) * 0.045;
-        easedY += (pointerY - easedY) * 0.045;
-        const scrolled = Math.min(1, window.scrollY / height);
-        // The eye moves a few metres; the cottages are 35 away and the hills hundreds.
-        const along = still ? 0 : Math.sin(seconds * 0.22) * 0.9 + easedX * 1.5;
-        const eyeY = still ? 0 : Math.sin(seconds * 0.17) * 0.4 - easedY * 0.7 + scrolled * 2.2;
-        const eyeX = Math.cos(yaw) * along;
-        const eyeZ = -Math.sin(yaw) * along;
+        const home = (wide ? -53 : -40) * RAD;
+        // The bearings at the screen's left and right edges, measured from where the camera faces.
+        const left = Math.atan((-1 - shiftX) / focalX);
+        const right = Math.atan((1 - shiftX) / focalX);
+        // How far it may turn each way before an edge of the slice comes into view.
+        const lowest = (AZ[0] + MARGIN) * RAD - left;
+        const highest = (AZ[1] - MARGIN) * RAD - right;
+        // A gentle look round: about a tenth of what the screen shows, less on a narrow phone.
+        const reach = (right - left) * 0.08 + 1.5 * RAD;
+        easedX += (clamp(input.mouseX + input.dragX + input.tiltX) - easedX) * ease;
+        // A slow look left and right. It quietens while someone steers.
+        const t = seconds * 0.12;
+        const calm = 1 - 0.7 * Math.min(1, Math.abs(easedX));
+        const turn = still ? 0 : clamp(Math.sin(t) * 0.6 * calm + easedX * 0.9) * reach;
+        const yaw = Math.max(lowest, Math.min(highest, home + turn));
+        const [movedX, movedY] = project(yaw, focalX, focalY);
         const phase = still ? 0.62 : (seconds / SWEEP_SECONDS) % 1;
 
         const sweep = -1.3 + phase * phase * (3 - 2 * phase) * 2.8;
         const set = (where: ReturnType<typeof locate>) => {
-          gl.uniform3f(where.eye, eyeX, eyeY, eyeZ);
+          gl.uniform3f(where.eye, 0, 0, 0);
           gl.uniform1f(where.yaw, yaw);
           gl.uniform2f(where.focal, focalX, focalY);
           gl.uniform2f(where.shift, shiftX, shiftY);
@@ -206,7 +234,6 @@ export function ViewCloud({ callout }: { callout?: { label: string; figure: stri
         gl.bindBuffer(gl.ARRAY_BUFFER, vertexBuffer);
         attribute(sheet, 'p', 3, MESH_STRIDE, 0);
         attribute(sheet, 'uv', 2, MESH_STRIDE, 3);
-        attribute(sheet, 'sky', 1, MESH_STRIDE, 5);
         gl.drawElements(gl.TRIANGLES, triangles.length, gl.UNSIGNED_SHORT, 0);
 
         gl.useProgram(dots);
@@ -219,13 +246,8 @@ export function ViewCloud({ callout }: { callout?: { label: string; figure: stri
 
         const pin = calloutRef.current;
         if (pin) {
-          const dx = rx * RIDGE.metres - eyeX;
-          const dy = ry * RIDGE.metres - eyeY;
-          const dz = rz * RIDGE.metres - eyeZ;
-          const x = Math.cos(yaw) * dx - Math.sin(yaw) * dz;
-          const z = Math.sin(yaw) * dx + Math.cos(yaw) * dz;
-          const sx = ((x * focalX) / z + shiftX + 1) * 0.5 * width;
-          const sy = (1 - ((dy * focalY) / z + shiftY)) * 0.5 * height;
+          const sx = (movedX + shiftX + 1) * 0.5 * width;
+          const sy = (1 - (movedY + shiftY)) * 0.5 * height;
           pin.style.transform = `translate(${sx.toFixed(1)}px, ${sy.toFixed(1)}px)`;
           pin.style.opacity = '1';
         }
@@ -245,18 +267,63 @@ export function ViewCloud({ callout }: { callout?: { label: string; figure: stri
       watcher.observe(canvas);
       const resize = new ResizeObserver(wake);
       resize.observe(canvas);
-      const onPointer = (event: PointerEvent) => {
+      // Mouse: where it is over the hero. It settles back to the centre when it leaves the page.
+      const onMouse = (event: PointerEvent) => {
         if (event.pointerType !== 'mouse') return;
-        pointerX = (event.clientX / window.innerWidth) * 2 - 1;
-        pointerY = (event.clientY / window.innerHeight) * 2 - 1;
+        const box = hero.getBoundingClientRect();
+        input.mouseX = clamp(((event.clientX - box.left) / box.width) * 2 - 1);
       };
-      window.addEventListener('pointermove', onPointer, { passive: true });
+      const onMouseLeave = () => {
+        input.mouseX = 0;
+      };
+      // Touch: a sideways drag on the hero turns the view and springs back on release.
+      // The hero allows only vertical panning (CSS), so the page still scrolls.
+      let dragFrom: { x: number; y: number; id: number } | null = null;
+      const onDown = (event: PointerEvent) => {
+        if (event.pointerType === 'mouse' || dragFrom) return;
+        dragFrom = { x: event.clientX, y: event.clientY, id: event.pointerId };
+      };
+      const onDrag = (event: PointerEvent) => {
+        if (!dragFrom || event.pointerId !== dragFrom.id) return;
+        input.dragX = clamp(((event.clientX - dragFrom.x) / hero.clientWidth) * -2.5);
+      };
+      const onUp = (event: PointerEvent) => {
+        if (!dragFrom || event.pointerId !== dragFrom.id) return;
+        dragFrom = null;
+        input.dragX = 0;
+      };
+      // Tilt: only where the browser gives it without a permission prompt (not Safari on iPhone).
+      // The resting angle follows slowly, so however the phone is held becomes the centre.
+      let rest: number | null = null;
+      const onTilt = (event: DeviceOrientationEvent) => {
+        if (event.gamma === null) return;
+        rest ??= event.gamma;
+        rest += (event.gamma - rest) * 0.01;
+        input.tiltX = clamp((event.gamma - rest) / 18);
+      };
+      const askless =
+        typeof DeviceOrientationEvent !== 'undefined' &&
+        typeof (DeviceOrientationEvent as unknown as { requestPermission?: unknown }).requestPermission !== 'function';
+      const coarse = window.matchMedia('(pointer: coarse)').matches;
+      window.addEventListener('pointermove', onMouse, { passive: true });
+      document.documentElement.addEventListener('pointerleave', onMouseLeave);
+      hero.addEventListener('pointerdown', onDown, { passive: true });
+      window.addEventListener('pointermove', onDrag, { passive: true });
+      window.addEventListener('pointerup', onUp);
+      window.addEventListener('pointercancel', onUp);
+      if (askless && coarse && !still) window.addEventListener('deviceorientation', onTilt);
       canvas.dataset.ready = 'true';
       wake();
 
       stop = () => {
         window.cancelAnimationFrame(frame);
-        window.removeEventListener('pointermove', onPointer);
+        window.removeEventListener('pointermove', onMouse);
+        document.documentElement.removeEventListener('pointerleave', onMouseLeave);
+        hero.removeEventListener('pointerdown', onDown);
+        window.removeEventListener('pointermove', onDrag);
+        window.removeEventListener('pointerup', onUp);
+        window.removeEventListener('pointercancel', onUp);
+        window.removeEventListener('deviceorientation', onTilt);
         watcher.disconnect();
         resize.disconnect();
         gl.deleteBuffer(vertexBuffer);
