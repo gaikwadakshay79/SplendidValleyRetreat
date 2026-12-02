@@ -52,7 +52,8 @@ async function main() {
     const width = landscape ? meta.width : meta.height;
     const height = landscape ? meta.height : meta.width;
     const widths = WIDTHS.filter((w) => w <= width);
-    if (widths.length === 0) widths.push(width);
+    // A picture narrower than the largest size also keeps its own full width, so it stays sharp on dense screens.
+    if (widths.at(-1) !== width && width < WIDTHS.at(-1)) widths.push(width);
 
     const srcStat = await fs.stat(input);
     const fallback = path.join(OUT, `${key}-${FALLBACK_WIDTH}.jpg`);

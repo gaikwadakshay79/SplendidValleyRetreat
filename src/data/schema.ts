@@ -23,7 +23,7 @@ function lodging(site: string): Json {
     description: business.description,
     slogan: business.tagline,
     logo: `${site}/brand/logo.png`,
-    image: ['small-cottage', 'cafe-treehouse', 'valley'].map((key) => `${site}/media/${key}-1200.jpg`),
+    image: ['valley', 'cafe-treehouse', 'roof-terrace'].map((key) => `${site}/media/${key}-1200.jpg`),
     telephone: tel(contacts[0].phone),
     email: business.email,
     address: {
@@ -38,7 +38,10 @@ function lodging(site: string): Json {
     hasMap: business.mapUrl,
     sameAs: [business.instagram.url],
     currenciesAccepted: 'INR',
-    numberOfRooms: rooms.reduce((sum, room) => sum + room.units, 0),
+    checkinTime: business.checkIn.iso,
+    checkoutTime: business.checkOut.iso,
+    petsAllowed: business.petsAllowed,
+    numberOfRooms: rooms.filter((room) => !room.comingSoon).reduce((sum, room) => sum + room.units, 0),
     amenityFeature: business.amenities.map((name) => ({ '@type': 'LocationFeatureSpecification', name, value: true })),
     contactPoint: contacts.map((person) => ({
       '@type': 'ContactPoint',
@@ -53,7 +56,7 @@ function lodging(site: string): Json {
 const roomList = (site: string): Json => ({
   '@type': 'ItemList',
   name: `Rooms at ${business.name}`,
-  itemListElement: rooms.map((room, index) => ({
+  itemListElement: rooms.filter((room) => !room.comingSoon).map((room, index) => ({
     '@type': 'ListItem',
     position: index + 1,
     item: {
@@ -62,7 +65,7 @@ const roomList = (site: string): Json => ({
       description: room.summary,
       url: `${site}/rooms#${room.id}`,
       occupancy: { '@type': 'QuantitativeValue', value: room.guests, unitText: 'guests' },
-      amenityFeature: room.amenities.map((name) => ({ '@type': 'LocationFeatureSpecification', name, value: true })),
+      amenityFeature: room.amenities.map((item) => ({ '@type': 'LocationFeatureSpecification', name: item.label, value: true })),
       containedInPlace: { '@id': `${site}/#retreat` },
     },
   })),
@@ -74,15 +77,14 @@ const restaurantMenu = (site: string): Json => ({
   url: `${site}/dining`,
   inLanguage: 'en-IN',
   hasMenuSection: menu.flatMap((group) =>
-    group.courses.filter((course) => course.dishes.some((dish) => dish.price)).map((course) => ({
+    group.courses.map((course) => ({
       '@type': 'MenuSection',
       name: `${group.label}: ${course.title}`,
-      hasMenuItem: course.dishes.filter((dish) => dish.price).map((dish) => ({
+      hasMenuItem: course.dishes.map((dish) => ({
         '@type': 'MenuItem',
         name: dish.name,
         description: dish.line,
         ...(group.id === 'veg' ? { suitableForDiet: 'https://schema.org/VegetarianDiet' } : {}),
-        ...(dish.price ? { offers: { '@type': 'Offer', price: dish.price, priceCurrency: 'INR' } } : {}),
       })),
     })),
   ),

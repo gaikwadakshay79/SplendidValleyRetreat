@@ -1,3 +1,5 @@
+import type { IconName } from '@/data/icons';
+
 /** A key of src/data/media.ts. One key is one picture, in every size the site needs. */
 export type MediaKey = string;
 
@@ -25,8 +27,11 @@ export interface MediaDimensions {
   widths: number[];
 }
 
-/** What a room's pictures are, said under them. */
-export type PictureKind = 'photo' | 'design' | 'building' | 'stand-in';
+/** One thing a room has, with the icon shown beside it. */
+export interface RoomAmenity {
+  icon: IconName;
+  label: string;
+}
 
 export interface Room {
   id: string;
@@ -38,13 +43,11 @@ export interface Room {
   guests: number;
   /** Extra guests on added beds, as shown: "1", "5 to 6". */
   extra?: string;
-  /** Headline size, for example "8 × 16 ft". Empty while it is not confirmed. */
-  size: string;
-  amenities: string[];
-  /** Rupees per person a night, food included. Leave out until the rate is confirmed. */
-  price?: number;
-  images: MediaKey[];
-  pictureKind: PictureKind;
+  amenities: RoomAmenity[];
+  /** The drawing shown in place of a photograph while the room is being built. */
+  art: IconName;
+  /** Shown, but not bookable yet: no price, size or booking button. */
+  comingSoon?: boolean;
 }
 
 export type PackageIcon = 'drink' | 'tea' | 'grill' | 'dinner' | 'breakfast';
@@ -57,6 +60,8 @@ export interface Thali {
 /** One part of the food package, in the order guests are served. */
 export interface PackageItem {
   id: string;
+  /** When in the stay it is served, in words (no clock times: they vary). */
+  when: string;
   title: string;
   line: string;
   tag?: 'Limited' | 'Unlimited';
@@ -70,7 +75,7 @@ export type MenuGroupId = 'veg' | 'non-veg';
 export interface Dish {
   name: string;
   line: string;
-  /** Rupees. Leave out until the price is confirmed. */
+  /** Rupees. Not shown on the site: prices are given on request. */
   price?: number;
   /** Also shown in the short menu on the home page. */
   featured?: boolean;

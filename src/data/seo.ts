@@ -20,45 +20,57 @@ export const siteName = 'Splendid Valley Retreat';
 export const pageSeo = {
   home: {
     path: '/',
-    title: 'Splendid Valley Retreat, Panshet | Cottages near Pune',
+    title: 'Splendid Valley Retreat, Panshet | Forest Stay near Pune',
     description:
-      'A hillside stay in the Panshet forest near Pune. Cottages, dormitories and duplexes for couples and groups, with Maharashtrian food. Call to book.',
+      'A forest stay at Panshet, 47 km from Pune. Cottages and dorms for couples and groups, a shared pool, and Maharashtrian food included. Rated 4.9 on Google.',
     crumb: 'Home',
   },
   rooms: {
     path: '/rooms',
     title: 'Cottages, Dormitories and Duplexes',
     description:
-      'Stay in Panshet: A-frame small cottages, cottages with a tea deck, group dormitories, duplexes with an internal pool and deluxe rooms. Sizes and guests.',
+      'Stay in Panshet: A-frame cottages, cottages with a tea deck, group dormitories for up to 12 and deluxe rooms, food included. Duplexes opening soon.',
     crumb: 'Rooms',
-    image: 'small-cottage',
+    image: 'valley',
   },
   dining: {
     path: '/dining',
     title: 'Food Package and Maharashtrian Menu',
     description:
-      'The stay package from welcome drink and barbecue to unlimited thali dinner and breakfast, plus a veg and non-veg Maharashtrian menu with prices.',
+      'Five meals with every stay, from welcome drink and barbecue to unlimited thali dinner and breakfast, plus a veg and non-veg Maharashtrian menu.',
     crumb: 'Food',
   },
   amenities: {
     path: '/amenities',
-    title: 'Café, Treehouse and 360° Views',
+    title: 'Pool, Café, Treehouse and 360° Views',
     description:
-      'Look around Splendid Valley Retreat in 360°: the open-air café, roof terrace, treehouse deck, lawns and the forested hills of Panshet.',
+      'Look around Splendid Valley Retreat in 360°: the shared pool and shacks, café, roof terrace, treehouse, bonfire nights and the hills of Panshet.',
     crumb: 'The retreat',
-    image: 'cafe-treehouse',
+    image: 'dusk-deck',
   },
   contact: {
     path: '/contact',
     title: 'Book Your Stay in Panshet',
     description:
-      'Book a cottage, dormitory or room at Splendid Valley Retreat, Wadghar, Panshet. Call or WhatsApp Monali Gaikwad on +91 75882 87879, or send your dates.',
+      'Book a cottage, dormitory or room at Splendid Valley Retreat, Vadghar, Panshet. Check in 1 pm, out 11 am. Call or WhatsApp +91 75882 87879.',
     crumb: 'Contact',
+  },
+  terms: {
+    path: '/terms',
+    title: 'Booking Terms',
+    description: 'Advance, cancellation, date changes, check-in times and what every stay includes at Splendid Valley Retreat, Panshet.',
+    crumb: 'Terms',
+  },
+  privacy: {
+    path: '/privacy',
+    title: 'Privacy Policy',
+    description: 'What Splendid Valley Retreat does with the name, phone and dates you send with a booking enquiry, and how to ask us to delete them.',
+    crumb: 'Privacy',
   },
   credits: {
     path: '/credits',
     title: 'Photo Credits',
-    description: 'Credits and sources of the stand-in photographs shown on this site.',
+    description: 'Credits and sources of any stand-in photographs shown on this site.',
     crumb: 'Photo credits',
     noindex: true,
   },

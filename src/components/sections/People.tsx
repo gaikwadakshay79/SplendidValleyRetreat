@@ -2,11 +2,12 @@ import { Phone } from 'lucide-react';
 import { WhatsAppIcon } from '@/components/brand/BrandIcons';
 import { phoneHref, siteConfig, whatsappHref } from '@/config/site';
 
-/** The people who take reservations, the primary contact first. */
-export function People() {
+/** The people who take reservations, the primary contact first. `others` leaves the primary contact out. */
+export function People({ others = false }: { others?: boolean }) {
+  const people = others ? siteConfig.contacts.slice(1) : siteConfig.contacts;
   return (
     <ul className="rows">
-      {siteConfig.contacts.map((person) => (
+      {people.map((person) => (
         <li key={person.phone} className="person">
           <div className="min-w-0">
             <p className="label">{person.name}</p>

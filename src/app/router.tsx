@@ -18,6 +18,8 @@ export const router = createBrowserRouter(
         { path: 'dining', loader: loadDining, shouldRevalidate: keepContent, lazy: () => import('@/pages/Dining') },
         { path: 'amenities', loader: loadAmenities, shouldRevalidate: keepContent, lazy: () => import('@/pages/Amenities') },
         { path: 'contact', loader: loadRooms, shouldRevalidate: keepContent, lazy: () => import('@/pages/Contact') },
+        { path: 'terms', lazy: () => import('@/pages/Terms') },
+        { path: 'privacy', lazy: () => import('@/pages/Privacy') },
         { path: 'credits', lazy: () => import('@/pages/Credits') },
         { path: '*', lazy: () => import('@/pages/NotFound') },
       ],

@@ -1,6 +1,6 @@
 # Splendid Valley Retreat
 
-The website of Splendid Valley Retreat (SVR), Wadghar, Panshet. A static site on Hallmark's Vantage theme, recoloured from the retreat's poster (forest green, cream, gold). Same stack as RoninCreative: React 19, TypeScript, Vite, React Router, TanStack Query, Axios, Ant Design 5, Tailwind CSS 4, Lucide, Motion and Marzipano. Node 22.18 or newer.
+The website of Splendid Valley Retreat (SVR), Vadghar, Panshet. A static site on Hallmark's Vantage theme, recoloured from the retreat's poster (forest green, cream, gold). Same stack as RoninCreative: React 19, TypeScript, Vite, React Router, TanStack Query, Axios, Ant Design 5, Tailwind CSS 4, Lucide, Motion and Marzipano. Node 22.18 or newer.
 
     npm install
     npm run dev        # development server

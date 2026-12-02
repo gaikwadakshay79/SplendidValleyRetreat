@@ -11,17 +11,22 @@ import { listCredits } from '@/lib/media';
  */
 export function Component() {
   useSeo(pageSeo.credits);
+  const credits = listCredits();
 
   return (
     <>
       <PageHero
         title="Photo credits"
-        lead="These stand-ins are shown until the retreat’s own photographs replace them. Each is resized and cropped."
+        lead={
+          credits.length
+            ? 'These stand-ins are shown until the retreat’s own photographs replace them. Each is resized and cropped.'
+            : 'Every picture on the site is the retreat’s own, or a design view of it.'
+        }
       />
       <section className="pb-3xl" aria-label="Credits">
         <div className="shell">
           <ul className="rows">
-            {listCredits().map(({ key, item }) => (
+            {credits.map(({ key, item }) => (
               <li
                 key={key}
                 className="grid grid-cols-[6rem_minmax(0,1fr)] items-center gap-x-lg gap-y-xs py-md sm:grid-cols-[8rem_minmax(0,2fr)_minmax(0,1fr)]"

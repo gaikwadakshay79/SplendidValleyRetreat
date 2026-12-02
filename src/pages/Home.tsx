@@ -1,64 +1,80 @@
 import { Link } from 'react-router-dom';
+import { Icon } from '@/components/common/Icon';
 import { Picture } from '@/components/common/Picture';
 import { Reveal } from '@/components/motion/Reveal';
 import { CtaClose } from '@/components/sections/CtaClose';
-import { MenuBoard } from '@/components/sections/MenuBoard';
-import { PackageCard } from '@/components/sections/PackageCard';
+import { Facilities } from '@/components/sections/Facilities';
+import { FoodStrip } from '@/components/sections/FoodStrip';
+import { Reviews } from '@/components/sections/Reviews';
 import { RoomCards } from '@/components/sections/RoomCards';
+import { VisitInfo } from '@/components/sections/VisitInfo';
 import { ViewCloud } from '@/components/three-d/ViewCloud';
 import { siteConfig } from '@/config/site';
 import { pageSeo } from '@/data/seo';
-import { useRooms } from '@/hooks/useContent';
 import { useSeo } from '@/hooks/useSeo';
+
+/** The three stays to show first. The Rooms page has every kind. */
+const FEATURED_ROOMS = ['small-cottage', 'cottage', 'dormitory'];
 
 export function Component() {
   useSeo(pageSeo.home);
-  const { data: rooms } = useRooms();
-  const stays = rooms?.reduce((sum, room) => sum + room.units, 0);
+  const { drive, google } = siteConfig;
 
   return (
     <>
       <section className="stage-hero" data-enter>
+        <ViewCloud />
         <div className="shell">
           <div className="stage-hero__copy">
-            <h1 className="enter">{siteConfig.tagline}</h1>
-            <p className="lead enter">A hillside stay in the Panshet forest, near Pune.</p>
+            <h1 className="enter">A forest stay at Panshet, near Pune.</h1>
+            <p className="lead enter">Cottages and dorms on a hillside above the backwaters, with a shared pool and every meal included.</p>
             <div className="enter flex flex-wrap gap-sm">
               <Link to="/contact" className="btn">
                 Book your stay
               </Link>
-              <a href="#package" className="btn btn--line">
-                See the package
-              </a>
+              <Link to="/rooms" className="btn btn--line">
+                See the rooms
+              </Link>
             </div>
             <dl className="enter ticks facts">
               <div>
-                <dt>Rooms</dt>
+                <dt>On Google</dt>
                 <dd className="num">
-                  {stays} <span className="u">in total</span>
+                  <Icon name="star" className="facts__star" size={14} /> {google.rating}{' '}
+                  <span className="u">{google.count} reviews</span>
                 </dd>
               </div>
               <div>
-                <dt>Room types</dt>
+                <dt>From Pune</dt>
                 <dd className="num">
-                  {rooms?.length} <span className="u">kinds</span>
-                </dd>
-              </div>
-              <div>
-                <dt>Food package</dt>
-                <dd className="num">
-                  5 <span className="u">servings</span>
+                  {drive.km} <span className="u">km</span>
                 </dd>
               </div>
             </dl>
           </div>
         </div>
-        <ViewCloud callout={{ label: 'Small cottage', figure: '8 × 16', unit: 'ft' }} />
       </section>
 
-      <section id="package" className="section" aria-labelledby="package-title">
+      <section className="section" aria-labelledby="food-title">
         <div className="shell">
-          <PackageCard />
+          <FoodStrip />
+        </div>
+      </section>
+
+      <section className="section" aria-labelledby="rooms-title">
+        <div className="shell">
+          <Reveal className="mb-lg flex flex-wrap items-end justify-between gap-md sm:mb-2xl">
+            <h2 id="rooms-title">Where you’ll stay</h2>
+            <Link to="/rooms" className="link text-md">
+              Compare every room
+            </Link>
+          </Reveal>
+          <RoomCards only={FEATURED_ROOMS} />
+          <Reveal className="mt-xl">
+            <p className="text-md">
+              Also deluxe rooms for up to three. Duplexes with their own pool inside are <span className="text-accent">opening soon</span>.
+            </p>
+          </Reveal>
         </div>
       </section>
 
@@ -74,30 +90,23 @@ export function Component() {
         </Reveal>
       </section>
 
-      <section className="section" aria-labelledby="rooms-title">
+      <section className="section" aria-labelledby="retreat-title">
         <div className="shell">
-          <Reveal className="mb-2xl flex flex-wrap items-end justify-between gap-md">
-            <h2 id="rooms-title">Cottages, dorms and duplexes</h2>
-            <Link to="/rooms" className="link text-md">
-              Compare the rooms
+          <Reveal className="mb-lg flex flex-wrap items-end justify-between gap-md sm:mb-2xl">
+            <div className="flex flex-col gap-md">
+              <h2 id="retreat-title">At the retreat</h2>
+              <p className="lead">A shared pool with shacks and a baby pool, the café and roof terrace, the treehouse, and bonfire and music nights.</p>
+            </div>
+            <Link to="/amenities" className="link text-md">
+              See the retreat
             </Link>
           </Reveal>
-          <RoomCards />
+          <Facilities compact />
         </div>
       </section>
 
-      <section className="section" aria-labelledby="menu-title">
-        <div className="shell grid grid-cols-1 gap-x-col gap-y-xl lg:grid-cols-12">
-          <Reveal className="lg:col-span-4">
-            <h2 id="menu-title">Maharashtrian dishes</h2>
-            <p className="lead mt-lg">More from the kitchen, priced per plate.</p>
-          </Reveal>
-          <div className="lg:col-span-8">
-            <MenuBoard short />
-          </div>
-        </div>
-      </section>
-
+      <Reviews />
+      <VisitInfo />
       <CtaClose />
     </>
   );

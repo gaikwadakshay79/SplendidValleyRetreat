@@ -1,6 +1,5 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { inr } from '@/config/site';
 import { useMenu } from '@/hooks/useContent';
 import type { Dish, MenuGroupId } from '@/types';
 import { LoadError } from './LoadError';
@@ -12,7 +11,6 @@ function DishList({ dishes }: { dishes: Dish[] }) {
         <li key={dish.name} className="dish">
           <p className="dish__name">{dish.name}</p>
           <p className="dish__line">{dish.line}</p>
-          {dish.price ? <span className="dish__price num">{inr(dish.price)}</span> : <span className="dish__price dish__price--ask">Ask</span>}
         </li>
       ))}
     </ul>

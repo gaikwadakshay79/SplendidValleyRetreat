@@ -36,7 +36,9 @@ export function direction(azimuth: number, elevation: number): [number, number, 
  * band of light that scans it.
  */
 export async function loadViewScene(): Promise<ViewScene> {
-  const [picture, depth] = await Promise.all([load('/hero/view.webp'), load('/hero/depth.png')]);
+  // Phones get the half-size picture: the sheet is the same, and 450 KB lighter.
+  const texture = window.innerWidth < 960 ? '/hero/view-small.webp' : '/hero/view.webp';
+  const [picture, depth] = await Promise.all([load(texture), load('/hero/depth.png')]);
   const canvas = document.createElement('canvas');
   canvas.width = depth.naturalWidth;
   canvas.height = depth.naturalHeight;

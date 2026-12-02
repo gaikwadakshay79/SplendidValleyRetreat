@@ -9,23 +9,24 @@ function normaliseBase(value: string | undefined): string {
   return trimmed ? `/${trimmed}/` : '/';
 }
 
-/** Preloads the one font file every page paints with, so the display face never swaps late. */
+/**
+ * Preloads the two font files the first screens paint with: Geologica for all
+ * text, Cormorant for the food package. Neither then arrives late and reflows
+ * the words already on screen.
+ */
 function preloadDisplayFont(base: string): Plugin {
   return {
     name: 'svr:preload-font',
     transformIndexHtml(html, ctx) {
       if (!ctx.bundle) return html;
-      const font = Object.keys(ctx.bundle).find((file) => /geologica-latin-shrp-normal.*\.woff2$/.test(file));
-      if (!font) return html;
+      const fonts = Object.keys(ctx.bundle).filter((file) => /(geologica-latin-shrp|cormorant-latin-wght)-normal.*\.woff2$/.test(file));
       return {
         html,
-        tags: [
-          {
-            tag: 'link',
-            attrs: { rel: 'preload', as: 'font', type: 'font/woff2', href: `${base}${font}`, crossorigin: '' },
-            injectTo: 'head',
-          },
-        ],
+        tags: fonts.map((font) => ({
+          tag: 'link',
+          attrs: { rel: 'preload', as: 'font', type: 'font/woff2', href: `${base}${font}`, crossorigin: '' },
+          injectTo: 'head' as const,
+        })),
       };
     },
   };

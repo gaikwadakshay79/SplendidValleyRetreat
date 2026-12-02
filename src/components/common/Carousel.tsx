@@ -1,7 +1,7 @@
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { useRef, useState } from 'react';
 import type { MediaKey } from '@/types';
-import { Frame } from './Picture';
+import { Frame, NoPhoto } from './Picture';
 
 interface CarouselProps {
   images: MediaKey[];
@@ -23,7 +23,7 @@ export function Carousel({ images, label, sizes, frameClassName = '', slot }: Ca
   const [index, setIndex] = useState(0);
 
   const [only] = images;
-  if (!only) return null;
+  if (!only) return <NoPhoto frameClassName={frameClassName} />;
   if (images.length === 1) return <Frame media={only} slot={slot} sizes={sizes} frameClassName={frameClassName} />;
 
   const show = (next: number) => {

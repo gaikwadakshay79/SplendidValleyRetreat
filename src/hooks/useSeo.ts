@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import { siteConfig } from '@/config/site';
-import { formatTitle, siteName } from '@/data/seo';
+import { formatTitle, pageSeo, siteName } from '@/data/seo';
 import { mediaSharePath } from '@/lib/media';
 
 export interface SeoInput {
@@ -48,8 +48,34 @@ function upsertLink(rel: string, href: string | null) {
  * tags. scripts/postbuild.mjs writes the same values into the static HTML of
  * every route at build time; this hook keeps them right while navigating.
  *
- * Structured data is only in the static HTML (src/data/schema.ts).
+ * Structured data (src/data/schema.ts) is written into the static HTML too,
+ * and swapped here for the page's own on every navigation. It is loaded on
+ * demand, so the menu and room data it reads stay out of the first download.
  */
+function syncStructuredData(path: string, noindex: boolean) {
+  const current = document.getElementById('structured-data');
+  const page = Object.values(pageSeo).find((item) => item.path === path);
+  if (noindex || !page) {
+    current?.remove();
+    return () => {};
+  }
+  let live = true;
+  void import('@/data/schema').then(({ schemaFor }) => {
+    if (!live) return;
+    let script = document.getElementById('structured-data');
+    if (!script) {
+      script = document.createElement('script');
+      script.id = 'structured-data';
+      script.setAttribute('type', 'application/ld+json');
+      document.head.appendChild(script);
+    }
+    script.textContent = JSON.stringify(schemaFor(page, siteConfig.url));
+  });
+  return () => {
+    live = false;
+  };
+}
+
 export function useSeo({ title, description, path, image, type = 'website', noindex = false }: SeoInput) {
   useEffect(() => {
     const fullTitle = formatTitle(title);
@@ -74,5 +100,6 @@ export function useSeo({ title, description, path, image, type = 'website', noin
     upsertMeta('name', 'twitter:title', fullTitle);
     upsertMeta('name', 'twitter:description', description);
     upsertMeta('name', 'twitter:image', imageUrl);
+    return syncStructuredData(path, noindex);
   }, [title, description, path, image, type, noindex]);
 }

@@ -1,29 +1,31 @@
+import { MapPin, Navigation } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { GmailIcon, InstagramIcon } from '@/components/brand/BrandIcons';
 import { LogoFull } from '@/components/brand/Mark';
 import { primaryNav } from '@/config/navigation';
 import { phoneHref, siteConfig } from '@/config/site';
+import { listCredits } from '@/lib/media';
 
 const year = new Date().getFullYear();
 
-/** Statement footer: the poster's closing line set large, then the real links. */
+/** Footer: the logo with the poster's closing line, then pages, where to find us and who to call. */
 export function Footer() {
   const { address, contacts, email, instagram } = siteConfig;
   return (
     <footer className="site-footer">
       <div className="shell">
-        <div className="flex flex-col-reverse items-start justify-between gap-xl sm:flex-row sm:items-end">
-          <p className="statement">{siteConfig.closing}</p>
+        <div className="foot-brand">
           <LogoFull className="footer-mark" />
+          <p className="foot-brand__line">{siteConfig.closing}</p>
         </div>
 
-        <div className="mt-2xl grid grid-cols-2 gap-x-col gap-y-xl lg:grid-cols-12">
-          <nav aria-label="Footer" className="lg:col-span-3">
+        <div className="foot-cols">
+          <nav aria-label="Footer" className="foot-col">
             <p className="label">Pages</p>
-            <ul className="mt-sm flex flex-col gap-xs">
+            <ul className="foot-list">
               {primaryNav.map((item) => (
                 <li key={item.to}>
-                  <Link to={item.to} className="link text-md">
+                  <Link to={item.to} className="foot-link">
                     {item.label}
                   </Link>
                 </li>
@@ -31,43 +33,47 @@ export function Footer() {
             </ul>
           </nav>
 
-          <div className="lg:col-span-3">
+          <div className="foot-col">
             <p className="label">Find us</p>
-            <address className="mt-sm text-md not-italic">
-              {address.line}, {address.town}
-              <br />
-              {address.postcode}
-            </address>
-            <p className="mt-xs">
-              <a className="link text-md" href={siteConfig.mapUrl} target="_blank" rel="noreferrer">
-                Open the map
-              </a>
-            </p>
-            <p className="mt-xs flex items-center gap-xs">
-              <InstagramIcon size={18} className="shrink-0 text-accent" />
-              <a className="link text-md" href={instagram.url} target="_blank" rel="noreferrer">
-                Instagram
-              </a>
-            </p>
+            <ul className="foot-list">
+              <li className="foot-text">
+                <MapPin size={18} strokeWidth={1.5} aria-hidden="true" />
+                <address className="not-italic">
+                  {address.line}, {address.town} {address.postcode}
+                </address>
+              </li>
+              <li>
+                <a className="foot-link" href={siteConfig.mapUrl} target="_blank" rel="noreferrer">
+                  <Navigation size={18} strokeWidth={1.5} aria-hidden="true" />
+                  Open the map
+                </a>
+              </li>
+              <li>
+                <a className="foot-link" href={instagram.url} target="_blank" rel="noreferrer">
+                  <InstagramIcon size={18} />
+                  Instagram
+                </a>
+              </li>
+              <li>
+                <a className="foot-link min-w-0 break-all" href={`mailto:${email}`}>
+                  <GmailIcon size={18} />
+                  {email}
+                </a>
+              </li>
+            </ul>
           </div>
 
-          <div className="col-span-2 lg:col-span-5 lg:col-start-8">
+          <div className="foot-col foot-col--wide">
             <p className="label">Reservations</p>
-            <ul className="mt-sm flex flex-col gap-xs">
+            <ul className="foot-list foot-list--people">
               {contacts.map((person) => (
-                <li key={person.phone} className="flex flex-wrap justify-between gap-x-md text-md">
-                  <span>{person.name}</span>
-                  <a className="link num" href={phoneHref(person.phone)}>
+                <li key={person.phone}>
+                  <span className="foot-name">{person.name}</span>
+                  <a className="foot-link num" href={phoneHref(person.phone)}>
                     {person.phone}
                   </a>
                 </li>
               ))}
-              <li className="flex items-center gap-xs text-md">
-                <GmailIcon size={18} className="shrink-0 text-accent" />
-                <a className="link min-w-0 break-words" href={`mailto:${email}`}>
-                  {email}
-                </a>
-              </li>
             </ul>
           </div>
         </div>
@@ -76,11 +82,27 @@ export function Footer() {
           <p>
             © {year} {siteConfig.name}, {siteConfig.place}
           </p>
-          <p>
-            <Link to="/credits" className="link text-muted">
-              Photo credits
-            </Link>
-          </p>
+          <nav aria-label="Terms and privacy">
+            <ul className="flex flex-wrap gap-x-lg gap-y-xs">
+              <li>
+                <Link to="/terms" className="link text-ink-2">
+                  Booking terms
+                </Link>
+              </li>
+              <li>
+                <Link to="/privacy" className="link text-ink-2">
+                  Privacy policy
+                </Link>
+              </li>
+              {listCredits().length > 0 ? (
+                <li>
+                  <Link to="/credits" className="link text-ink-2">
+                    Photo credits
+                  </Link>
+                </li>
+              ) : null}
+            </ul>
+          </nav>
         </div>
       </div>
     </footer>

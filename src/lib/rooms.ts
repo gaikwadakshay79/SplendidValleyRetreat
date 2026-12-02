@@ -1,12 +1,18 @@
-import type { PictureKind, Room } from '@/types';
+import type { Room } from '@/types';
 
-/** "2 guests", or "2 + 1 guests" when extra beds can be added. */
-export const guestsLine = (room: Room): string => `${room.guests}${room.extra ? ` + ${room.extra}` : ''} guests`;
+/** "2 guests", or "2 guests + 1 on a mattress" when extra guests can stay on mattresses. */
+export function guestsLine(room: Room): string {
+  const extra = Number.parseInt(room.extra ?? '0', 10) || 0;
+  const base = `${room.guests} guest${room.guests === 1 ? '' : 's'}`;
+  if (!extra) return base;
+  return `${base} + ${extra} on ${extra === 1 ? 'a mattress' : 'mattresses'}`;
+}
 
-/** Said under a picture that is not a photograph of the finished room. */
-export const pictureNote: Record<PictureKind, string> = {
-  photo: 'Photographed November 2026',
-  design: 'Design view',
-  building: 'Being built, photographed November 2026',
-  'stand-in': 'Stand-in picture',
-};
+/** Most guests one booking of this kind can hold: every unit, extra guests included. */
+export function capacity(room: Room): number {
+  const extra = Number.parseInt(room.extra?.split(' ').pop() ?? '0', 10) || 0;
+  return room.units * (room.guests + extra);
+}
+
+/** Said over a room's drawing, in place of a photograph. Every room is still being built. */
+export const artNote = (): string => 'Photos soon';

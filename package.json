@@ -13,7 +13,8 @@
     "media": "node scripts/build-media.mjs",
     "icons": "node scripts/build-icons.mjs",
     "predev": "npm run media",
-    "prebuild": "npm run media"
+    "prebuild": "npm run media",
+    "icons:preview": "node scripts/icons-preview.mjs"
   },
   "dependencies": {
     "@ant-design/cssinjs": "^1.24.0",

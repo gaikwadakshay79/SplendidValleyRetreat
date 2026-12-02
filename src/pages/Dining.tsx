@@ -10,7 +10,10 @@ export function Component() {
   useSeo(pageSeo.dining);
   return (
     <>
-      <PageHero title="Eat with us, from welcome drink to breakfast." lead="The package first, then the full menu with prices." />
+      <PageHero
+        title="Eat with us, from welcome drink to breakfast."
+        lead="Five meals come with every stay. The menu below is extra: ask us for prices. Food photographs are coming soon."
+      />
       <section className="pb-3xl" aria-labelledby="package-title">
         <div className="shell">
           <PackageCard />
@@ -20,7 +23,7 @@ export function Component() {
         <div className="shell grid grid-cols-1 gap-x-col gap-y-xl lg:grid-cols-12">
           <Reveal className="lg:col-span-4">
             <h2 id="menu-title">The menu</h2>
-            <p className="lead mt-lg">Maharashtrian dishes, priced per plate. Ask us where no price is shown.</p>
+            <p className="lead mt-lg">Maharashtrian dishes, made to order. Ask us for prices when you book.</p>
           </Reveal>
           <div className="lg:col-span-8">
             <MenuBoard />

@@ -1,20 +1,14 @@
 import { Carousel } from '@/components/common/Carousel';
 import { Reveal } from '@/components/motion/Reveal';
 import { CtaClose } from '@/components/sections/CtaClose';
+import { Facilities } from '@/components/sections/Facilities';
 import { LoadError } from '@/components/sections/LoadError';
 import { PageHero } from '@/components/sections/PageHero';
+import { Reviews } from '@/components/sections/Reviews';
 import { PanoViewer } from '@/components/three-d/PanoViewer';
 import { pageSeo } from '@/data/seo';
 import { usePanoramas } from '@/hooks/useContent';
 import { useSeo } from '@/hooks/useSeo';
-
-const places = [
-  { title: 'Open-air café', line: 'Covered, railed and open to the lawns.' },
-  { title: 'Roof terrace', line: 'Tables and tents above the café, with the hills around.' },
-  { title: 'Treehouse deck', line: 'A railed platform built around a living tree.' },
-  { title: 'Pool', line: 'Ask us about pool timings when you book.' },
-  { title: 'Wi-Fi', line: 'For when you need to check in with the world.' },
-];
 
 export function Component() {
   useSeo(pageSeo.amenities);
@@ -31,28 +25,27 @@ export function Component() {
       </section>
 
       <section className="section" aria-labelledby="places-title">
-        <div className="shell grid grid-cols-1 gap-x-col gap-y-xl lg:grid-cols-12">
-          <Reveal className="pic-fill lg:col-span-7">
-            <Carousel
-              images={['cafe-treehouse', 'roof-terrace', 'treehouse', 'gardens', 'ridge']}
-              label="Pictures of the retreat"
-              sizes="(min-width: 64rem) 55vw, 100vw"
-              frameClassName="h-full"
-            />
+        <div className="shell flex flex-col gap-2xl">
+          <Reveal className="grid grid-cols-1 gap-x-col gap-y-xl lg:grid-cols-12">
+            <div className="flex flex-col gap-md lg:col-span-5">
+              <h2 id="places-title" className="level-top">
+                Where you spend the day
+              </h2>
+              <p className="lead">A shared pool with shacks, a gazebo and a baby pool. The café and its roof terrace, the treehouse, and evenings round the bonfire.</p>
+            </div>
+            <div className="pic-fill lg:col-span-7">
+              <Carousel
+                images={['dusk-deck', 'cafe-treehouse', 'roof-terrace', 'treehouse', 'gardens', 'ridge']}
+                label="Pictures of the retreat"
+                sizes="(min-width: 64rem) 55vw, 100vw"
+                frameClassName="h-full"
+              />
+            </div>
           </Reveal>
-          <Reveal index={1} className="lg:col-span-5">
-            <h2 id="places-title" className="level-top">Where you spend the day</h2>
-            <ul className="rows mt-xl">
-              {places.map((place) => (
-                <li key={place.title} className="py-md">
-                  <h3>{place.title}</h3>
-                  <p className="mt-2xs text-md">{place.line}</p>
-                </li>
-              ))}
-            </ul>
-          </Reveal>
+          <Facilities />
         </div>
       </section>
+      <Reviews />
       <CtaClose />
     </>
   );

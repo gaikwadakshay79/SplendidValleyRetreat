@@ -1,34 +1,59 @@
 import { Link } from 'react-router-dom';
-import { Frame } from '@/components/common/Picture';
+import { Icon } from '@/components/common/Icon';
 import { Reveal } from '@/components/motion/Reveal';
-import { inr } from '@/config/site';
 import { useRooms } from '@/hooks/useContent';
-import { guestsLine, pictureNote } from '@/lib/rooms';
+import { guestsLine } from '@/lib/rooms';
 import { LoadError } from './LoadError';
+import { RoomArt } from './RoomArt';
 
-/** Five kinds of stay as picture cards: two wide, three across. Each opens its place on the Rooms page. */
-export function RoomCards() {
+/** Amenities a card shows before "+ N more". */
+const SHOWN = 6;
+
+interface RoomCardsProps {
+  /** Only these rooms, in this order. Every room when left out. */
+  only?: string[];
+}
+
+/** Kinds of stay as cards: the drawing, who it sleeps, and its first six amenities. Each opens its place on the Rooms page. */
+export function RoomCards({ only }: RoomCardsProps) {
   const { data: rooms, isError, refetch } = useRooms();
   if (isError) return <LoadError what="The rooms" retry={() => void refetch()} />;
+  const shown = only ? only.map((id) => rooms?.find((room) => room.id === id)).filter((room) => room !== undefined) : rooms;
 
   return (
-    <ul className="grid grid-cols-1 gap-x-col gap-y-xl sm:grid-cols-2 lg:grid-cols-6">
-      {rooms?.map((room, index) => (
-        <Reveal as="li" key={room.id} index={index} className={index < 2 ? 'lg:col-span-3' : 'lg:col-span-2'}>
-          <Link to={`/rooms#${room.id}`} className="row-link block no-underline">
-            <Frame
-              media={room.images[0] ?? ''}
-              slot={room.id}
-              sizes={index < 2 ? '(min-width: 64rem) 46vw, (min-width: 40rem) 50vw, 100vw' : '(min-width: 64rem) 30vw, (min-width: 40rem) 50vw, 100vw'}
-              frameClassName={`${index < 2 ? 'aspect-[3/2]' : 'aspect-[4/3]'} ${room.pictureKind === 'design' ? 'frame--design' : ''}`}
-            />
-            <div className="flex flex-wrap items-baseline justify-between gap-x-md pt-md">
-              <h3>{room.name}</h3>
-              <p className="text-md text-ink num">{guestsLine(room)}</p>
+    <ul
+      className={
+        only
+          ? 'room-cards swipe-row sm:grid sm:grid-cols-2 sm:gap-md lg:grid-cols-3'
+          : 'room-cards grid grid-cols-1 gap-md sm:grid-cols-2 lg:grid-cols-3'
+      }
+    >
+      {shown?.map((room, index) => (
+        <Reveal as="li" key={room.id} index={index} className="flex">
+          <Link to={`/rooms#${room.id}`} className="room-card">
+            <RoomArt room={room} className="room-card__art" />
+            <div className="room-card__body">
+              <div className="room-card__head">
+                <h3>{room.name}</h3>
+                <p className="room-card__guests num">
+                  <Icon name="guests" size={18} />
+                  {guestsLine(room)}
+                </p>
+              </div>
+              <ul className="room-card__amenities" aria-label={`${room.name} has`}>
+                {room.amenities.slice(0, SHOWN).map((item) => (
+                  <li key={item.label}>
+                    <Icon name={item.icon} size={18} />
+                    <span>{item.label}</span>
+                  </li>
+                ))}
+              </ul>
+              {room.amenities.length > SHOWN && <p className="room-card__extra">+ {room.amenities.length - SHOWN} more</p>}
+              <span className="room-card__more" aria-hidden="true">
+                See what it has
+                <span>→</span>
+              </span>
             </div>
-            <p className="mt-2xs text-md text-ink-2">{room.size || room.amenities[0]}</p>
-            {room.price ? <p className="mt-2xs text-md text-ink num">{inr(room.price)} per person a night</p> : null}
-            {room.pictureKind === 'photo' ? null : <p className="label mt-2xs">{pictureNote[room.pictureKind]}</p>}
           </Link>
         </Reveal>
       ))}

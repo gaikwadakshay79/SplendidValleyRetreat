@@ -1,17 +1,9 @@
-import { Coffee, ConciergeBell, CupSoda, Flame, Sunrise, type LucideIcon } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import { Icon } from '@/components/common/Icon';
 import { Reveal } from '@/components/motion/Reveal';
 import { usePackage } from '@/hooks/useContent';
-import type { PackageIcon } from '@/types';
 import { LoadError } from './LoadError';
-
-const icons: Record<PackageIcon, LucideIcon> = {
-  drink: CupSoda,
-  tea: Coffee,
-  grill: Flame,
-  dinner: ConciergeBell,
-  breakfast: Sunrise,
-};
+import { packageIcons } from './packageIcons';
 
 /** The poster's "Included in package" list: the offer on green, the five servings on cream. */
 export function PackageCard() {
@@ -22,7 +14,7 @@ export function PackageCard() {
     <Reveal className="card-print">
       <div className="card-print__head">
         <div>
-          <h2 id="package-title">Included in package</h2>
+          <h2 id="package-title">Included in every stay</h2>
           <p className="mt-sm text-md">Five servings, from your arrival to the next morning.</p>
         </div>
         <div className="flex flex-col items-start gap-md">
@@ -34,7 +26,6 @@ export function PackageCard() {
       </div>
       <ol className="card-print__list">
         {items?.map((item, index) => {
-          const Icon = icons[item.icon];
           return (
             <li key={item.id} className="serving">
               <span className="serving__no" aria-hidden="true">
@@ -57,7 +48,7 @@ export function PackageCard() {
                   </dl>
                 ) : null}
               </div>
-              <Icon className="serving__icon" size={24} strokeWidth={1.25} aria-hidden="true" />
+              <Icon name={packageIcons[item.icon]} className="serving__icon" size={28} />
             </li>
           );
         })}

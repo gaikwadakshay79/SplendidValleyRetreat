@@ -81,7 +81,7 @@ export default function MobileMenu({ open, onClose }: MobileMenuProps) {
               {contactCta.label}
             </Link>
             <a href={phoneHref(mainContact.phone)} className="btn btn--line w-full">
-              Call {mainContact.name}
+              Call us
             </a>
           </div>
         </div>

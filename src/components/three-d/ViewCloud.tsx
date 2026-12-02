@@ -292,6 +292,8 @@ export function ViewCloud({ callout }: { callout?: { label: string; figure: stri
 
   return (
     <div className="cloud">
+      {/* The same cottages as a still photograph: seen at once, and kept while the scene loads or under reduced data. */}
+      <Picture media="small-cottage" sizes="(min-width: 60rem) 70vw, 100vw" alt="" priority className="cloud__still" />
       <canvas
         ref={canvasRef}
         className="cloud__canvas"

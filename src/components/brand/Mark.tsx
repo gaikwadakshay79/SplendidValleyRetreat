@@ -1,4 +1,5 @@
-import emblem from '@/assets/brand/emblem-small.svg';
+/* The header mark is a WebP render of emblem-small.svg at twice its shown height: 9 KB instead of 24 KB. */
+import emblem from '@/assets/brand/emblem-small.webp';
 import logo from '@/assets/brand/logo.svg';
 
 interface MarkProps {

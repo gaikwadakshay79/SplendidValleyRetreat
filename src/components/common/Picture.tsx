@@ -63,3 +63,12 @@ export function Frame({ frameClassName = '', slot, ...picture }: FrameProps) {
     </figure>
   );
 }
+
+/** Holds a picture's place, at the same size, until the retreat's own photograph arrives. */
+export function NoPhoto({ frameClassName = '', label = 'Photos coming soon' }: { frameClassName?: string; label?: string }) {
+  return (
+    <figure className={`frame frame--empty ${frameClassName}`}>
+      <figcaption className="frame__empty-label">{label}</figcaption>
+    </figure>
+  );
+}
