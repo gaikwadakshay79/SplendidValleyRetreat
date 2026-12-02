@@ -1,0 +1,1 @@
+function e(e){let t=Number.parseInt(e.extra??`0`,10)||0,n=`${e.guests} guest${e.guests===1?``:`s`}`;return t?`${n} + ${t} on ${t===1?`a mattress`:`mattresses`}`:n}function t(e){let t=Number.parseInt(e.extra?.split(` `).pop()??`0`,10)||0;return e.units*(e.guests+t)}var n=()=>`Photos soon`;export{t as n,e as r,n as t};

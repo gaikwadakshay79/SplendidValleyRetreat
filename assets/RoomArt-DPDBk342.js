@@ -1,0 +1,1 @@
+import{r as e}from"./LoadError-CFwMwGLr.js";import{t}from"./rooms-DrbGmXjC.js";import{o as n}from"./site-D42MQPeU.js";var r=n();function i({room:n,className:i=``}){return(0,r.jsxs)(`figure`,{className:`frame room-art ${i}`,children:[(0,r.jsx)(e,{name:n.art,size:112,className:`room-art__icon`}),(0,r.jsx)(`figcaption`,{className:`room-art__note`,children:t()})]})}export{i as t};
