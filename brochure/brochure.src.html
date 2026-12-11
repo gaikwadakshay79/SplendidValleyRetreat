@@ -198,16 +198,16 @@ svg.ic-fill { fill: currentColor; stroke: none; }
 }
 .food .t .kicker { font-size: 15px; }
 .meals { position: absolute; left: 296px; right: var(--edge); top: 140px; }
-.meal { display: grid; grid-template-columns: 34px 1fr; gap: 12px; padding: 14px 0; border-bottom: 1px solid var(--rule); }
+.meal { display: grid; grid-template-columns: 34px 1fr; gap: 14px; padding: 30px 0; border-bottom: 1px solid var(--rule); }
 .meal:last-child { border-bottom: 0; }
 .meal svg.ic { width: 28px; height: 28px; color: var(--gold-deep); stroke-width: 1.4; margin-top: 1px; }
-.meal h3 { font-size: 14px; font-weight: 600; color: var(--forest); display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap; }
+.meal h3 { font-size: 17px; font-weight: 600; color: var(--forest); display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap; }
 .meal h3 .when { font-weight: 500; color: var(--bronze); font-size: 12.5px; }
 .meal h3 .tag { font-size: 9.5px; letter-spacing: .08em; text-transform: uppercase; font-weight: 600; color: var(--forest); background: rgb(227 182 98 / .55); padding: 2px 8px; border-radius: 999px; }
-.meal p { font-size: 11.5px; color: var(--ink-2); margin-top: 2px; }
+.meal p { font-size: 13px; color: var(--ink-2); margin-top: 2px; }
 .meal .opts { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 6px; }
-.meal .opts div { font-size: 10.5px; color: var(--ink-2); line-height: 1.38; }
-.meal .opts b { display: block; color: var(--forest); font-size: 11.5px; font-weight: 600; margin-bottom: 1px; }
+.meal .opts div { font-size: 11.5px; color: var(--ink-2); line-height: 1.38; }
+.meal .opts b { display: block; color: var(--forest); font-size: 13px; font-weight: 600; margin-bottom: 1px; }
 .food .note { position: absolute; left: 296px; right: var(--edge); bottom: 80px; display: flex; align-items: center; gap: 12px; background: var(--cream); border: 1px solid var(--rule); border-radius: 12px; padding: 10px 16px; font-size: 11.5px; color: var(--ink-2); }
 .food .note svg.ic { width: 24px; height: 24px; color: var(--gold-deep); }
 .food .note b { color: var(--forest); font-weight: 600; }
@@ -353,7 +353,7 @@ svg.ic-fill { fill: currentColor; stroke: none; }
     <span><svg class="ic"><use href="#i-utensils"/></svg>Room service</span>
     <span><svg class="ic"><use href="#i-square-parking"/></svg>Free parking</span>
   </div>
-  <div class="price-strip"><div class="big">₹2,500<small>per person</small></div><div class="vr"></div><p><b>Your room and every meal, in one price.</b> Choose any room. Children above 6 years: <b>₹1,000</b>.</p></div>
+  <div class="price-strip"><div class="big">₹2,500<small>per person</small></div><div class="vr"></div><p><b>Your room and every meal, in one price.</b> Choose any room. Children 6 to 12: <b>₹1,000</b>. Above 12: <b>₹1,500</b>.</p></div>
   <div class="soon"><svg class="ic"><use href="#i-house"/></svg><span><b>Coming soon:</b> Cottage <i>·</i> Dormitory <i>·</i> Duplex with its own pool</span></div>
   <div class="ask">
     <svg class="wave" viewBox="0 0 794 104" preserveAspectRatio="none"><path d="M0 40 C 220 14, 470 56, 794 26 L794 104 L0 104 Z"/></svg>
@@ -369,9 +369,7 @@ svg.ic-fill { fill: currentColor; stroke: none; }
   </div>
   <div class="photo" role="img" aria-label="Skewers on the barbecue at night, below the lit treehouse deck"></div>
   <div class="meals">
-    <div class="meal"><svg class="ic"><use href="#i-cup-soda"/></svg><div><h3>Welcome drink <span class="when">On arrival</span></h3><p>A refreshing start to your stay.</p></div></div>
     <div class="meal"><svg class="ic"><use href="#i-coffee"/></svg><div><h3>Evening tea <span class="when">5:00 PM</span></h3><p>Tea with kanda bhaji, batata bhaji and batata wada.</p></div></div>
-    <div class="meal"><svg class="ic"><use href="#i-flame"/></svg><div><h3>Barbecue <span class="tag">Limited</span></h3><p>Paneer tikka or chicken tikka, off the grill.</p></div></div>
     <div class="meal"><svg class="ic"><use href="#i-soup"/></svg><div><h3>Dinner <span class="when">8:30 PM</span> <span class="tag">Unlimited</span></h3><p>Choose one thali for each guest when you book.</p>
       <div class="opts">
         <div><b>Veg thali</b>Paneer masala, sukki bhaji (as available), dal, rice, chapati or bhakri, sweet, papad and pickle.</div>
@@ -379,7 +377,7 @@ svg.ic-fill { fill: currentColor; stroke: none; }
       </div></div></div>
     <div class="meal"><svg class="ic"><use href="#i-sunrise"/></svg><div><h3>Breakfast <span class="when">9:00 AM</span></h3><p>Pohe, upma or idli with chutney, plus tea or coffee.</p></div></div>
   </div>
-  <div class="note"><svg class="ic"><use href="#i-utensils"/></svg><span><b>Lunch and the full menu on request.</b> Jain and special diets too, just tell us when you book.</span></div>
+  <div class="note"><svg class="ic"><use href="#i-flame"/></svg><span><b>Barbecue on request, at an extra charge.</b> Limited availability. Lunch, the full menu, and Jain or special diets are also on request.</span></div>
   <div class="band"><svg class="wave" viewBox="0 0 794 58" preserveAspectRatio="none"><path d="M0 16 C 240 36, 520 2, 794 20 L794 58 L0 58 Z"/></svg><div class="motto">Nature <i></i> Rest <i></i> Belong</div></div>
 </section>
 
@@ -414,7 +412,7 @@ svg.ic-fill { fill: currentColor; stroke: none; }
   </div>
   <div class="pol">
     <div class="item"><svg class="ic"><use href="#i-wallet"/></svg><div><h3>Payment</h3><ul>
-      <li>₹2,500 per person covers your room and all meals. Children above 6: ₹1,000.</li>
+      <li>₹2,500 per person covers your room and all meals. Children 6 to 12: ₹1,000; above 12: ₹1,500.</li>
       <li>Send your dates and we confirm on WhatsApp or by phone.</li>
       <li>An advance of half the stay holds your rooms; the rest is paid at check-in.</li>
     </ul></div></div>
