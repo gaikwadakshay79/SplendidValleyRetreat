@@ -162,15 +162,15 @@ svg.ic-fill { fill: currentColor; stroke: none; }
 .head-row { position: absolute; top: 34px; left: var(--edge); right: var(--edge); display: flex; justify-content: space-between; align-items: flex-start; }
 .head-row .t { text-align: right; }
 .stays .grid { position: absolute; left: var(--edge); right: var(--edge); top: 126px; display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-.room { display: grid; grid-template-columns: 138px 1fr; background: var(--card); border: 1px solid var(--rule); border-radius: 14px; overflow: hidden; height: 206px; }
+.room { display: grid; grid-template-rows: 214px 1fr; background: var(--card); border: 1px solid var(--rule); border-radius: 16px; overflow: hidden; height: 412px; }
 .room .ph { background-size: cover; background-position: center; }
 .room .tx { padding: 15px 15px 14px; display: flex; flex-direction: column; }
-.room h3 { font-family: var(--display); font-weight: 600; font-size: 23px; color: var(--forest); line-height: 1; }
-.room .sum { font-size: 10.5px; color: var(--ink-2); margin: 6px 0 10px; line-height: 1.35; }
-.room ul { list-style: none; display: grid; gap: 5px; font-size: 11px; }
+.room h3 { font-family: var(--display); font-weight: 600; font-size: 27px; color: var(--forest); line-height: 1; }
+.room .sum { font-size: 11.5px; color: var(--ink-2); margin: 6px 0 10px; line-height: 1.35; }
+.room ul { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 6px 10px; font-size: 11.5px; }
 .room li { display: flex; align-items: center; gap: 7px; }
 .room li svg.ic { width: 14px; height: 14px; color: var(--gold-deep); }
-.room .rate { margin-top: auto; align-self: flex-start; font-size: 10.5px; font-weight: 600; color: var(--forest); background: rgb(227 182 98 / .55); border-radius: 999px; padding: 4px 12px; }
+.room .rate { margin-top: auto; font-size: 11px !important; align-self: flex-start; font-size: 10.5px; font-weight: 600; color: var(--forest); background: rgb(227 182 98 / .55); border-radius: 999px; padding: 4px 12px; }
 .stays .every { position: absolute; left: var(--edge); right: var(--edge); top: 562px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; font-size: 11px; color: var(--ink-2); }
 .stays .every b { font-weight: 600; color: var(--forest); margin-right: 4px; font-size: 11.5px; }
 .stays .every span { display: inline-flex; align-items: center; gap: 5px; }
@@ -182,6 +182,7 @@ svg.ic-fill { fill: currentColor; stroke: none; }
 .price-strip p { font-size: 11.5px; color: var(--ink-2); line-height: 1.4; }
 .price-strip p b { color: var(--forest); font-weight: 600; }
 .price-strip .vr { width: 1px; align-self: stretch; background: var(--rule); }
+.stays .soon i { color: var(--gold-deep); font-style: normal; margin: 0 4px; }
 .stays .soon svg.ic { color: var(--gold-deep); width: 16px; height: 16px; }
 .stays .soon b { font-weight: 600; color: var(--forest); }
 .ask { position: absolute; left: 0; right: 0; bottom: 0; height: 104px; color: #fbf3df; }
@@ -317,42 +318,14 @@ svg.ic-fill { fill: currentColor; stroke: none; }
   </div>
   <div class="grid">
     <article class="room">
-      <div class="ph" style="background-image:url(img/small-cottage.jpg); background-position: 45% 50%"></div>
+      <div class="ph" style="background-image:url(img/small-cottage.jpg); background-position: 45% 55%"></div>
       <div class="tx">
         <h3>Small Cottage</h3>
         <p class="sum">A glass-fronted A-frame for two, with a verandah over the valley.</p>
         <ul>
           <li><svg class="ic"><use href="#i-users"/></svg>Sleeps 2</li>
           <li><svg class="ic"><use href="#i-mountain"/></svg>Glass front, valley view</li>
-          <li><svg class="ic"><use href="#i-snowflake"/></svg>AC</li>
-          <li><svg class="ic"><use href="#i-bath"/></svg>Attached bath</li>
-        </ul>
-        <span class="rate">In the ₹2,500 package</span>
-      </div>
-    </article>
-    <article class="room">
-      <div class="ph" style="background-image:url(img/cottage.jpg); background-position: 50% 50%"></div>
-      <div class="tx">
-        <h3>Cottage</h3>
-        <p class="sum">A pitched-roof cottage on stilts, with its own tea deck.</p>
-        <ul>
-          <li><svg class="ic"><use href="#i-users"/></svg>Sleeps 2, plus 1 extra</li>
-          <li><svg class="ic"><use href="#i-coffee"/></svg>Private tea deck</li>
-          <li><svg class="ic"><use href="#i-snowflake"/></svg>AC</li>
-          <li><svg class="ic"><use href="#i-bath"/></svg>Attached bath</li>
-        </ul>
-        <span class="rate">In the ₹2,500 package</span>
-      </div>
-    </article>
-    <article class="room">
-      <div class="ph" style="background-image:url(img/dormitory.jpg); background-position: 40% 50%"></div>
-      <div class="tx">
-        <h3>Dormitory</h3>
-        <p class="sum">One big room for a group, with a sitting area and a deep verandah.</p>
-        <ul>
-          <li><svg class="ic"><use href="#i-users"/></svg>Sleeps 6, plus 6 extra</li>
-          <li><svg class="ic"><use href="#i-sofa"/></svg>Sofa, TV, verandah</li>
-          <li><svg class="ic"><use href="#i-snowflake"/></svg>AC</li>
+          <li><svg class="ic"><use href="#i-tent"/></svg>Shared verandah</li>
           <li><svg class="ic"><use href="#i-bath"/></svg>Attached bath</li>
         </ul>
         <span class="rate">In the ₹2,500 package</span>
@@ -366,8 +339,8 @@ svg.ic-fill { fill: currentColor; stroke: none; }
         <ul>
           <li><svg class="ic"><use href="#i-users"/></svg>Sleeps 2, plus 1 extra</li>
           <li><svg class="ic"><use href="#i-bed-double"/></svg>Extra mattress</li>
-          <li><svg class="ic"><use href="#i-snowflake"/></svg>AC</li>
           <li><svg class="ic"><use href="#i-bath"/></svg>Attached bath</li>
+          <li><svg class="ic"><use href="#i-wifi"/></svg>Wi-Fi</li>
         </ul>
         <span class="rate">In the ₹2,500 package</span>
       </div>
@@ -381,7 +354,7 @@ svg.ic-fill { fill: currentColor; stroke: none; }
     <span><svg class="ic"><use href="#i-square-parking"/></svg>Free parking</span>
   </div>
   <div class="price-strip"><div class="big">₹2,500<small>per person</small></div><div class="vr"></div><p><b>Your room and every meal, in one price.</b> Choose any room. Children above 6 years: <b>₹1,000</b>.</p></div>
-  <div class="soon"><svg class="ic"><use href="#i-house"/></svg><span><b>Coming soon:</b> the Duplex, two floors under a tiled roof with its own pool inside.</span></div>
+  <div class="soon"><svg class="ic"><use href="#i-house"/></svg><span><b>Coming soon:</b> Cottage <i>·</i> Dormitory <i>·</i> Duplex with its own pool</span></div>
   <div class="ask">
     <svg class="wave" viewBox="0 0 794 104" preserveAspectRatio="none"><path d="M0 40 C 220 14, 470 56, 794 26 L794 104 L0 104 Z"/></svg>
     <a class="in" href="https://wa.me/917588287879"><svg class="ic ic-fill"><use href="#i-whatsapp"/></svg><span>Book on WhatsApp: <b>+91 75882 87879</b></span></a>
