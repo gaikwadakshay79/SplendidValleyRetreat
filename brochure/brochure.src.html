@@ -1,0 +1,467 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Splendid Valley Retreat, Panshet: brochure</title>
+<meta name="description" content="A six-page brochure for Splendid Valley Retreat, a hillside stay at Vadghar, Panshet, 47 km from Pune.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<!-- built from brochure.src.html -->
+<style>
+@font-face { font-family: "Cormorant"; font-weight: 300 700; font-display: block; src: url(fonts/cormorant-latin.woff2) format("woff2"); }
+@font-face { font-family: "Geologica"; font-weight: 100 900; font-display: block; src: url(fonts/geologica-latin.woff2) format("woff2"); }
+
+@page { size: 794px 794px; margin: 0; }
+
+:root {
+  --forest: #0d2e1d;
+  --forest-2: #164029;
+  --paper: #f8f0dc;
+  --cream: #f3e6c8;
+  --card: #fbf6ea;
+  --rule: #d8c49c;
+  --gold: #e3b662;
+  --gold-deep: #a7742f;
+  --bronze: #7a5526;
+  --ink: #1b2a20;
+  --ink-2: #4a5348;
+  --display: "Cormorant", "Cormorant Garamond", Georgia, serif;
+  --body: "Geologica", "Segoe UI", system-ui, sans-serif;
+  --edge: 44px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { background: #2b302b; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { font-family: var(--body); color: var(--ink); font-size: 12px; line-height: 1.42; font-variation-settings: "SHRP" 0; }
+
+.page {
+  position: relative; width: 794px; height: 794px; overflow: hidden;
+  background: var(--paper); margin: 32px auto; box-shadow: 0 18px 50px rgb(0 0 0 / .35);
+  break-after: page; page-break-after: always;
+}
+.page:last-child { break-after: auto; page-break-after: auto; }
+@media print {
+  html { background: none; }
+  .page { margin: 0; box-shadow: none; }
+}
+
+/* Paper grain: a faint warm wash so the cream does not read as flat screen colour. */
+.page::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 0;
+  background:
+    radial-gradient(120% 80% at 100% 0%, rgb(227 182 98 / .10), transparent 60%),
+    radial-gradient(90% 70% at 0% 100%, rgb(13 46 29 / .05), transparent 60%);
+}
+.page > * { position: relative; z-index: 1; }
+
+a { color: inherit; text-decoration: none; }
+svg.ic { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+svg.ic-fill { fill: currentColor; stroke: none; }
+.qr { display: block; width: 100%; height: 100%; fill: var(--forest); }
+
+/* ---------- shared pieces ---------- */
+.lockup { display: flex; align-items: center; gap: 9px; color: var(--forest); }
+.lockup .stag { width: 34px; height: 35px; color: var(--gold-deep); }
+.lockup .words { font-family: var(--display); line-height: .95; text-align: left; }
+.lockup .words b { display: block; font-size: 21px; font-weight: 600; letter-spacing: .01em; }
+.lockup .words span { display: block; font-size: 13.5px; font-weight: 500; letter-spacing: .32em; text-transform: uppercase; color: var(--bronze); margin-top: 3px; }
+.lockup.light { color: #fbf3df; }
+.lockup.light .stag { color: var(--gold); }
+.lockup.light .words span { color: var(--gold); }
+
+.title { font-family: var(--display); font-weight: 600; color: var(--forest); font-size: 50px; line-height: .98; letter-spacing: -.005em; }
+.kicker { font-family: var(--display); font-style: italic; font-size: 17px; color: var(--ink-2); margin-top: 6px; }
+
+.band {
+  position: absolute; left: 0; right: 0; bottom: 0; height: 58px; color: var(--gold);
+  display: flex; align-items: flex-end; justify-content: center; padding-bottom: 13px;
+}
+.band svg.wave { position: absolute; inset: 0; width: 100%; height: 100%; fill: var(--forest); }
+.band .motto {
+  position: relative; display: flex; align-items: center; gap: 14px;
+  font-family: var(--display); font-size: 17px; font-weight: 500; letter-spacing: .06em; color: #f5e7c5;
+}
+.band .motto i { width: 5px; height: 5px; border-radius: 50%; background: var(--gold); display: block; }
+.band .motto::before, .band .motto::after { content: ""; width: 92px; height: 1px; background: rgb(227 182 98 / .55); }
+
+.pill {
+  display: inline-flex; align-items: center; gap: 10px; border-radius: 999px;
+  padding: 10px 20px 10px 14px; font-weight: 500; font-size: 13px; line-height: 1.15;
+}
+.pill.gold { background: var(--gold); color: var(--forest); }
+.pill.forest { background: var(--forest); color: #fbf3df; }
+.pill.forest svg.ic { color: var(--gold); }
+.pill svg.ic { width: 22px; height: 22px; }
+
+.qrbox { display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; font-size: 10px; line-height: 1.2; }
+.qrbox .code { width: 84px; height: 84px; background: #fff; padding: 7px; border-radius: 6px; box-shadow: 0 0 0 1px var(--rule); }
+
+.rule { height: 1px; background: var(--rule); }
+
+/* ---------- 1. cover ---------- */
+.cover { background: var(--forest); color: #fbf3df; }
+.cover .photo { position: absolute; inset: 0 0 236px 0; background: url(img/cover.jpg) 62% 40% / cover no-repeat; }
+.cover .photo::after {
+  content: ""; position: absolute; inset: 0;
+  background:
+    linear-gradient(90deg, rgb(6 26 16 / .80) 0%, rgb(6 26 16 / .55) 38%, rgb(6 26 16 / 0) 68%),
+    linear-gradient(0deg, var(--forest) 0%, rgb(13 46 29 / 0) 26%),
+    linear-gradient(180deg, rgb(6 26 16 / .55) 0%, rgb(6 26 16 / 0) 22%);
+}
+.cover .top { position: absolute; top: 34px; left: var(--edge); }
+.cover .lockup .stag { width: 40px; height: 41px; }
+.cover .lockup .words b { font-size: 24px; }
+.cover .hero { position: absolute; left: var(--edge); top: 140px; width: 430px; }
+.cover h1 { font-family: var(--display); font-weight: 600; font-size: 62px; line-height: .94; letter-spacing: -.01em; color: #fff8e8; text-shadow: 0 2px 24px rgb(0 0 0 / .35); }
+.cover h1 em { font-style: italic; font-weight: 500; color: var(--gold); }
+.cover .tag { font-family: var(--display); font-style: italic; font-size: 21px; margin-top: 18px; color: #f3e6c8; line-height: 1.2; }
+.cover .addr { display: flex; gap: 10px; align-items: flex-start; margin-top: 20px; font-size: 13px; line-height: 1.4; color: #f3e6c8; }
+.cover .addr svg { color: var(--gold); width: 20px; height: 20px; }
+.cover .facts { position: absolute; right: var(--edge); top: 40px; display: flex; gap: 8px; }
+.cover .facts span { font-size: 11px; letter-spacing: .04em; padding: 6px 12px; border-radius: 999px; background: rgb(6 26 16 / .55); border: 1px solid rgb(227 182 98 / .45); color: #f5e7c5; backdrop-filter: blur(4px); }
+.cover .cta { position: absolute; left: var(--edge); right: var(--edge); bottom: 74px; display: flex; align-items: center; gap: 28px; }
+.cover .cta .say { flex: 1; }
+.cover .cta h2 { font-family: var(--display); font-weight: 600; font-size: 34px; color: var(--gold); line-height: 1; }
+.cover .cta p { font-size: 12.5px; color: #d9d3bf; margin: 8px 0 14px; max-width: 380px; }
+.cover .pill.gold { font-size: 12px; }
+.cover .pill.gold b { display: block; font-size: 19px; font-weight: 600; letter-spacing: .01em; }
+.cover .cta .split { width: 1px; align-self: stretch; background: rgb(227 182 98 / .35); }
+.cover .qrbox { color: #e9e0c8; }
+.cover .qrbox .code { box-shadow: none; }
+.cover .band svg.wave { fill: #082214; }
+
+/* ---------- 2. find us ---------- */
+.find .top { position: absolute; top: 34px; left: var(--edge); }
+.find .photo {
+  position: absolute; top: 0; right: 0; width: 360px; height: 330px;
+  border-bottom-left-radius: 180px 165px; background: url(img/find.jpg) 40% 50% / cover no-repeat;
+}
+.find .head { position: absolute; top: 126px; left: var(--edge); width: 330px; }
+.find .title { font-size: 72px; }
+.find .addr { display: flex; gap: 10px; margin-top: 18px; font-size: 15px; line-height: 1.4; }
+.find .addr svg { color: var(--gold-deep); width: 22px; height: 22px; }
+.find .stats { position: absolute; left: var(--edge); right: var(--edge); top: 372px; display: grid; grid-template-columns: 1fr 1px 1fr; gap: 30px; align-items: center; }
+.find .stat { display: flex; align-items: center; gap: 18px; }
+.find .stat svg.ic { width: 46px; height: 46px; color: var(--gold-deep); stroke-width: 1.3; }
+.find .stat .num { font-family: var(--display); font-weight: 600; font-size: 46px; line-height: .9; color: var(--forest); }
+.find .stat .num small { font-size: 24px; font-weight: 600; }
+.find .stat .what { font-size: 13px; color: var(--ink-2); margin-top: 4px; }
+.find .stats .vr { height: 70px; background: var(--rule); }
+.find .tips { position: absolute; left: var(--edge); right: var(--edge); top: 500px; border-top: 1px solid var(--rule); display: grid; grid-template-columns: 1fr 1fr; gap: 30px; padding-top: 20px; }
+.find .tip { display: flex; gap: 12px; }
+.find .tip svg.ic { width: 26px; height: 26px; color: var(--gold-deep); }
+.find .tip h3 { font-size: 14px; font-weight: 600; color: var(--forest); margin-bottom: 3px; }
+.find .tip p { font-size: 12px; color: var(--ink-2); }
+.find .go { position: absolute; left: var(--edge); right: var(--edge); bottom: 82px; display: flex; align-items: center; justify-content: space-between; }
+.find .go .pill { font-size: 15px; padding: 14px 26px 14px 18px; }
+.find .go .qrbox { flex-direction: row; gap: 12px; text-align: left; font-size: 11px; color: var(--ink-2); }
+
+/* ---------- 3. stays ---------- */
+.head-row { position: absolute; top: 34px; left: var(--edge); right: var(--edge); display: flex; justify-content: space-between; align-items: flex-start; }
+.head-row .t { text-align: right; }
+.stays .grid { position: absolute; left: var(--edge); right: var(--edge); top: 126px; display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.room { display: grid; grid-template-columns: 138px 1fr; background: var(--card); border: 1px solid var(--rule); border-radius: 14px; overflow: hidden; height: 216px; }
+.room .ph { background-size: cover; background-position: center; }
+.room .tx { padding: 15px 15px 14px; display: flex; flex-direction: column; }
+.room h3 { font-family: var(--display); font-weight: 600; font-size: 23px; color: var(--forest); line-height: 1; }
+.room .sum { font-size: 10.5px; color: var(--ink-2); margin: 6px 0 10px; line-height: 1.35; }
+.room ul { list-style: none; display: grid; gap: 5px; font-size: 11px; }
+.room li { display: flex; align-items: center; gap: 7px; }
+.room li svg.ic { width: 14px; height: 14px; color: var(--gold-deep); }
+.room .rate { margin-top: auto; align-self: flex-start; font-size: 10.5px; font-weight: 600; color: var(--forest); background: rgb(227 182 98 / .55); border-radius: 999px; padding: 4px 12px; }
+.stays .every { position: absolute; left: var(--edge); right: var(--edge); top: 590px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; font-size: 11px; color: var(--ink-2); }
+.stays .every b { font-weight: 600; color: var(--forest); margin-right: 4px; font-size: 11.5px; }
+.stays .every span { display: inline-flex; align-items: center; gap: 5px; }
+.stays .every svg.ic { width: 14px; height: 14px; color: var(--gold-deep); }
+.stays .soon { position: absolute; left: var(--edge); right: var(--edge); top: 626px; display: flex; align-items: center; gap: 12px; background: var(--cream); border: 1px solid var(--rule); border-radius: 999px; padding: 10px 20px; font-size: 12.5px; }
+.stays .soon svg.ic { color: var(--gold-deep); width: 20px; height: 20px; }
+.stays .soon b { font-weight: 600; color: var(--forest); }
+.ask { position: absolute; left: 0; right: 0; bottom: 0; height: 104px; color: #fbf3df; }
+.ask svg.wave { position: absolute; inset: 0; width: 100%; height: 100%; fill: var(--forest); }
+.ask .in { position: absolute; left: 0; right: 0; bottom: 22px; display: flex; justify-content: center; align-items: center; gap: 12px; font-size: 15px; }
+.ask .in svg { width: 26px; height: 26px; color: var(--gold); }
+.ask .in b { color: var(--gold); font-weight: 600; }
+
+/* ---------- 4. food ---------- */
+.food .photo {
+  position: absolute; left: 0; top: 150px; width: 262px; bottom: 58px;
+  border-top-right-radius: 131px; background: url(img/cafe.jpg) 34% 100% / auto 150% no-repeat;
+}
+.food .t .kicker { font-size: 15px; }
+.meals { position: absolute; left: 296px; right: var(--edge); top: 140px; }
+.meal { display: grid; grid-template-columns: 34px 1fr; gap: 12px; padding: 14px 0; border-bottom: 1px solid var(--rule); }
+.meal:last-child { border-bottom: 0; }
+.meal svg.ic { width: 28px; height: 28px; color: var(--gold-deep); stroke-width: 1.4; margin-top: 1px; }
+.meal h3 { font-size: 14px; font-weight: 600; color: var(--forest); display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap; }
+.meal h3 .when { font-weight: 500; color: var(--bronze); font-size: 12.5px; }
+.meal h3 .tag { font-size: 9.5px; letter-spacing: .08em; text-transform: uppercase; font-weight: 600; color: var(--forest); background: rgb(227 182 98 / .55); padding: 2px 8px; border-radius: 999px; }
+.meal p { font-size: 11.5px; color: var(--ink-2); margin-top: 2px; }
+.meal .opts { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 6px; }
+.meal .opts div { font-size: 10.5px; color: var(--ink-2); line-height: 1.38; }
+.meal .opts b { display: block; color: var(--forest); font-size: 11.5px; font-weight: 600; margin-bottom: 1px; }
+.food .note { position: absolute; left: 296px; right: var(--edge); bottom: 80px; display: flex; align-items: center; gap: 12px; background: var(--cream); border: 1px solid var(--rule); border-radius: 12px; padding: 10px 16px; font-size: 11.5px; color: var(--ink-2); }
+.food .note svg.ic { width: 24px; height: 24px; color: var(--gold-deep); }
+.food .note b { color: var(--forest); font-weight: 600; }
+
+/* ---------- 5. essentials ---------- */
+.ess .photo {
+  position: absolute; left: 0; top: 150px; width: 300px; bottom: 58px;
+  border-top-right-radius: 150px; background: url(img/dusk.jpg) 34% 50% / cover no-repeat;
+}
+.ess .times { position: absolute; left: 330px; right: var(--edge); top: 152px; display: grid; grid-template-columns: 1fr 1px 1fr; gap: 18px; align-items: center; background: var(--cream); border: 1px solid var(--rule); border-radius: 16px; padding: 16px 22px; }
+.ess .times .vr { height: 46px; background: var(--rule); }
+.ess .time { display: flex; gap: 12px; align-items: center; }
+.ess .time svg.ic { width: 28px; height: 28px; color: var(--gold-deep); }
+.ess .time span { display: block; font-size: 12px; color: var(--ink-2); }
+.ess .time b { display: block; font-family: var(--display); font-weight: 600; font-size: 30px; color: var(--forest); line-height: 1; }
+.ess ul { position: absolute; left: 330px; right: var(--edge); top: 262px; list-style: none; }
+.ess li { display: grid; grid-template-columns: 34px 1fr; gap: 12px; align-items: center; padding: 13px 0; border-bottom: 1px solid var(--rule); }
+.ess li:last-child { border-bottom: 0; }
+.ess li svg.ic { width: 26px; height: 26px; color: var(--gold-deep); stroke-width: 1.4; }
+.ess li b { display: block; font-size: 13.5px; font-weight: 600; color: var(--forest); }
+.ess li span { display: block; font-size: 11px; color: var(--ink-2); }
+
+/* ---------- 6. booking ---------- */
+.book .pol { position: absolute; left: var(--edge); width: 420px; top: 134px; }
+.pol .item { display: grid; grid-template-columns: 32px 1fr; gap: 10px; padding: 11px 0; border-bottom: 1px solid var(--rule); }
+.pol .item:last-child { border-bottom: 0; }
+.pol svg.ic { width: 24px; height: 24px; color: var(--gold-deep); stroke-width: 1.5; }
+.pol h3 { font-size: 14px; font-weight: 600; color: var(--forest); margin-bottom: 3px; }
+.pol ul { list-style: none; font-size: 11px; color: var(--ink-2); display: grid; gap: 2px; }
+.pol li { padding-left: 12px; position: relative; }
+.pol li::before { content: ""; position: absolute; left: 0; top: 6px; width: 4px; height: 4px; border-radius: 50%; background: var(--gold-deep); }
+.pol p { font-size: 11px; color: var(--ink-2); }
+.book .contact { position: absolute; right: var(--edge); width: 262px; top: 126px; bottom: 76px; background: var(--cream); border: 1px solid var(--rule); border-radius: 18px; padding: 18px 20px; display: flex; flex-direction: column; }
+.contact h3 { display: flex; gap: 10px; align-items: center; font-family: var(--display); font-weight: 600; font-size: 25px; color: var(--forest); margin-bottom: 8px; }
+.contact h3 svg.ic { width: 22px; height: 22px; color: var(--gold-deep); }
+.contact .who { padding: 10px 0; border-bottom: 1px solid var(--rule); }
+.contact .who span { display: block; font-size: 10px; letter-spacing: .06em; text-transform: uppercase; color: var(--bronze); font-weight: 500; }
+.contact .who b { display: block; font-size: 12.5px; font-weight: 600; color: var(--forest); }
+.contact .who a { display: block; font-size: 13px; color: var(--ink); font-variant-numeric: tabular-nums; }
+.contact .web { margin-top: auto; display: flex; gap: 12px; align-items: center; }
+.contact .web .code { width: 72px; height: 72px; background: #fff; padding: 6px; border-radius: 6px; box-shadow: 0 0 0 1px var(--rule); flex: none; }
+.contact .web div { font-size: 10.5px; color: var(--ink-2); line-height: 1.5; white-space: nowrap; }
+.contact .web b { display: block; color: var(--forest); font-size: 12.5px; font-weight: 600; }
+.contact .web svg.ic { width: 13px; height: 13px; vertical-align: -2px; color: var(--gold-deep); margin-right: 3px; }
+.book .leaf { position: absolute; right: -10px; top: -14px; width: 120px; height: 120px; color: rgb(122 85 38 / .18); transform: rotate(-24deg); stroke-width: 1; }
+.book .steps { position: absolute; left: var(--edge); width: 420px; bottom: 76px; background: var(--forest); color: #f3e6c8; border-radius: 18px; padding: 16px 20px 18px; }
+.steps h3 { font-family: var(--display); font-weight: 600; font-size: 23px; color: var(--gold); margin-bottom: 10px; }
+.steps ol { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; counter-reset: s; }
+.steps li { counter-increment: s; font-size: 11px; line-height: 1.4; }
+.steps li::before { content: counter(s); display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--gold); color: var(--forest); font-weight: 600; font-size: 12px; margin-bottom: 7px; }
+.steps li b { display: block; color: #fff8e8; font-weight: 600; font-size: 12px; }
+</style>
+</head>
+<body>
+<!-- {{SPRITE}} -->
+
+<!-- 1 · Cover -->
+<section class="page cover">
+  <div class="photo" role="img" aria-label="The cottages of Splendid Valley Retreat in the Panshet valley"></div>
+  <div class="top"><div class="lockup light"><svg class="stag ic-fill"><use href="#i-stag"/></svg><div class="words"><b>Splendid Valley</b><span>Retreat</span></div></div></div>
+  <div class="facts"><span>47 km from Pune</span><span>Panshet forest</span></div>
+  <div class="hero">
+    <h1>Welcome to Splendid Valley <em>Retreat</em></h1>
+    <p class="tag">Good food. Great views.<br>Memories that stay.</p>
+    <p class="addr"><svg class="ic"><use href="#i-map-pin"/></svg><span>Vadghar, Panshet,<br>Maharashtra 412107</span></p>
+  </div>
+  <div class="cta">
+    <div class="say">
+      <h2>Your getaway awaits</h2>
+      <p>Cottages on a forested hillside, a shared pool, and Maharashtrian food included in every stay.</p>
+      <a class="pill gold" href="https://wa.me/917588287879"><svg class="ic ic-fill"><use href="#i-whatsapp"/></svg><span>WhatsApp to book<b>+91 75882 87879</b></span></a>
+    </div>
+    <div class="split"></div>
+    <div class="qrbox"><div class="code">{{QR|WhatsApp Splendid Valley Retreat|https://wa.me/917588287879}}</div>Scan to chat<br>on WhatsApp</div>
+  </div>
+  <div class="band"><svg class="wave" viewBox="0 0 794 58" preserveAspectRatio="none"><path d="M0 18 C 200 0, 420 34, 794 8 L794 58 L0 58 Z"/></svg><div class="motto">Nature <i></i> Rest <i></i> Belong</div></div>
+</section>
+
+<!-- 2 · Find us -->
+<section class="page find">
+  <div class="photo" role="img" aria-label="The forested hills around the retreat"></div>
+  <div class="top"><div class="lockup"><svg class="stag ic-fill"><use href="#i-stag"/></svg><div class="words"><b>Splendid Valley</b><span>Retreat</span></div></div></div>
+  <div class="head">
+    <h1 class="title">Find Us</h1>
+    <p class="addr"><svg class="ic"><use href="#i-map-pin"/></svg><span>Vadghar, Panshet,<br>Maharashtra 412107</span></p>
+  </div>
+  <div class="stats">
+    <div class="stat"><svg class="ic"><use href="#i-car"/></svg><div><div class="num">47 <small>km</small></div><div class="what">from Swargate, Pune</div></div></div>
+    <div class="vr"></div>
+    <div class="stat"><svg class="ic"><use href="#i-clock"/></svg><div><div class="what" style="margin:0 0 4px">About</div><div class="num">1 hr 45 <small>min</small></div><div class="what">by road</div></div></div>
+  </div>
+  <div class="tips">
+    <div class="tip"><svg class="ic"><use href="#i-route"/></svg><div><h3>Driving tip</h3><p>Come via Khadakwasla. The last stretch is narrow, so drive slowly after dark.</p></div></div>
+    <div class="tip"><svg class="ic"><use href="#i-smartphone"/></svg><div><h3>Weak mobile signal</h3><p>Download your maps and music before you set off. The retreat has free Wi-Fi.</p></div></div>
+  </div>
+  <div class="go">
+    <a class="pill forest" href="https://maps.app.goo.gl/nbdXBECsJC5xMsHA7"><svg class="ic"><use href="#i-navigation"/></svg>Get directions on Google Maps</a>
+    <div class="qrbox"><div class="code">{{QR|Directions on Google Maps|https://maps.app.goo.gl/nbdXBECsJC5xMsHA7}}</div><span>Scan for<br>directions</span></div>
+  </div>
+  <div class="band"><svg class="wave" viewBox="0 0 794 58" preserveAspectRatio="none"><path d="M0 22 C 260 4, 520 36, 794 12 L794 58 L0 58 Z"/></svg><div class="motto">Nature <i></i> Rest <i></i> Belong</div></div>
+</section>
+
+<!-- 3 · Where you'll stay -->
+<section class="page stays">
+  <div class="head-row">
+    <div class="lockup"><svg class="stag ic-fill"><use href="#i-stag"/></svg><div class="words"><b>Splendid Valley</b><span>Retreat</span></div></div>
+    <div class="t"><h1 class="title">Where You’ll Stay</h1><p class="kicker">A place to unwind, in nature’s embrace.</p></div>
+  </div>
+  <div class="grid">
+    <article class="room">
+      <div class="ph" style="background-image:url(img/small-cottage.jpg); background-position: 45% 50%"></div>
+      <div class="tx">
+        <h3>Small Cottage</h3>
+        <p class="sum">A glass-fronted A-frame for two, with a verandah over the valley.</p>
+        <ul>
+          <li><svg class="ic"><use href="#i-users"/></svg>Sleeps 2</li>
+          <li><svg class="ic"><use href="#i-mountain"/></svg>Glass front, valley view</li>
+          <li><svg class="ic"><use href="#i-snowflake"/></svg>AC</li>
+          <li><svg class="ic"><use href="#i-bath"/></svg>Attached bath</li>
+        </ul>
+        <span class="rate">Rates on request</span>
+      </div>
+    </article>
+    <article class="room">
+      <div class="ph" style="background-image:url(img/cottage.jpg); background-position: 50% 50%"></div>
+      <div class="tx">
+        <h3>Cottage</h3>
+        <p class="sum">A pitched-roof cottage on stilts, with its own tea deck.</p>
+        <ul>
+          <li><svg class="ic"><use href="#i-users"/></svg>Sleeps 2, plus 1 extra</li>
+          <li><svg class="ic"><use href="#i-coffee"/></svg>Private tea deck</li>
+          <li><svg class="ic"><use href="#i-snowflake"/></svg>AC</li>
+          <li><svg class="ic"><use href="#i-bath"/></svg>Attached bath</li>
+        </ul>
+        <span class="rate">Rates on request</span>
+      </div>
+    </article>
+    <article class="room">
+      <div class="ph" style="background-image:url(img/dormitory.jpg); background-position: 40% 50%"></div>
+      <div class="tx">
+        <h3>Dormitory</h3>
+        <p class="sum">One big room for a group, with a sitting area and a deep verandah.</p>
+        <ul>
+          <li><svg class="ic"><use href="#i-users"/></svg>Sleeps 6, plus 6 extra</li>
+          <li><svg class="ic"><use href="#i-sofa"/></svg>Sofa, TV, verandah</li>
+          <li><svg class="ic"><use href="#i-snowflake"/></svg>AC</li>
+          <li><svg class="ic"><use href="#i-bath"/></svg>Attached bath</li>
+        </ul>
+        <span class="rate">Rates on request</span>
+      </div>
+    </article>
+    <article class="room">
+      <div class="ph" style="background-image:url(img/deluxe.jpg); background-position: 50% 60%"></div>
+      <div class="tx">
+        <h3>Deluxe Room</h3>
+        <p class="sum">A large room for two, with space for one more.</p>
+        <ul>
+          <li><svg class="ic"><use href="#i-users"/></svg>Sleeps 2, plus 1 extra</li>
+          <li><svg class="ic"><use href="#i-bed-double"/></svg>Extra mattress</li>
+          <li><svg class="ic"><use href="#i-snowflake"/></svg>AC</li>
+          <li><svg class="ic"><use href="#i-bath"/></svg>Attached bath</li>
+        </ul>
+        <span class="rate">Rates on request</span>
+      </div>
+    </article>
+  </div>
+  <div class="every"><b>Every room</b>
+    <span><svg class="ic"><use href="#i-wifi"/></svg>Wi-Fi</span>
+    <span><svg class="ic"><use href="#i-waves"/></svg>Shared pool</span>
+    <span><svg class="ic"><use href="#i-sparkles"/></svg>Daily housekeeping</span>
+    <span><svg class="ic"><use href="#i-utensils"/></svg>Room service</span>
+    <span><svg class="ic"><use href="#i-square-parking"/></svg>Free parking</span>
+  </div>
+  <div class="soon"><svg class="ic"><use href="#i-house"/></svg><span><b>Coming soon:</b> the Duplex, two floors under a tiled roof with its own pool inside.</span></div>
+  <div class="ask">
+    <svg class="wave" viewBox="0 0 794 104" preserveAspectRatio="none"><path d="M0 40 C 220 14, 470 56, 794 26 L794 104 L0 104 Z"/></svg>
+    <a class="in" href="https://wa.me/917588287879"><svg class="ic ic-fill"><use href="#i-whatsapp"/></svg><span>Ask for rates on WhatsApp: <b>+91 75882 87879</b></span></a>
+  </div>
+</section>
+
+<!-- 4 · Food -->
+<section class="page food">
+  <div class="head-row">
+    <div class="lockup"><svg class="stag ic-fill"><use href="#i-stag"/></svg><div class="words"><b>Splendid Valley</b><span>Retreat</span></div></div>
+    <div class="t"><h1 class="title">A Taste of Your Stay</h1><p class="kicker">Every stay includes the food package, served at the open-air café.</p></div>
+  </div>
+  <div class="photo" role="img" aria-label="The open-air café and treehouse deck"></div>
+  <div class="meals">
+    <div class="meal"><svg class="ic"><use href="#i-cup-soda"/></svg><div><h3>Welcome drink <span class="when">On arrival</span></h3><p>A refreshing start to your stay.</p></div></div>
+    <div class="meal"><svg class="ic"><use href="#i-coffee"/></svg><div><h3>Evening tea <span class="when">5:00 PM</span></h3><p>Tea with kanda bhaji, batata bhaji and batata wada.</p></div></div>
+    <div class="meal"><svg class="ic"><use href="#i-flame"/></svg><div><h3>Barbecue <span class="tag">Limited</span></h3><p>Paneer tikka or chicken tikka, off the grill.</p></div></div>
+    <div class="meal"><svg class="ic"><use href="#i-soup"/></svg><div><h3>Dinner <span class="when">8:30 PM</span> <span class="tag">Unlimited</span></h3><p>Choose one thali for each guest when you book.</p>
+      <div class="opts">
+        <div><b>Veg thali</b>Paneer masala, sukki bhaji (as available), dal, rice, chapati or bhakri, sweet, papad and pickle.</div>
+        <div><b>Chicken thali</b>Chicken masala, sukka, rassa, alani, dal, rice, sweet, papad, pickle, chapati or bhakri.</div>
+      </div></div></div>
+    <div class="meal"><svg class="ic"><use href="#i-sunrise"/></svg><div><h3>Breakfast <span class="when">9:00 AM</span></h3><p>Pohe, upma or idli with chutney, plus tea or coffee.</p></div></div>
+  </div>
+  <div class="note"><svg class="ic"><use href="#i-utensils"/></svg><span><b>Lunch and the full menu on request.</b> Jain and special diets too, just tell us when you book.</span></div>
+  <div class="band"><svg class="wave" viewBox="0 0 794 58" preserveAspectRatio="none"><path d="M0 16 C 240 36, 520 2, 794 20 L794 58 L0 58 Z"/></svg><div class="motto">Nature <i></i> Rest <i></i> Belong</div></div>
+</section>
+
+<!-- 5 · Essentials -->
+<section class="page ess">
+  <div class="head-row">
+    <div class="lockup"><svg class="stag ic-fill"><use href="#i-stag"/></svg><div class="words"><b>Splendid Valley</b><span>Retreat</span></div></div>
+    <div class="t"><h1 class="title">Stay Essentials</h1><p class="kicker">Everything you need for a relaxed stay.</p></div>
+  </div>
+  <div class="photo" role="img" aria-label="The deck at dusk"></div>
+  <div class="times">
+    <div class="time"><svg class="ic"><use href="#i-log-in"/></svg><div><span>Check-in</span><b>1 PM</b></div></div>
+    <div class="vr"></div>
+    <div class="time"><svg class="ic"><use href="#i-log-out"/></svg><div><span>Check-out</span><b>11 AM</b></div></div>
+  </div>
+  <ul>
+    <li><svg class="ic"><use href="#i-wifi"/></svg><div><b>Free Wi-Fi</b><span>The mobile signal is weak here; the Wi-Fi is not.</span></div></li>
+    <li><svg class="ic"><use href="#i-square-parking"/></svg><div><b>Free parking</b><span>Space for guests’ cars.</span></div></li>
+    <li><svg class="ic"><use href="#i-waves"/></svg><div><b>Shared pool and baby pool</b><span>A lifeguard is on duty.</span></div></li>
+    <li><svg class="ic"><use href="#i-paw-print"/></svg><div><b>Children and pets welcome</b><span>Tell us about your pet when you book.</span></div></li>
+    <li><svg class="ic"><use href="#i-id-card"/></svg><div><b>Valid photo ID</b><span>Needed at check-in for every guest.</span></div></li>
+    <li><svg class="ic"><use href="#i-moon"/></svg><div><b>Quiet hours after 10:30 PM</b><span>Bonfire and music nights end before then.</span></div></li>
+  </ul>
+  <div class="band"><svg class="wave" viewBox="0 0 794 58" preserveAspectRatio="none"><path d="M0 20 C 280 0, 500 38, 794 14 L794 58 L0 58 Z"/></svg><div class="motto">Nature <i></i> Rest <i></i> Belong</div></div>
+</section>
+
+<!-- 6 · Booking and policies -->
+<section class="page book">
+  <div class="head-row">
+    <div class="lockup"><svg class="stag ic-fill"><use href="#i-stag"/></svg><div class="words"><b>Splendid Valley</b><span>Retreat</span></div></div>
+    <div class="t"><h1 class="title">Booking &amp; Policies</h1></div>
+  </div>
+  <div class="pol">
+    <div class="item"><svg class="ic"><use href="#i-wallet"/></svg><div><h3>Payment</h3><ul>
+      <li>Send your dates and we confirm on WhatsApp or by phone.</li>
+      <li>An advance of half the stay holds your rooms; the rest is paid at check-in.</li>
+    </ul></div></div>
+    <div class="item"><svg class="ic"><use href="#i-calendar-x"/></svg><div><h3>Cancellation</h3><ul>
+      <li>7 days or more before arrival: full refund of the advance.</li>
+      <li>3 to 6 days before: half the advance refunded.</li>
+      <li>Within 2 days, or if you do not come: no refund.</li>
+    </ul></div></div>
+    <div class="item"><svg class="ic"><use href="#i-calendar-sync"/></svg><div><h3>Date change</h3><p>Change your dates once with at least 3 days’ notice. Your advance moves to new dates within three months, if rooms are free.</p></div></div>
+    <div class="item"><svg class="ic"><use href="#i-cloud-rain"/></svg><div><h3>Weather or official closure</h3><p>If we must close for weather or official orders, we move your advance to new dates or refund it in full.</p></div></div>
+  </div>
+  <div class="steps"><h3>How to book</h3><ol>
+    <li><b>Send your dates</b>On WhatsApp, with how many of you are coming.</li>
+    <li><b>Pay half to confirm</b>We hold your rooms once the advance arrives.</li>
+    <li><b>Pay the rest</b>At check-in, after you arrive.</li>
+  </ol></div>
+  <aside class="contact">
+    <h3><svg class="ic"><use href="#i-phone"/></svg>Contact us</h3>
+    <div class="who"><span>Bookings · WhatsApp</span><b>Monali Gaikwad</b><a href="https://wa.me/917588287879">+91 75882 87879</a></div>
+    <div class="who"><span>Bookings</span><b>Swapnil Agale</b><a href="tel:+918380896471">+91 83808 96471</a></div>
+    <div class="who"><span>On-site help and directions</span><b>Raj Dhone</b><a href="tel:+918421126437">+91 84211 26437</a></div>
+    <div class="who" style="border-bottom:0"><span>Manager</span><b>Vishal Bharekar</b><a href="tel:+919763579869">+91 97635 79869</a></div>
+    <div class="web">
+      <div class="code">{{QR|svrpanshet.com|https://www.svrpanshet.com}}</div>
+      <div><b><a href="https://www.svrpanshet.com">svrpanshet.com</a></b><a href="https://www.instagram.com/splendid_valley_retreat_/"><svg class="ic ic-fill"><use href="#i-instagram"/></svg>@splendid_valley_retreat_</a></div>
+    </div>
+  </aside>
+  <div class="band"><svg class="wave" viewBox="0 0 794 58" preserveAspectRatio="none"><path d="M0 14 C 260 34, 540 0, 794 18 L794 58 L0 58 Z"/></svg><div class="motto">Nature <i></i> Rest <i></i> Belong</div></div>
+</section>
+
+</body>
+</html>
