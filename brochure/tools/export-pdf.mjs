@@ -1,50 +1,58 @@
-// Prints brochure/index.html to brochure/Splendid-Valley-Retreat-Brochure.pdf,
-// and with --png also saves each page as a PNG (for WhatsApp or Instagram).
+// Exports the brochure in three forms:
+//   Splendid-Valley-Retreat-Brochure.pdf        for phones and WhatsApp: one picture a page,
+//                                               with the links kept, so it opens at once
+//   Splendid-Valley-Retreat-Brochure-print.pdf  vector, for a print shop
+//   pages/page-N.jpg                            each page as an image, for WhatsApp or Instagram
 //
-//   node brochure/tools/export-pdf.mjs [--png]
+//   node brochure/tools/export-pdf.mjs
 //
-// Needs Playwright with Chromium, installed locally or globally.
+// Needs Playwright with Chromium (installed locally or globally), Python 3 with
+// Pillow and pikepdf (pip install pillow pikepdf).
 import { createRequire } from 'node:module';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { dirname, join } from 'node:path';
-import { mkdirSync } from 'node:fs';
+import { mkdirSync, writeFileSync, rmSync } from 'node:fs';
+import { spawnSync } from 'node:child_process';
 
 // require() so a global install works too (NODE_PATH=$(npm root -g)).
 const { chromium } = createRequire(import.meta.url)('playwright');
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const url = pathToFileURL(join(root, 'index.html')).href;
-const wantPng = process.argv.includes('--png');
-
 const browser = await chromium.launch();
+
+// 1. Vector PDF for print.
+const printPath = join(root, 'Splendid-Valley-Retreat-Brochure-print.pdf');
 const page = await browser.newPage({ viewport: { width: 900, height: 900 } });
 await page.goto(url, { waitUntil: 'networkidle' });
 await page.evaluate(() => document.fonts.ready);
+await page.pdf({ path: printPath, width: '794px', height: '794px', printBackground: true, preferCSSPageSize: true });
+console.log('wrote Splendid-Valley-Retreat-Brochure-print.pdf');
 
-await page.pdf({
-  path: join(root, 'Splendid-Valley-Retreat-Brochure.pdf'),
-  width: '794px',
-  height: '794px',
-  printBackground: true,
-  preferCSSPageSize: true,
-});
-// Linearize ("fast web view") so phones show page 1 before the whole file arrives.
-// Needs pikepdf (pip install pikepdf); skipped when it is not installed.
-const { spawnSync } = await import('node:child_process');
-const pdfPath = join(root, 'Splendid-Valley-Retreat-Brochure.pdf');
-const lin = spawnSync('python3', ['-c', 'import sys,pikepdf;p=pikepdf.open(sys.argv[1],allow_overwriting_input=True);p.remove_unreferenced_resources();p.save(sys.argv[1],linearize=True,compress_streams=True,object_stream_mode=pikepdf.ObjectStreamMode.generate)', pdfPath], { stdio: 'inherit' });
-console.log('wrote Splendid-Valley-Retreat-Brochure.pdf' + (lin.status === 0 ? ' (linearized)' : ''));
-
-if (wantPng) {
-  const out = join(root, 'pages');
-  mkdirSync(out, { recursive: true });
-  const shot = await browser.newPage({ viewport: { width: 900, height: 900 }, deviceScaleFactor: 2 });
-  await shot.goto(url, { waitUntil: 'networkidle' });
-  await shot.evaluate(() => document.fonts.ready);
-  const pages = await shot.$$('.page');
-  for (const [i, el] of pages.entries()) {
-    await el.screenshot({ path: join(out, `page-${i + 1}.png`) });
-  }
-  console.log(`wrote ${pages.length} PNGs to pages/`);
+// 2. Page images, and where each link sits on its page.
+const out = join(root, 'pages');
+rmSync(out, { recursive: true, force: true });
+mkdirSync(out, { recursive: true });
+const shot = await browser.newPage({ viewport: { width: 900, height: 900 }, deviceScaleFactor: 2 });
+await shot.goto(url, { waitUntil: 'networkidle' });
+await shot.evaluate(() => document.fonts.ready);
+const pages = await shot.$$('.page');
+const links = [];
+for (const [i, el] of pages.entries()) {
+  await el.screenshot({ path: join(out, `page-${i + 1}.png`) });
+  links.push(await el.evaluate((p) => {
+    const box = p.getBoundingClientRect();
+    return [...p.querySelectorAll('a[href]')].map((a) => {
+      const r = a.getBoundingClientRect();
+      return { href: a.href, x: r.left - box.left, y: r.top - box.top, w: r.width, h: r.height };
+    });
+  }));
 }
 await browser.close();
+const linksPath = join(out, 'links.json');
+writeFileSync(linksPath, JSON.stringify(links));
+
+// 3. The phone PDF, built from the page images.
+const r = spawnSync('python3', [join(root, 'tools', 'flatten.py'), out, join(root, 'Splendid-Valley-Retreat-Brochure.pdf')], { stdio: 'inherit' });
+rmSync(linksPath);
+if (r.status !== 0) process.exit(r.status ?? 1);
