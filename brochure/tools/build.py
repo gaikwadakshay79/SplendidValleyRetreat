@@ -73,6 +73,9 @@ def main():
 
     src = (HERE / 'brochure.src.html').read_text()
     out = src.replace('<!-- {{SPRITE}} -->', sprite_html)
+    stag = (HERE / 'img' / 'stag.svg').read_text()
+    out = out.replace('{{STAG_D}}', re.search(r' d="([^"]+)"', stag).group(1))
+    out = out.replace('{{STAG_BOX}}', re.search(r'viewBox="([^"]+)"', stag).group(1))
     out = re.sub(r'\{\{QR\|([^|]+)\|([^}]+)\}\}', lambda m: qr_svg(m.group(2), m.group(1)), out)
     out = out.replace('<!-- built from brochure.src.html -->',
                       '<!-- Built by tools/build.py from brochure.src.html. Edit that file, not this one. -->')

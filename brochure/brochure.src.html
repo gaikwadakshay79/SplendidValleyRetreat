@@ -210,6 +210,7 @@ svg.ic-fill { fill: currentColor; stroke: none; }
 .meal .opts b { display: block; color: var(--forest); font-size: 13px; font-weight: 600; margin-bottom: 1px; }
 .food .note { position: absolute; left: 296px; right: var(--edge); bottom: 80px; display: flex; align-items: center; gap: 12px; background: var(--cream); border: 1px solid var(--rule); border-radius: 12px; padding: 10px 16px; font-size: 11.5px; color: var(--ink-2); }
 .food .note svg.ic { width: 24px; height: 24px; color: var(--gold-deep); }
+.food .note .fine { display: block; margin-top: 3px; font-size: 10.5px; color: var(--bronze); }
 .food .note b { color: var(--forest); font-weight: 600; }
 
 /* ---------- 5. essentials ---------- */
@@ -259,6 +260,18 @@ svg.ic-fill { fill: currentColor; stroke: none; }
 .steps li { counter-increment: s; font-size: 11px; line-height: 1.4; }
 .steps li::before { content: counter(s); display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--gold); color: var(--forest); font-weight: 600; font-size: 12px; margin-bottom: 7px; }
 .steps li b { display: block; color: #fff8e8; font-weight: 600; font-size: 12px; }
+/* ---------- collage ---------- */
+.collage { background: var(--forest); color: #fbf3df; }
+.collage::before { display: none; }
+.collage .head-row .title { color: #fbf3df; }
+.collage .head-row .kicker { color: var(--gold); }
+.mosaic { position: absolute; left: var(--edge); right: var(--edge); top: 140px; bottom: 76px; display: grid; gap: 8px;
+  grid-template-columns: 1.15fr 1fr 1fr .85fr; grid-template-rows: 1fr 1fr 1fr;
+  grid-template-areas: "a a b c" "a a d c" "e f f g"; }
+.mosaic div { border-radius: 10px; background-size: cover; background-position: center; }
+.mosaic .m-a { grid-area: a; } .mosaic .m-b { grid-area: b; } .mosaic .m-c { grid-area: c; } .mosaic .m-d { grid-area: d; }
+.mosaic .m-e { grid-area: e; } .mosaic .m-f { grid-area: f; } .mosaic .m-g { grid-area: g; }
+.collage .band svg.wave { fill: #082214; }
 </style>
 </head>
 <body>
@@ -284,6 +297,24 @@ svg.ic-fill { fill: currentColor; stroke: none; }
     <div class="qrbox"><div class="code">{{QR|WhatsApp Splendid Valley Retreat|https://wa.me/917588287879}}</div>Scan to chat<br>on WhatsApp</div>
   </div>
   <div class="band"><svg class="wave" viewBox="0 0 794 58" preserveAspectRatio="none"><path d="M0 18 C 200 0, 420 34, 794 8 L794 58 L0 58 Z"/></svg><div class="motto">Nature <i></i> Rest <i></i> Belong</div></div>
+</section>
+
+<!-- 2 · Collage -->
+<section class="page collage">
+  <div class="head-row">
+    <div class="lockup light"><svg class="stag ic-fill"><use href="#i-stag"/></svg><div class="words"><b>Splendid Valley</b><span>Retreat</span></div></div>
+    <div class="t"><h1 class="title">Life in the Valley</h1><p class="kicker">Sunsets, slow mornings and fire-lit nights.</p></div>
+  </div>
+  <div class="mosaic" role="img" aria-label="Photos of the retreat: the café at sunset, the A-frame cottages, the room, the pool, the barbecue and the treehouse">
+    <div class="m-a" style="background-image:url(img/cover.jpg); background-position: 38% 50%"></div>
+    <div class="m-b" style="background-image:url(img/small-cottage.jpg); background-position: 45% 60%"></div>
+    <div class="m-c" style="background-image:url(img/deluxe.jpg); background-position: 50% 60%"></div>
+    <div class="m-d" style="background-image:url(img/aframe-dusk.jpg); background-position: 42% 70%"></div>
+    <div class="m-e" style="background-image:url(img/bbq.jpg); background-position: 50% 70%"></div>
+    <div class="m-f" style="background-image:url(img/find.jpg); background-position: 60% 55%"></div>
+    <div class="m-g" style="background-image:url(img/treehouse.jpg); background-position: 40% 50%"></div>
+  </div>
+  <div class="band"><svg class="wave" viewBox="0 0 794 58" preserveAspectRatio="none"><path d="M0 18 C 220 36, 520 0, 794 16 L794 58 L0 58 Z"/></svg><div class="motto">Nature <i></i> Rest <i></i> Belong</div></div>
 </section>
 
 <!-- 2 · Find us -->
@@ -377,7 +408,7 @@ svg.ic-fill { fill: currentColor; stroke: none; }
       </div></div></div>
     <div class="meal"><svg class="ic"><use href="#i-sunrise"/></svg><div><h3>Breakfast <span class="when">9:00 AM</span></h3><p>Pohe, upma or idli with chutney, plus tea or coffee.</p></div></div>
   </div>
-  <div class="note"><svg class="ic"><use href="#i-flame"/></svg><span><b>Barbecue on request, at an extra charge.</b> Limited availability. Lunch, the full menu, and Jain or special diets are also on request.</span></div>
+  <div class="note"><svg class="ic"><use href="#i-flame"/></svg><span><b>Barbecue on request, at an extra charge.</b> Limited availability. Lunch, the full menu, and Jain or special diets are also on request.<br><i class="fine">Note: menu items may change as per availability.</i></span></div>
   <div class="band"><svg class="wave" viewBox="0 0 794 58" preserveAspectRatio="none"><path d="M0 16 C 240 36, 520 2, 794 20 L794 58 L0 58 Z"/></svg><div class="motto">Nature <i></i> Rest <i></i> Belong</div></div>
 </section>
 
