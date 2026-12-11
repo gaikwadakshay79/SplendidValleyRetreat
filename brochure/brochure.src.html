@@ -9,8 +9,22 @@
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <!-- built from brochure.src.html -->
 <style>
-@font-face { font-family: "Cormorant"; font-weight: 300 700; font-display: block; src: url(fonts/cormorant-latin.woff2) format("woff2"); }
-@font-face { font-family: "Geologica"; font-weight: 100 900; font-display: block; src: url(fonts/geologica-latin.woff2) format("woff2"); }
+/* Static TrueType cuts (tools/fonts.py): variable fonts print as slow Type 3 fonts on Android. */
+@font-face { font-family: "Cormorant"; font-weight: 100 549; font-display: block; src: url(fonts/cormorant-500.ttf) format("truetype"); }
+@font-face { font-family: "Cormorant"; font-weight: 550 649; font-display: block; src: url(fonts/cormorant-600.ttf) format("truetype"); }
+@font-face { font-family: "Cormorant"; font-weight: 650 900; font-display: block; src: url(fonts/cormorant-700.ttf) format("truetype"); }
+@font-face { font-family: "Geologica"; font-weight: 100 449; font-display: block; src: url(fonts/geologica-400.ttf) format("truetype"); }
+@font-face { font-family: "Geologica"; font-weight: 450 549; font-display: block; src: url(fonts/geologica-500.ttf) format("truetype"); }
+@font-face { font-family: "Geologica"; font-weight: 550 900; font-display: block; src: url(fonts/geologica-600.ttf) format("truetype"); }
+@font-face { font-family: "Cormorant"; font-style: italic; font-weight: 100 900; font-display: block; src: url(fonts/cormorant-500-italic.ttf) format("truetype"); }
+
+@font-face { font-family: "Cormorant"; font-weight: 100 549; unicode-range: U+20B9; src: url(fonts/rupee-400.ttf) format("truetype"); }
+@font-face { font-family: "Cormorant"; font-weight: 550 649; unicode-range: U+20B9; src: url(fonts/rupee-600.ttf) format("truetype"); }
+@font-face { font-family: "Cormorant"; font-weight: 650 900; unicode-range: U+20B9; src: url(fonts/rupee-600.ttf) format("truetype"); }
+@font-face { font-family: "Geologica"; font-weight: 100 449; unicode-range: U+20B9; src: url(fonts/rupee-400.ttf) format("truetype"); }
+@font-face { font-family: "Geologica"; font-weight: 450 549; unicode-range: U+20B9; src: url(fonts/rupee-400.ttf) format("truetype"); }
+@font-face { font-family: "Geologica"; font-weight: 550 900; unicode-range: U+20B9; src: url(fonts/rupee-600.ttf) format("truetype"); }
+@font-face { font-family: "Cormorant"; font-style: italic; font-weight: 100 900; unicode-range: U+20B9; src: url(fonts/rupee-400.ttf) format("truetype"); }
 
 @page { size: 794px 794px; margin: 0; }
 
@@ -113,13 +127,13 @@ svg.ic-fill { fill: currentColor; stroke: none; }
 .cover .lockup .stag { width: 40px; height: 41px; }
 .cover .lockup .words b { font-size: 24px; }
 .cover .hero { position: absolute; left: var(--edge); top: 140px; width: 430px; }
-.cover h1 { font-family: var(--display); font-weight: 600; font-size: 62px; line-height: .94; letter-spacing: -.01em; color: #fff8e8; text-shadow: 0 2px 24px rgb(0 0 0 / .35); }
+.cover h1 { font-family: var(--display); font-weight: 600; font-size: 62px; line-height: .94; letter-spacing: -.01em; color: #fff8e8; }
 .cover h1 em { font-style: italic; font-weight: 500; color: var(--gold); }
 .cover .tag { font-family: var(--display); font-style: italic; font-size: 21px; margin-top: 18px; color: #f3e6c8; line-height: 1.2; }
 .cover .addr { display: flex; gap: 10px; align-items: flex-start; margin-top: 20px; font-size: 13px; line-height: 1.4; color: #f3e6c8; }
 .cover .addr svg { color: var(--gold); width: 20px; height: 20px; }
 .cover .facts { position: absolute; right: var(--edge); top: 40px; display: flex; gap: 8px; }
-.cover .facts span { font-size: 11px; letter-spacing: .04em; padding: 6px 12px; border-radius: 999px; background: rgb(6 26 16 / .55); border: 1px solid rgb(227 182 98 / .45); color: #f5e7c5; backdrop-filter: blur(4px); }
+.cover .facts span { font-size: 11px; letter-spacing: .04em; padding: 6px 12px; border-radius: 999px; background: rgb(6 26 16 / .55); border: 1px solid rgb(227 182 98 / .45); color: #f5e7c5; }
 .cover .cta { position: absolute; left: var(--edge); right: var(--edge); bottom: 74px; display: flex; align-items: center; gap: 28px; }
 .cover .cta .say { flex: 1; }
 .cover .cta h2 { font-family: var(--display); font-weight: 600; font-size: 34px; color: var(--gold); line-height: 1; }

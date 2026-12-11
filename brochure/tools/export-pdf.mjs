@@ -28,7 +28,12 @@ await page.pdf({
   printBackground: true,
   preferCSSPageSize: true,
 });
-console.log('wrote Splendid-Valley-Retreat-Brochure.pdf');
+// Linearize ("fast web view") so phones show page 1 before the whole file arrives.
+// Needs pikepdf (pip install pikepdf); skipped when it is not installed.
+const { spawnSync } = await import('node:child_process');
+const pdfPath = join(root, 'Splendid-Valley-Retreat-Brochure.pdf');
+const lin = spawnSync('python3', ['-c', 'import sys,pikepdf;p=pikepdf.open(sys.argv[1],allow_overwriting_input=True);p.remove_unreferenced_resources();p.save(sys.argv[1],linearize=True,compress_streams=True,object_stream_mode=pikepdf.ObjectStreamMode.generate)', pdfPath], { stdio: 'inherit' });
+console.log('wrote Splendid-Valley-Retreat-Brochure.pdf' + (lin.status === 0 ? ' (linearized)' : ''));
 
 if (wantPng) {
   const out = join(root, 'pages');
