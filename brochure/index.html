@@ -101,7 +101,7 @@ svg.ic-fill { fill: currentColor; stroke: none; }
 
 /* ---------- 1. cover ---------- */
 .cover { background: var(--forest); color: #fbf3df; }
-.cover .photo { position: absolute; inset: 0 0 236px 0; background: url(img/cover.jpg) 62% 40% / cover no-repeat; }
+.cover .photo { position: absolute; inset: 0 0 236px 0; background: url(img/cover.jpg) 30% 35% / cover no-repeat; }
 .cover .photo::after {
   content: ""; position: absolute; inset: 0;
   background:
@@ -123,7 +123,8 @@ svg.ic-fill { fill: currentColor; stroke: none; }
 .cover .cta { position: absolute; left: var(--edge); right: var(--edge); bottom: 74px; display: flex; align-items: center; gap: 28px; }
 .cover .cta .say { flex: 1; }
 .cover .cta h2 { font-family: var(--display); font-weight: 600; font-size: 34px; color: var(--gold); line-height: 1; }
-.cover .cta p { font-size: 12.5px; color: #d9d3bf; margin: 8px 0 14px; max-width: 380px; }
+.cover .cta p { font-size: 12.5px; color: #d9d3bf; margin: 8px 0 14px; max-width: 420px; }
+.cover .cta p .price { color: var(--gold); font-weight: 600; }
 .cover .pill.gold { font-size: 12px; }
 .cover .pill.gold b { display: block; font-size: 19px; font-weight: 600; letter-spacing: .01em; }
 .cover .cta .split { width: 1px; align-self: stretch; background: rgb(227 182 98 / .35); }
@@ -161,7 +162,7 @@ svg.ic-fill { fill: currentColor; stroke: none; }
 .head-row { position: absolute; top: 34px; left: var(--edge); right: var(--edge); display: flex; justify-content: space-between; align-items: flex-start; }
 .head-row .t { text-align: right; }
 .stays .grid { position: absolute; left: var(--edge); right: var(--edge); top: 126px; display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-.room { display: grid; grid-template-columns: 138px 1fr; background: var(--card); border: 1px solid var(--rule); border-radius: 14px; overflow: hidden; height: 216px; }
+.room { display: grid; grid-template-columns: 138px 1fr; background: var(--card); border: 1px solid var(--rule); border-radius: 14px; overflow: hidden; height: 206px; }
 .room .ph { background-size: cover; background-position: center; }
 .room .tx { padding: 15px 15px 14px; display: flex; flex-direction: column; }
 .room h3 { font-family: var(--display); font-weight: 600; font-size: 23px; color: var(--forest); line-height: 1; }
@@ -170,12 +171,18 @@ svg.ic-fill { fill: currentColor; stroke: none; }
 .room li { display: flex; align-items: center; gap: 7px; }
 .room li svg.ic { width: 14px; height: 14px; color: var(--gold-deep); }
 .room .rate { margin-top: auto; align-self: flex-start; font-size: 10.5px; font-weight: 600; color: var(--forest); background: rgb(227 182 98 / .55); border-radius: 999px; padding: 4px 12px; }
-.stays .every { position: absolute; left: var(--edge); right: var(--edge); top: 590px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; font-size: 11px; color: var(--ink-2); }
+.stays .every { position: absolute; left: var(--edge); right: var(--edge); top: 562px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; font-size: 11px; color: var(--ink-2); }
 .stays .every b { font-weight: 600; color: var(--forest); margin-right: 4px; font-size: 11.5px; }
 .stays .every span { display: inline-flex; align-items: center; gap: 5px; }
 .stays .every svg.ic { width: 14px; height: 14px; color: var(--gold-deep); }
-.stays .soon { position: absolute; left: var(--edge); right: var(--edge); top: 626px; display: flex; align-items: center; gap: 12px; background: var(--cream); border: 1px solid var(--rule); border-radius: 999px; padding: 10px 20px; font-size: 12.5px; }
-.stays .soon svg.ic { color: var(--gold-deep); width: 20px; height: 20px; }
+.stays .soon { position: absolute; left: var(--edge); right: var(--edge); top: 652px; display: flex; align-items: center; gap: 8px; font-size: 11px; color: var(--ink-2); }
+.stays .price-strip { position: absolute; left: var(--edge); right: var(--edge); top: 594px; display: flex; align-items: center; gap: 18px; background: var(--cream); border: 1px solid var(--gold); border-radius: 14px; padding: 9px 20px; }
+.price-strip .big { font-family: var(--display); font-weight: 700; font-size: 32px; color: var(--forest); line-height: 1; white-space: nowrap; }
+.price-strip .big small { font-family: var(--body); font-size: 12px; font-weight: 500; color: var(--bronze); margin-left: 4px; }
+.price-strip p { font-size: 11.5px; color: var(--ink-2); line-height: 1.4; }
+.price-strip p b { color: var(--forest); font-weight: 600; }
+.price-strip .vr { width: 1px; align-self: stretch; background: var(--rule); }
+.stays .soon svg.ic { color: var(--gold-deep); width: 16px; height: 16px; }
 .stays .soon b { font-weight: 600; color: var(--forest); }
 .ask { position: absolute; left: 0; right: 0; bottom: 0; height: 104px; color: #fbf3df; }
 .ask svg.wave { position: absolute; inset: 0; width: 100%; height: 100%; fill: var(--forest); }
@@ -186,7 +193,7 @@ svg.ic-fill { fill: currentColor; stroke: none; }
 /* ---------- 4. food ---------- */
 .food .photo {
   position: absolute; left: 0; top: 150px; width: 262px; bottom: 58px;
-  border-top-right-radius: 131px; background: url(img/cafe.jpg) 34% 100% / auto 150% no-repeat;
+  border-top-right-radius: 131px; background: url(img/bbq.jpg) 50% 70% / cover no-repeat;
 }
 .food .t .kicker { font-size: 15px; }
 .meals { position: absolute; left: 296px; right: var(--edge); top: 140px; }
@@ -207,7 +214,7 @@ svg.ic-fill { fill: currentColor; stroke: none; }
 /* ---------- 5. essentials ---------- */
 .ess .photo {
   position: absolute; left: 0; top: 150px; width: 300px; bottom: 58px;
-  border-top-right-radius: 150px; background: url(img/dusk.jpg) 34% 50% / cover no-repeat;
+  border-top-right-radius: 150px; background: url(img/pool.jpg) 50% 100% / auto 125% no-repeat;
 }
 .ess .times { position: absolute; left: 330px; right: var(--edge); top: 152px; display: grid; grid-template-columns: 1fr 1px 1fr; gap: 18px; align-items: center; background: var(--cream); border: 1px solid var(--rule); border-radius: 16px; padding: 16px 22px; }
 .ess .times .vr { height: 46px; background: var(--rule); }
@@ -260,7 +267,7 @@ svg.ic-fill { fill: currentColor; stroke: none; }
 <section class="page cover">
   <div class="photo" role="img" aria-label="The cottages of Splendid Valley Retreat in the Panshet valley"></div>
   <div class="top"><div class="lockup light"><svg class="stag ic-fill"><use href="#i-stag"/></svg><div class="words"><b>Splendid Valley</b><span>Retreat</span></div></div></div>
-  <div class="facts"><span>47 km from Pune</span><span>Panshet forest</span></div>
+  <div class="facts"><span>About 38 km from Pune</span><span>Panshet forest</span></div>
   <div class="hero">
     <h1>Welcome to Splendid Valley <em>Retreat</em></h1>
     <p class="tag">Good food. Great views.<br>Memories that stay.</p>
@@ -269,7 +276,7 @@ svg.ic-fill { fill: currentColor; stroke: none; }
   <div class="cta">
     <div class="say">
       <h2>Your getaway awaits</h2>
-      <p>Cottages on a forested hillside, a shared pool, and Maharashtrian food included in every stay.</p>
+      <p>Cottages on a forested hillside, a pool with a valley view, and home-style Maharashtrian food. <b class="price">₹2,500 per person</b> covers your room and every meal.</p>
       <a class="pill gold" href="https://wa.me/917588287879"><svg class="ic ic-fill"><use href="#i-whatsapp"/></svg><span>WhatsApp to book<b>+91 75882 87879</b></span></a>
     </div>
     <div class="split"></div>
@@ -287,9 +294,9 @@ svg.ic-fill { fill: currentColor; stroke: none; }
     <p class="addr"><svg class="ic"><use href="#i-map-pin"/></svg><span>Vadghar, Panshet,<br>Maharashtra 412107</span></p>
   </div>
   <div class="stats">
-    <div class="stat"><svg class="ic"><use href="#i-car"/></svg><div><div class="num">47 <small>km</small></div><div class="what">from Swargate, Pune</div></div></div>
+    <div class="stat"><svg class="ic"><use href="#i-car"/></svg><div><div class="what" style="margin:0 0 4px">About</div><div class="num">38 <small>km</small></div><div class="what">from Pune</div></div></div>
     <div class="vr"></div>
-    <div class="stat"><svg class="ic"><use href="#i-clock"/></svg><div><div class="what" style="margin:0 0 4px">About</div><div class="num">1 hr 45 <small>min</small></div><div class="what">by road</div></div></div>
+    <div class="stat"><svg class="ic"><use href="#i-clock"/></svg><div><div class="what" style="margin:0 0 4px">About</div><div class="num">1 <small>hour</small></div><div class="what">by road from Pune</div></div></div>
   </div>
   <div class="tips">
     <div class="tip"><svg class="ic"><use href="#i-route"/></svg><div><h3>Driving tip</h3><p>Come via Khadakwasla. The last stretch is narrow, so drive slowly after dark.</p></div></div>
@@ -320,7 +327,7 @@ svg.ic-fill { fill: currentColor; stroke: none; }
           <li><svg class="ic"><use href="#i-snowflake"/></svg>AC</li>
           <li><svg class="ic"><use href="#i-bath"/></svg>Attached bath</li>
         </ul>
-        <span class="rate">Rates on request</span>
+        <span class="rate">In the ₹2,500 package</span>
       </div>
     </article>
     <article class="room">
@@ -334,7 +341,7 @@ svg.ic-fill { fill: currentColor; stroke: none; }
           <li><svg class="ic"><use href="#i-snowflake"/></svg>AC</li>
           <li><svg class="ic"><use href="#i-bath"/></svg>Attached bath</li>
         </ul>
-        <span class="rate">Rates on request</span>
+        <span class="rate">In the ₹2,500 package</span>
       </div>
     </article>
     <article class="room">
@@ -348,11 +355,11 @@ svg.ic-fill { fill: currentColor; stroke: none; }
           <li><svg class="ic"><use href="#i-snowflake"/></svg>AC</li>
           <li><svg class="ic"><use href="#i-bath"/></svg>Attached bath</li>
         </ul>
-        <span class="rate">Rates on request</span>
+        <span class="rate">In the ₹2,500 package</span>
       </div>
     </article>
     <article class="room">
-      <div class="ph" style="background-image:url(img/deluxe.jpg); background-position: 50% 60%"></div>
+      <div class="ph" style="background-image:url(img/deluxe.jpg); background-position: 50% 62%"></div>
       <div class="tx">
         <h3>Deluxe Room</h3>
         <p class="sum">A large room for two, with space for one more.</p>
@@ -362,7 +369,7 @@ svg.ic-fill { fill: currentColor; stroke: none; }
           <li><svg class="ic"><use href="#i-snowflake"/></svg>AC</li>
           <li><svg class="ic"><use href="#i-bath"/></svg>Attached bath</li>
         </ul>
-        <span class="rate">Rates on request</span>
+        <span class="rate">In the ₹2,500 package</span>
       </div>
     </article>
   </div>
@@ -373,10 +380,11 @@ svg.ic-fill { fill: currentColor; stroke: none; }
     <span><svg class="ic"><use href="#i-utensils"/></svg>Room service</span>
     <span><svg class="ic"><use href="#i-square-parking"/></svg>Free parking</span>
   </div>
+  <div class="price-strip"><div class="big">₹2,500<small>per person</small></div><div class="vr"></div><p><b>Your room and every meal, in one price.</b> Choose any room. Children above 6 years: <b>₹1,000</b>.</p></div>
   <div class="soon"><svg class="ic"><use href="#i-house"/></svg><span><b>Coming soon:</b> the Duplex, two floors under a tiled roof with its own pool inside.</span></div>
   <div class="ask">
     <svg class="wave" viewBox="0 0 794 104" preserveAspectRatio="none"><path d="M0 40 C 220 14, 470 56, 794 26 L794 104 L0 104 Z"/></svg>
-    <a class="in" href="https://wa.me/917588287879"><svg class="ic ic-fill"><use href="#i-whatsapp"/></svg><span>Ask for rates on WhatsApp: <b>+91 75882 87879</b></span></a>
+    <a class="in" href="https://wa.me/917588287879"><svg class="ic ic-fill"><use href="#i-whatsapp"/></svg><span>Book on WhatsApp: <b>+91 75882 87879</b></span></a>
   </div>
 </section>
 
@@ -384,9 +392,9 @@ svg.ic-fill { fill: currentColor; stroke: none; }
 <section class="page food">
   <div class="head-row">
     <div class="lockup"><svg class="stag ic-fill"><use href="#i-stag"/></svg><div class="words"><b>Splendid Valley</b><span>Retreat</span></div></div>
-    <div class="t"><h1 class="title">A Taste of Your Stay</h1><p class="kicker">Every stay includes the food package, served at the open-air café.</p></div>
+    <div class="t"><h1 class="title">A Taste of Your Stay</h1><p class="kicker">Every meal below is included in the ₹2,500 package.</p></div>
   </div>
-  <div class="photo" role="img" aria-label="The open-air café and treehouse deck"></div>
+  <div class="photo" role="img" aria-label="Skewers on the barbecue at night, below the lit treehouse deck"></div>
   <div class="meals">
     <div class="meal"><svg class="ic"><use href="#i-cup-soda"/></svg><div><h3>Welcome drink <span class="when">On arrival</span></h3><p>A refreshing start to your stay.</p></div></div>
     <div class="meal"><svg class="ic"><use href="#i-coffee"/></svg><div><h3>Evening tea <span class="when">5:00 PM</span></h3><p>Tea with kanda bhaji, batata bhaji and batata wada.</p></div></div>
@@ -408,9 +416,9 @@ svg.ic-fill { fill: currentColor; stroke: none; }
     <div class="lockup"><svg class="stag ic-fill"><use href="#i-stag"/></svg><div class="words"><b>Splendid Valley</b><span>Retreat</span></div></div>
     <div class="t"><h1 class="title">Stay Essentials</h1><p class="kicker">Everything you need for a relaxed stay.</p></div>
   </div>
-  <div class="photo" role="img" aria-label="The deck at dusk"></div>
+  <div class="photo" role="img" aria-label="The pool looking out over the forested valley"></div>
   <div class="times">
-    <div class="time"><svg class="ic"><use href="#i-log-in"/></svg><div><span>Check-in</span><b>1 PM</b></div></div>
+    <div class="time"><svg class="ic"><use href="#i-log-in"/></svg><div><span>Check-in</span><b>3 PM</b></div></div>
     <div class="vr"></div>
     <div class="time"><svg class="ic"><use href="#i-log-out"/></svg><div><span>Check-out</span><b>11 AM</b></div></div>
   </div>
@@ -433,6 +441,7 @@ svg.ic-fill { fill: currentColor; stroke: none; }
   </div>
   <div class="pol">
     <div class="item"><svg class="ic"><use href="#i-wallet"/></svg><div><h3>Payment</h3><ul>
+      <li>₹2,500 per person covers your room and all meals. Children above 6: ₹1,000.</li>
       <li>Send your dates and we confirm on WhatsApp or by phone.</li>
       <li>An advance of half the stay holds your rooms; the rest is paid at check-in.</li>
     </ul></div></div>

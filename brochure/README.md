@@ -19,5 +19,6 @@ node brochure/tools/export-pdf.mjs --png               # prints the PDF and the 
 ```
 
 Facts come from `src/data/*.ts` on `main` (rooms, food package, terms, contacts).
+Prices, check-in (3 PM) and the drive (about 38 km, 1 hour) come from the owner, December 2026.
 Meal times, the Khadakwasla driving tip, photo ID and quiet hours come from the
 reference design and are not on the website yet: check them with the retreat.
