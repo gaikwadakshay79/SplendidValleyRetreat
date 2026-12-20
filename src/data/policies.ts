@@ -42,8 +42,13 @@ export const policies: Answer[] = [
   { question: 'Can we change our dates?', answer: `${terms.change} ${terms.closure}` },
   { question: 'Are children and pets welcome?', answer: terms.guests },
   {
-    question: 'How do we get there?',
+    question: 'How far is it from Pune, and how do we get there?',
     answer: `The retreat is at Vadghar on the Panshet backwaters, ${drive.km} km from ${drive.from}, ${drive.time} by road. Parking is free. Open the map for directions.`,
+  },
+  {
+    question: 'Is it good for couples, families and groups?',
+    answer:
+      'Yes. Couples take a cottage or a deluxe room, families add a mattress or book two cottages, and groups of friends or colleagues take a dormitory for up to 12. Everyone shares the pool, café, roof terrace and bonfire.',
   },
   {
     question: 'Is there mobile signal?',

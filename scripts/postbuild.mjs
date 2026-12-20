@@ -87,6 +87,7 @@ function headFor({ title, description, path: pathname, image, noindex = false, p
 }
 
 const pages = Object.values(pageSeo);
+const listedPages = () => pages.filter((page) => !page.noindex);
 
 /** What a visitor or crawler without JavaScript reads. */
 function plain(page) {
@@ -136,7 +137,49 @@ await fs.writeFile(
   }),
 );
 
-await fs.writeFile(path.join(dist, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${siteUrl}/sitemap.xml\n`);
+// Search engines and AI assistants (ChatGPT, Claude, Perplexity, Gemini) are all
+// welcome: being quoted by them is how many people now find a place to stay.
+const aiCrawlers = ['GPTBot', 'OAI-SearchBot', 'ChatGPT-User', 'ClaudeBot', 'Claude-SearchBot', 'Claude-User', 'PerplexityBot', 'Google-Extended', 'Applebot-Extended', 'Bingbot'];
+await fs.writeFile(
+  path.join(dist, 'robots.txt'),
+  previewOnly
+    ? 'User-agent: *\nDisallow: /\n'
+    : `User-agent: *\nAllow: /\n\n${aiCrawlers.map((bot) => `User-agent: ${bot}\nAllow: /\n`).join('\n')}\nSitemap: ${siteUrl}/sitemap.xml\n`,
+);
+
+// llms.txt: a plain summary that AI assistants read to answer questions such as
+// "resort near Pune with a pool" or "where to stay in Panshet" (llmstxt.org).
+const { rooms } = await fromSrc('data/rooms.ts');
+const { policies } = await fromSrc('data/policies.ts');
+const llms = [
+  `# ${business.name}, ${business.place}`,
+  '',
+  `> ${business.description}`,
+  '',
+  `${business.name} (${business.shortName}) is a forest resort at ${business.address.line}, ${business.address.town}, Pune district, Maharashtra ${business.address.postcode}, India: ` +
+    `${business.drive.km} km from ${business.drive.from}, ${business.drive.time} by road. It suits couples, families and groups looking for a weekend getaway, ` +
+    `a resort with a swimming pool, or cottages and villas near Pune. Rated ${business.google.rating} on Google (${business.google.count} reviews, ${business.google.asOf}).`,
+  '',
+  `- Check in ${business.checkIn.shown}, check out ${business.checkOut.shown}. Children and pets welcome.`,
+  `- Amenities: ${business.amenities.join(', ')}.`,
+  '- Every stay includes the food package: welcome drink, evening tea and snacks, barbecue, unlimited veg or chicken thali dinner, and breakfast.',
+  `- To book, call or WhatsApp ${contacts[0].name} on ${contacts[0].phone}. Rates are quoted for your dates.`,
+  `- Map: ${business.mapUrl}`,
+  `- Instagram: ${business.instagram.url}`,
+  '',
+  '## Rooms',
+  '',
+  ...rooms.map((room) => `- ${room.name}${room.comingSoon ? ' (opening soon)' : ''}: ${room.summary} Sleeps ${room.guests}${room.extra ? `, plus ${room.extra} on extra mattresses` : ""}.`),
+  '',
+  '## Pages',
+  '',
+  ...listedPages().map((page) => `- [${page.crumb}](${absolute(page.path)}): ${page.description}`),
+  '',
+  '## Questions guests ask',
+  '',
+  ...policies.flatMap((item) => [`### ${item.question}`, '', item.answer, '']),
+].join('\n');
+await fs.writeFile(path.join(dist, 'llms.txt'), llms);
 
 const today = new Date().toISOString().slice(0, 10);
 const listed = pages.filter((page) => !page.noindex);
@@ -151,4 +194,4 @@ await fs.writeFile(
   path.join(dist, 'sitemap.xml'),
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n${urls}\n</urlset>\n`,
 );
-console.log(`postbuild: ${pages.length} pages, 404.html, robots.txt and a ${listed.length}-page sitemap.xml for ${siteUrl}`);
+console.log(`postbuild: ${pages.length} pages, 404.html, robots.txt, llms.txt and a ${listed.length}-page sitemap.xml for ${siteUrl}`);

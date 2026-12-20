@@ -20,16 +20,16 @@ export const siteName = 'Splendid Valley Retreat';
 export const pageSeo = {
   home: {
     path: '/',
-    title: 'Splendid Valley Retreat, Panshet | Forest Stay near Pune',
+    title: 'Resort in Panshet near Pune | Splendid Valley Retreat',
     description:
-      'A forest stay at Panshet, 47 km from Pune. Cottages and dorms for couples and groups, a shared pool, and Maharashtrian food included. Rated 4.9 on Google.',
+      'Forest resort at Panshet, 47 km from Pune: cottages and group dorms for couples, families and groups, with a swimming pool and all meals. 4.9 on Google.',
     crumb: 'Home',
   },
   rooms: {
     path: '/rooms',
-    title: 'Cottages, Dormitories and Duplexes',
+    title: 'Cottages, Dorms and Villas in Panshet',
     description:
-      'Stay in Panshet: A-frame cottages, cottages with a tea deck, group dormitories for up to 12 and deluxe rooms, food included. Duplexes opening soon.',
+      'Rooms at our Panshet resort near Pune: A-frame cottages, cottages with a tea deck, group dorms for up to 12 and deluxe rooms, food included. Pool villas soon.',
     crumb: 'Rooms',
     image: 'valley',
   },
@@ -42,17 +42,17 @@ export const pageSeo = {
   },
   amenities: {
     path: '/amenities',
-    title: 'Pool, Café, Treehouse and 360° Views',
+    title: 'Resort with Pool near Pune: 360° Tour',
     description:
-      'Look around Splendid Valley Retreat in 360°: the shared pool and shacks, café, roof terrace, treehouse, bonfire nights and the hills of Panshet.',
+      'Look around our Panshet resort in 360°: the swimming pool and shacks, café, roof terrace, treehouse, bonfire nights and the hills above the backwaters.',
     crumb: 'The retreat',
     image: 'dusk-deck',
   },
   contact: {
     path: '/contact',
-    title: 'Book Your Stay in Panshet',
+    title: 'Book a Resort Stay in Panshet near Pune',
     description:
-      'Book a cottage, dormitory or room at Splendid Valley Retreat, Vadghar, Panshet. Check in 1 pm, out 11 am. Call or WhatsApp +91 75882 87879.',
+      'Book a cottage, dorm or room at Splendid Valley Retreat, Vadghar, Panshet, 47 km from Pune. Check in 1 pm, out 11 am. Call or WhatsApp +91 75882 87879.',
     crumb: 'Contact',
   },
   terms: {

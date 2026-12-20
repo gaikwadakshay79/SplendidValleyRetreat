@@ -26,7 +26,7 @@ export function Component() {
         <ViewCloud />
         <div className="shell">
           <div className="stage-hero__copy">
-            <h1 className="enter">A forest stay at Panshet, near Pune.</h1>
+            <h1 className="enter">A forest resort at Panshet, near Pune.</h1>
             <p className="lead enter">Cottages and dorms on a hillside above the backwaters, with a shared pool and every meal included.</p>
             <div className="enter flex flex-wrap gap-sm">
               <Link to="/contact" className="btn">

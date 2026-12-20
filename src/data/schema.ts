@@ -1,6 +1,7 @@
 import { business } from './business.ts';
 import { contacts } from './contacts.ts';
 import { menu } from './menu.ts';
+import { policies } from './policies.ts';
 import { rooms } from './rooms.ts';
 import type { PageSeo } from './seo.ts';
 
@@ -36,6 +37,14 @@ function lodging(site: string): Json {
     },
     geo: { '@type': 'GeoCoordinates', ...business.geo },
     hasMap: business.mapUrl,
+    areaServed: [
+      { '@type': 'Place', name: 'Panshet' },
+      { '@type': 'City', name: 'Pune' },
+    ],
+    containedInPlace: { '@type': 'Place', name: 'Panshet, Pune district, Maharashtra' },
+    keywords:
+      'resort in Panshet, resort near Pune, Panshet resort, cottages near Pune, villa near Pune, weekend getaway near Pune, resort with pool near Pune, group stay near Pune',
+    touristType: ['Couples', 'Families', 'Groups of friends', 'Corporate groups'],
     sameAs: [business.instagram.url],
     currenciesAccepted: 'INR',
     checkinTime: business.checkIn.iso,
@@ -117,5 +126,15 @@ export function schemaFor(page: PageSeo, site: string): Json {
   }
   if (page.path === '/rooms') graph.push(roomList(site));
   if (page.path === '/dining') graph.push(restaurantMenu(site));
+  if (page.path === '/contact') {
+    graph.push({
+      '@type': 'FAQPage',
+      mainEntity: policies.map((item) => ({
+        '@type': 'Question',
+        name: item.question,
+        acceptedAnswer: { '@type': 'Answer', text: item.answer },
+      })),
+    });
+  }
   return { '@context': 'https://schema.org', '@graph': graph };
 }
