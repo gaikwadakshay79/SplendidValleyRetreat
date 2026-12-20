@@ -95,7 +95,9 @@ export function BookingForm({ initialRoom }: BookingFormProps) {
     };
     copyToDesk(payload, value('checkIn'), value('checkOut'));
     const href = bookingWhatsApp(payload);
-    window.open(href, '_blank', 'noopener');
+    // A phone hands the link to the WhatsApp app; iPhones left a blank tab behind when it opened in a new one.
+    if (window.matchMedia('(pointer: coarse)').matches) window.location.assign(href);
+    else window.open(href, '_blank', 'noopener');
     setOpened(href);
   };
 
