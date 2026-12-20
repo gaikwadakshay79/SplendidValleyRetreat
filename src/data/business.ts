@@ -7,7 +7,7 @@ export const business = {
   shortName: 'SVR',
   place: 'Panshet',
   /** The live address. VITE_SITE_URL overrides it for previews. */
-  url: 'https://www.svrpanshet.com',
+  url: 'https://svrpanshet.com',
   tagline: 'Good food. Great view. Memories that stay.',
   description:
     'Splendid Valley Retreat is a hillside stay in the Panshet forest at Vadghar, 47 km from Pune, with cottages, dormitories, a shared pool and Maharashtrian food included.',

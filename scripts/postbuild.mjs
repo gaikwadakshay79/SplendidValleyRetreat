@@ -7,8 +7,9 @@
  *
  *   1. For every page and every project it writes dist/<path>/index.html, a
  *      copy of the app shell whose <head> holds that page's own title,
- *      description, canonical URL, Open Graph and Twitter tags. Any static
- *      host then serves /rooms, /dining and the rest directly.
+ *      description, canonical URL, Open Graph and Twitter tags, plus the same
+ *      file as dist/<path>.html. Any static host, GitHub Pages included, then
+ *      serves /rooms, /dining and the rest directly, with no redirect.
  *   2. It writes dist/404.html (noindex) for hosts that use one as a fallback.
  *   3. It writes robots.txt and sitemap.xml.
  *   4. It writes each page's structured data (src/data/schema.ts).
@@ -112,10 +113,17 @@ const render = (page) =>
     .replace(/<noscript>[\s\S]*?<\/noscript>/, () => plain(page));
 
 for (const page of pages) {
-  const file =
-    page.path === '/' ? path.join(dist, 'index.html') : path.join(dist, ...page.path.split('/'), 'index.html');
-  await fs.mkdir(path.dirname(file), { recursive: true });
-  await fs.writeFile(file, render({ ...page, page }));
+  const html = render({ ...page, page });
+  if (page.path === '/') {
+    await fs.writeFile(path.join(dist, 'index.html'), html);
+    continue;
+  }
+  // /rooms/index.html serves /rooms/, and /rooms.html serves /rooms itself. Without
+  // the second, GitHub Pages answers /rooms (the canonical address) with a 301 to /rooms/.
+  const folder = path.join(dist, ...page.path.split('/'));
+  await fs.mkdir(folder, { recursive: true });
+  await fs.writeFile(path.join(folder, 'index.html'), html);
+  await fs.writeFile(`${folder}.html`, html);
 }
 
 await fs.writeFile(

@@ -7,15 +7,17 @@
 # One-time setup on GitHub: Settings > Pages > Build and deployment >
 # Source "Deploy from a branch", Branch "deploy", folder "/ (root)".
 #
-# By default the site is built for its GitHub Pages folder,
-# https://agbuilds.online/<repository>/, and kept out of search results, because
-# that address is a preview. To go live on its own domain, set the repository
-# variable PAGES_CUSTOM_DOMAIN (Settings > Secrets and variables > Actions >
-# Variables) to www.svrpanshet.com and push again: the site is then built for the
-# root of that domain, can be indexed, and a CNAME file is published with it.
+# The site is live at https://svrpanshet.com: it is built for the root of that
+# domain, can be indexed, and a CNAME file is published with it so GitHub Pages
+# keeps the custom domain. Settings > Pages > Custom domain must say the same
+# domain, with "Enforce HTTPS" on.
 #
-# Other optional variables:
-#   PAGES_PREVIEW_HOST     host of the preview, agbuilds.online when not set.
+# Optional repository variables (Settings > Secrets and variables > Actions):
+#   PAGES_CUSTOM_DOMAIN    another domain to publish under, svrpanshet.com when
+#                          not set. Set it to "none" to build the old preview at
+#                          https://<PAGES_PREVIEW_HOST>/<repository>/ instead,
+#                          kept out of search results.
+#   PAGES_PREVIEW_HOST     host of that preview, agbuilds.online when not set.
 #   VITE_CONTACT_ENDPOINT  where the booking form posts (see the README).
 #   VITE_API_BASE_URL      a content API, if one is ever used (see the README).
 
@@ -53,10 +55,12 @@ jobs:
 
       - name: Work out the site's address
         env:
-          CUSTOM_DOMAIN: ${{ vars.PAGES_CUSTOM_DOMAIN }}
+          CUSTOM_DOMAIN: ${{ vars.PAGES_CUSTOM_DOMAIN || 'svrpanshet.com' }}
           PREVIEW_HOST: ${{ vars.PAGES_PREVIEW_HOST || 'agbuilds.online' }}
         run: |
           repository="${GITHUB_REPOSITORY#*/}"
+          if [ "$CUSTOM_DOMAIN" = "none" ]; then CUSTOM_DOMAIN=""; fi
+          echo "PAGES_DOMAIN=$CUSTOM_DOMAIN" >> "$GITHUB_ENV"
           if [ -n "$CUSTOM_DOMAIN" ]; then
             base="/"
             url="https://$CUSTOM_DOMAIN"
@@ -83,13 +87,18 @@ jobs:
       - name: Publish dist to the deploy branch
         working-directory: dist
         env:
-          CUSTOM_DOMAIN: ${{ vars.PAGES_CUSTOM_DOMAIN }}
           GITHUB_TOKEN: ${{ github.token }}
         run: |
-          test -f index.html && test -f sitemap.xml
+          test -f index.html && test -f 404.html && test -f sitemap.xml && test -f robots.txt
           touch .nojekyll
           echo "* -text" > .gitattributes
-          if [ -n "$CUSTOM_DOMAIN" ]; then echo "$CUSTOM_DOMAIN" > CNAME; fi
+          # GitHub Pages reads the custom domain from this file on every deploy.
+          rm -f CNAME _redirects
+          if [ -n "$PAGES_DOMAIN" ]; then
+            echo "$PAGES_DOMAIN" > CNAME
+            grep -q "https://$PAGES_DOMAIN/" index.html
+            grep -q "<loc>https://$PAGES_DOMAIN/" sitemap.xml
+          fi
           git init --quiet --initial-branch=deploy
           git config user.name "github-actions[bot]"
           git config http.postBuffer 524288000

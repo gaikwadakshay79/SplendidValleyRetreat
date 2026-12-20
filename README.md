@@ -49,4 +49,6 @@ The logo was traced into `src/assets/brand/`: `logo.svg` (whole), `emblem.svg` (
 
 Every push to `main` runs `.github/workflows/deploy.yml`: it lints, builds, and replaces the `deploy` branch with one commit holding only the built site. Never commit to `deploy` by hand. In **Settings > Pages**, deploy from branch `deploy`, folder `/ (root)`.
 
-By default it is built for the preview at `https://agbuilds.online/SplendidValleyRetreat/` and kept out of search results. To go live, set the repository variable `PAGES_CUSTOM_DOMAIN` to `www.svrpanshet.com` (Settings > Secrets and variables > Actions > Variables), point the domain's DNS at GitHub Pages, and push again.
+The site is live at **https://svrpanshet.com**. The workflow builds for the root of that domain and publishes a `CNAME` file with it, and `404.html` serves the app's own not-found page for unknown addresses. In **Settings > Pages**, the custom domain must be `svrpanshet.com` with **Enforce HTTPS** on. DNS for the apex needs the four GitHub Pages `A` records (185.199.108.153, 185.199.109.153, 185.199.110.153, 185.199.111.153), and `www` a `CNAME` to `gaikwadakshay79.github.io`, which GitHub then redirects to the apex.
+
+To publish under another domain, set the repository variable `PAGES_CUSTOM_DOMAIN` (Settings > Secrets and variables > Actions > Variables). Set it to `none` to build the old preview at `https://agbuilds.online/SplendidValleyRetreat/`, kept out of search results.
