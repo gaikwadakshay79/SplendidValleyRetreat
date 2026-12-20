@@ -1,0 +1,57 @@
+{
+  "$comment": "Colours of the site. \"default\" is what a first-time visitor sees: \"dark\", \"light\" or \"system\" (follows their phone or computer). With \"showToggle\" true, a sun/moon button in the header lets visitors switch, and the site remembers their choice. Any CSS colour works, but keep hex (#rrggbb) so the booking form's colours match. The cream \"package\" panel uses \"brand\" in both themes.",
+  "default": "dark",
+  "showToggle": true,
+  "palettes": {
+    "dark": {
+      "paper": "#05170e",
+      "paper-2": "#0a2116",
+      "paper-3": "#122d1f",
+      "ink": "#f6f0e0",
+      "ink-2": "#d3ceba",
+      "muted": "#a0a48f",
+      "rule": "#1e3729",
+      "rule-2": "#334c3b",
+      "field": "#6e806a",
+      "accent": "#e3b662",
+      "accent-hi": "#f1cc79",
+      "accent-ink": "#1f1702",
+      "focus": "#f1cc79",
+      "error": "#f68675",
+      "success": "#7ccd8e",
+      "slot": "#122d1f",
+      "point-lo": "#34724f",
+      "point-mid": "#8ab27d",
+      "point-hi": "#f9eed1"
+    },
+    "light": {
+      "paper": "#fbf8f0",
+      "paper-2": "#f3eee1",
+      "paper-3": "#e9e2d0",
+      "ink": "#10261a",
+      "ink-2": "#2e4336",
+      "muted": "#5c6857",
+      "rule": "#e2dbc9",
+      "rule-2": "#cdc5b0",
+      "field": "#8d9686",
+      "accent": "#8a6420",
+      "accent-hi": "#6f4f16",
+      "accent-ink": "#fffaf0",
+      "focus": "#8a6420",
+      "error": "#b3362a",
+      "success": "#2f7a45",
+      "slot": "#e9e2d0",
+      "point-lo": "#9cbf9f",
+      "point-mid": "#4f7f5c",
+      "point-hi": "#1f4a33"
+    }
+  },
+  "brand": {
+    "cream": "#f7ecd3",
+    "cream-2": "#e9d9ba",
+    "cream-rule": "#d1bb92",
+    "forest": "#0d2e1d",
+    "bark": "#5b301c",
+    "bronze": "#7a5526"
+  }
+}

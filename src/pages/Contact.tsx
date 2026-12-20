@@ -5,7 +5,7 @@ import { BookingForm } from '@/components/sections/BookingForm';
 import { Faq } from '@/components/sections/Faq';
 import { PageHero } from '@/components/sections/PageHero';
 import { People } from '@/components/sections/People';
-import { mainContact, phoneHref, siteConfig, whatsappHref } from '@/config/site';
+import { mainContact, phoneHref, siteConfig, whatsappMain } from '@/config/site';
 import { pageSeo } from '@/data/seo';
 import { useSeo } from '@/hooks/useSeo';
 
@@ -40,7 +40,7 @@ export function Component() {
                   <Phone size={18} strokeWidth={1.5} aria-hidden="true" />
                   Call
                 </a>
-                <a className="btn btn--line" href={whatsappHref(mainContact.phone)} target="_blank" rel="noreferrer">
+                <a className="btn btn--line" href={whatsappMain()} target="_blank" rel="noreferrer">
                   <WhatsAppIcon size={18} />
                   WhatsApp
                 </a>

@@ -32,6 +32,9 @@ const { contacts } = await fromSrc('data/contacts.ts');
 const { mediaLibrary } = await fromSrc('data/media.ts');
 const { schemaFor } = await fromSrc('data/schema.ts');
 const manifest = JSON.parse(await fs.readFile(path.join(root, 'src', 'data', 'media.manifest.json'), 'utf8'));
+const readContent = async (file) => JSON.parse(await fs.readFile(path.join(root, 'content', file), 'utf8'));
+const { seo: outputs } = await readContent('build.json');
+const theme = await readContent('theme.json');
 
 const env = loadEnv('production', root, 'VITE_');
 const siteUrl = (env.VITE_SITE_URL || business.url).replace(/\/$/, '');
@@ -62,7 +65,7 @@ function headFor({ title, description, path: pathname, image, noindex = false, p
     `<meta name="description" content="${text}" />`,
     noindex || previewOnly ? '<meta name="robots" content="noindex" />' : '<meta name="robots" content="index, follow, max-image-preview:large" />',
     noindex ? null : `<link rel="canonical" href="${escapeHtml(absolute(pathname))}" />`,
-    `<meta name="geo.region" content="IN-MH" />`,
+    `<meta name="geo.region" content="${escapeHtml(business.region.code)}" />`,
     `<meta name="geo.placename" content="${escapeHtml(`${business.address.line}, ${business.address.town}`)}" />`,
     `<meta name="geo.position" content="${business.geo.latitude};${business.geo.longitude}" />`,
     `<meta property="og:site_name" content="${escapeHtml(siteName)}" />`,
@@ -139,8 +142,9 @@ await fs.writeFile(
 
 // Search engines and AI assistants (ChatGPT, Claude, Perplexity, Gemini) are all
 // welcome: being quoted by them is how many people now find a place to stay.
-const aiCrawlers = ['GPTBot', 'OAI-SearchBot', 'ChatGPT-User', 'ClaudeBot', 'Claude-SearchBot', 'Claude-User', 'PerplexityBot', 'Google-Extended', 'Applebot-Extended', 'Bingbot'];
-await fs.writeFile(
+const { seoExtras } = await fromSrc('data/seo.ts');
+const aiCrawlers = seoExtras.aiCrawlers;
+if (outputs.robots) await fs.writeFile(
   path.join(dist, 'robots.txt'),
   previewOnly
     ? 'User-agent: *\nDisallow: /\n'
@@ -151,6 +155,11 @@ await fs.writeFile(
 // "resort near Pune with a pool" or "where to stay in Panshet" (llmstxt.org).
 const { rooms } = await fromSrc('data/rooms.ts');
 const { policies } = await fromSrc('data/policies.ts');
+const { charges, fromPrice, formatPrice } = await fromSrc('data/charges.ts');
+const priceLine = (room) => {
+  const price = fromPrice(room);
+  return price === null ? '' : ` From ${formatPrice(price)} ${charges.basis}.`;
+};
 const llms = [
   `# ${business.name}, ${business.place}`,
   '',
@@ -163,13 +172,13 @@ const llms = [
   `- Check in ${business.checkIn.shown}, check out ${business.checkOut.shown}. Children and pets welcome.`,
   `- Amenities: ${business.amenities.join(', ')}.`,
   '- Every stay includes the food package: welcome drink, evening tea and snacks, barbecue, unlimited veg or chicken thali dinner, and breakfast.',
-  `- To book, call or WhatsApp ${contacts[0].name} on ${contacts[0].phone}. Rates are quoted for your dates.`,
+  `- To book, call or WhatsApp ${contacts[0].name} on ${contacts[0].phone}.${rooms.some((room) => fromPrice(room) !== null) ? ` ${charges.includes}.` : ' Rates are quoted for your dates.'}`,
   `- Map: ${business.mapUrl}`,
   `- Instagram: ${business.instagram.url}`,
   '',
   '## Rooms',
   '',
-  ...rooms.map((room) => `- ${room.name}${room.comingSoon ? ' (opening soon)' : ''}: ${room.summary} Sleeps ${room.guests}${room.extra ? `, plus ${room.extra} on extra mattresses` : ""}.`),
+  ...rooms.map((room) => `- ${room.name}${room.comingSoon ? ' (opening soon)' : ''}: ${room.summary} Sleeps ${room.guests}${room.extra ? `, plus ${room.extra} on extra mattresses` : ""}.${priceLine(room)}`),
   '',
   '## Pages',
   '',
@@ -179,19 +188,42 @@ const llms = [
   '',
   ...policies.flatMap((item) => [`### ${item.question}`, '', item.answer, '']),
 ].join('\n');
-await fs.writeFile(path.join(dist, 'llms.txt'), llms);
+if (outputs.llmsTxt) await fs.writeFile(path.join(dist, 'llms.txt'), llms);
+
+// The web app manifest: name, colours and icons when the site is added to a home screen.
+if (outputs.webManifest) {
+  const opening = theme.default === 'light' ? theme.palettes.light : theme.palettes.dark;
+  const appManifest = JSON.parse(await fs.readFile(path.join(root, 'public', 'site.webmanifest'), 'utf8'));
+  Object.assign(appManifest, {
+    name: `${business.name}, ${business.place}`,
+    short_name: `${business.shortName} ${business.place}`,
+    lang: business.language,
+    background_color: opening.paper,
+    theme_color: opening.paper,
+  });
+  await fs.writeFile(path.join(dist, 'site.webmanifest'), `${JSON.stringify(appManifest, null, 2)}\n`);
+}
 
 const today = new Date().toISOString().slice(0, 10);
 const listed = pages.filter((page) => !page.noindex);
+// Each page lists its link preview and the photographs it shows, so they can turn up in image search.
+const { retreatGallery } = await fromSrc('data/facilities.ts');
+const pagePictures = {
+  '/amenities': retreatGallery,
+  '/rooms': rooms.flatMap((room) => room.images ?? []),
+};
 const urls = listed
-  .map(
-    (page) =>
+  .map((page) => {
+    const pictures = [...new Set([preview(page.image).url, ...(pagePictures[page.path] ?? []).filter((key) => manifest[key]).map((key) => preview(key).url)])];
+    return (
       `  <url><loc>${escapeHtml(absolute(page.path))}</loc><lastmod>${today}</lastmod>` +
-      `<image:image><image:loc>${escapeHtml(preview(page.image).url)}</image:loc></image:image></url>`,
-  )
+      pictures.map((url) => `<image:image><image:loc>${escapeHtml(url)}</image:loc></image:image>`).join('') +
+      '</url>'
+    );
+  })
   .join('\n');
-await fs.writeFile(
+if (outputs.sitemap) await fs.writeFile(
   path.join(dist, 'sitemap.xml'),
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n${urls}\n</urlset>\n`,
 );
-console.log(`postbuild: ${pages.length} pages, 404.html, robots.txt, llms.txt and a ${listed.length}-page sitemap.xml for ${siteUrl}`);
+console.log(`postbuild: ${pages.length} pages, 404.html${outputs.robots ? ', robots.txt' : ''}${outputs.llmsTxt ? ', llms.txt' : ''}${outputs.webManifest ? ', site.webmanifest' : ''}${outputs.sitemap ? ` and a ${listed.length}-page sitemap.xml` : ''} for ${siteUrl}`);

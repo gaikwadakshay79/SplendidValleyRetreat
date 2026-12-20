@@ -1,0 +1,25 @@
+{
+  "$comment": "Reservation contacts, main contact first. Set \"whatsapp\" to a different number if the person uses another one for WhatsApp, or to false to hide their WhatsApp button.",
+  "contacts": [
+    {
+      "name": "Monali Gaikwad",
+      "phone": "+91 75882 87879",
+      "whatsapp": true
+    },
+    {
+      "name": "Swapnil Agale",
+      "phone": "+91 83808 96471",
+      "whatsapp": true
+    },
+    {
+      "name": "Raj Dhone",
+      "phone": "+91 84211 26437",
+      "whatsapp": true
+    },
+    {
+      "name": "Vishal Bharekar",
+      "phone": "+91 97635 79869",
+      "whatsapp": true
+    }
+  ]
+}

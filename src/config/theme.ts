@@ -1,82 +1,94 @@
 import { theme as antdTheme, type ThemeConfig } from 'antd';
+import { palettes, type ThemeName } from '@/lib/theme';
 
 /**
- * Ant Design reads colours as hex, so these are the Vantage tokens of
- * src/styles/globals.css converted from OKLCH. Change a colour there first,
- * then mirror it here.
+ * Ant Design (the booking form's date picker and notices) reads colours as
+ * hex, so it takes them straight from content/theme.json, for whichever theme
+ * is showing.
  */
-export const vantage = {
-  paper: '#05170e',
-  paper2: '#0a2116',
-  paper3: '#122d1f',
-  ink: '#f6f0e0',
-  ink2: '#d3ceba',
-  muted: '#a0a48f',
-  rule: '#1e3729',
-  rule2: '#334c3b',
-  field: '#6e806a',
-  accent: '#e3b662',
-  accentHi: '#f1cc79',
-  accentInk: '#1f1702',
-  error: '#f68675',
-  success: '#7ccd8e',
-} as const;
-
 const fontFamily = '"Geologica Variable", "Geologica", ui-sans-serif, system-ui, sans-serif';
 
-export const antdThemeConfig: ThemeConfig = {
-  algorithm: antdTheme.darkAlgorithm,
-  token: {
-    colorPrimary: vantage.accent,
-    colorInfo: vantage.accent,
-    colorSuccess: vantage.success,
-    colorError: vantage.error,
-    colorTextBase: vantage.ink,
-    colorBgBase: vantage.paper,
-    colorText: vantage.ink,
-    colorTextSecondary: vantage.ink2,
-    colorTextTertiary: vantage.muted,
-    colorTextPlaceholder: vantage.muted,
-    colorBgContainer: vantage.paper2,
-    colorBgElevated: vantage.paper2,
-    colorBgLayout: vantage.paper,
-    colorBorder: vantage.field,
-    colorBorderSecondary: vantage.rule,
-    colorSplit: vantage.rule,
-    fontFamily,
-    fontSize: 16,
-    borderRadius: 4,
-    borderRadiusLG: 4,
-    borderRadiusSM: 4,
-    controlHeight: 44,
-    controlHeightLG: 52,
-    wireframe: false,
-    motionDurationMid: '0.22s',
-    motionDurationSlow: '0.42s',
-    boxShadow: 'none',
-    boxShadowSecondary: 'none',
-  },
-  components: {
-    Form: { labelColor: vantage.ink, itemMarginBottom: 20, verticalLabelPadding: '0 0 8px' },
-    Input: {
-      activeShadow: 'none',
-      errorActiveShadow: 'none',
-      hoverBorderColor: vantage.ink2,
-      activeBorderColor: vantage.accent,
-      paddingInlineLG: 16,
-    },
-    Select: {
-      activeOutlineColor: 'transparent',
-      hoverBorderColor: vantage.ink2,
-      activeBorderColor: vantage.accent,
-      optionSelectedBg: vantage.paper3,
-      optionActiveBg: vantage.paper3,
-      optionSelectedColor: vantage.ink,
-    },
-    Drawer: { colorBgElevated: vantage.paper, colorBgMask: 'rgba(5, 23, 14, 0.72)' },
-    DatePicker: { activeShadow: 'none', hoverBorderColor: vantage.ink2, activeBorderColor: vantage.accent, cellActiveWithRangeBg: vantage.paper3 },
-    InputNumber: { activeShadow: 'none', hoverBorderColor: vantage.ink2, activeBorderColor: vantage.accent },
-    Skeleton: { gradientFromColor: vantage.paper2, gradientToColor: vantage.paper3 },
-    Notification: { colorBgElevated: vantage.paper2 },
-  },
+/** A colour from the palette, with a fallback so a missing token never breaks the form. */
+const tokens = (name: ThemeName) => {
+  const p = palettes[name];
+  const at = (key: string, fallback: string) => p[key] ?? fallback;
+  return {
+    paper: at('paper', '#05170e'),
+    paper2: at('paper-2', '#0a2116'),
+    paper3: at('paper-3', '#122d1f'),
+    ink: at('ink', '#f6f0e0'),
+    ink2: at('ink-2', '#d3ceba'),
+    muted: at('muted', '#a0a48f'),
+    rule: at('rule', '#1e3729'),
+    field: at('field', '#6e806a'),
+    accent: at('accent', '#e3b662'),
+    error: at('error', '#f68675'),
+    success: at('success', '#7ccd8e'),
+  };
 };
+
+/** The paper colour at 72% opacity, for the dim behind drawers. */
+function mask(hex: string): string {
+  const value = Number.parseInt(hex.replace('#', ''), 16);
+  return `rgba(${(value >> 16) & 255}, ${(value >> 8) & 255}, ${value & 255}, 0.72)`;
+}
+
+export function antdThemeConfig(name: ThemeName): ThemeConfig {
+  const v = tokens(name);
+  return {
+    algorithm: name === 'dark' ? antdTheme.darkAlgorithm : antdTheme.defaultAlgorithm,
+    token: {
+      colorPrimary: v.accent,
+      colorInfo: v.accent,
+      colorSuccess: v.success,
+      colorError: v.error,
+      colorTextBase: v.ink,
+      colorBgBase: v.paper,
+      colorText: v.ink,
+      colorTextSecondary: v.ink2,
+      colorTextTertiary: v.muted,
+      colorTextPlaceholder: v.muted,
+      colorBgContainer: v.paper2,
+      colorBgElevated: v.paper2,
+      colorBgLayout: v.paper,
+      colorBorder: v.field,
+      colorBorderSecondary: v.rule,
+      colorSplit: v.rule,
+      fontFamily,
+      fontSize: 16,
+      borderRadius: 4,
+      borderRadiusLG: 4,
+      borderRadiusSM: 4,
+      controlHeight: 44,
+      controlHeightLG: 52,
+      wireframe: false,
+      motionDurationMid: '0.22s',
+      motionDurationSlow: '0.42s',
+      boxShadow: 'none',
+      boxShadowSecondary: 'none',
+    },
+    components: {
+      Form: { labelColor: v.ink, itemMarginBottom: 20, verticalLabelPadding: '0 0 8px' },
+      Input: {
+        activeShadow: 'none',
+        errorActiveShadow: 'none',
+        hoverBorderColor: v.ink2,
+        activeBorderColor: v.accent,
+        paddingInlineLG: 16,
+      },
+      Select: {
+        activeOutlineColor: 'transparent',
+        hoverBorderColor: v.ink2,
+        activeBorderColor: v.accent,
+        optionSelectedBg: v.paper3,
+        optionActiveBg: v.paper3,
+        optionSelectedColor: v.ink,
+      },
+      Drawer: { colorBgElevated: v.paper, colorBgMask: mask(v.paper) },
+      DatePicker: { activeShadow: 'none', hoverBorderColor: v.ink2, activeBorderColor: v.accent, cellActiveWithRangeBg: v.paper3 },
+      InputNumber: { activeShadow: 'none', hoverBorderColor: v.ink2, activeBorderColor: v.accent },
+      Skeleton: { gradientFromColor: v.paper2, gradientToColor: v.paper3 },
+      Notification: { colorBgElevated: v.paper2 },
+    },
+  };
+}

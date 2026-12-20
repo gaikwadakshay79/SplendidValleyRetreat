@@ -1,0 +1,33 @@
+{
+  "$comment": "How the build optimises pictures and pages. Every picture in media.json is resized to each of \"widths\" (never enlarged) in every format listed, plus one JPEG fallback used by old browsers and link previews. Quality is 1 to 100. Run `npm run media -- --force` after changing these.",
+  "images": {
+    "widths": [
+      480,
+      800,
+      1200,
+      1600,
+      2400
+    ],
+    "formats": {
+      "avif": {
+        "quality": 52,
+        "effort": 4
+      },
+      "webp": {
+        "quality": 76
+      }
+    },
+    "fallback": {
+      "width": 1200,
+      "quality": 80
+    },
+    "stripMetadata": true
+  },
+  "seo": {
+    "$comment": "Files the build writes next to the pages. Every page always gets its own title, description, canonical address, link preview and structured data.",
+    "sitemap": true,
+    "robots": true,
+    "llmsTxt": true,
+    "webManifest": true
+  }
+}

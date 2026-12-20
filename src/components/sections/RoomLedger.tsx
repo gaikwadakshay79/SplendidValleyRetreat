@@ -2,9 +2,10 @@ import { Link } from 'react-router-dom';
 import { Icon } from '@/components/common/Icon';
 import { Reveal } from '@/components/motion/Reveal';
 import { useRooms } from '@/hooks/useContent';
-import { guestsLine } from '@/lib/rooms';
+import { guestsLine, hasPrice } from '@/lib/rooms';
 import { LoadError } from './LoadError';
 import { RoomArt } from './RoomArt';
+import { RoomPrice } from './RoomPrice';
 
 /** Every kind of stay: its drawing, who it sleeps, and the amenities that room has. */
 export function RoomLedger() {
@@ -30,6 +31,7 @@ export function RoomLedger() {
                 </span>
               </p>
             </div>
+            <RoomPrice room={room} detailed />
 
             <ul className="amenity-grid" aria-label={`${room.name} has`}>
               {room.amenities.map((item) => (
@@ -41,8 +43,12 @@ export function RoomLedger() {
             </ul>
 
             <div className="flex flex-wrap gap-sm">
-              <Link to={`/contact?room=${room.id}`} className="btn" aria-label={`Ask for rates for the ${room.name}`}>
-                Ask for rates
+              <Link
+                to={`/contact?room=${room.id}`}
+                className="btn"
+                aria-label={hasPrice(room) ? `Book the ${room.name}` : `Ask for rates for the ${room.name}`}
+              >
+                {hasPrice(room) ? 'Book this room' : 'Ask for rates'}
               </Link>
             </div>
           </Reveal>

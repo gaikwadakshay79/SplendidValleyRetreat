@@ -92,7 +92,7 @@
 }
 
 :root {
-  color-scheme: dark;
+  color-scheme: dark; /* content/theme.json sets it per theme */
   --space-3xs: 2px; --space-2xs: 4px; --space-xs: 8px; --space-sm: 12px; --space-md: 16px; --space-lg: 24px;
   --space-xl: 40px; --space-2xl: 64px; --space-3xl: 96px; --space-4xl: 144px;
   --dur-micro: 120ms; --dur-short: 220ms; --dur-long: 420ms; --dur-photo: 600ms;
@@ -835,7 +835,7 @@
   .field__optional { color: var(--color-muted); }
   .input {
     width: 100%; min-height: 48px; padding: var(--space-sm) var(--space-md); border: 1px solid var(--color-field); border-radius: var(--radius-card);
-    background-color: var(--color-paper-2); color: var(--color-ink); font-size: var(--text-md); font-weight: 300; color-scheme: dark;
+    background-color: var(--color-paper-2); color: var(--color-ink); font-size: var(--text-md); font-weight: 300; color-scheme: inherit;
     transition: border-color var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out);
   }
   .input:hover { border-color: var(--color-ink-2); }
@@ -1008,6 +1008,16 @@
     position: absolute; left: var(--space-sm); bottom: var(--space-sm); padding: var(--space-3xs) var(--space-sm);
     border-radius: var(--radius-pill); background: var(--scrim); color: var(--color-ink-2); font-size: var(--text-xs);
   }
+
+  .room-art--photo { display: block; padding: 0; background: var(--color-paper-2); }
+  .room-art__picture, .room-art__img { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+  /* A room's price, when content/charges.json publishes one. */
+  .room-price { display: flex; flex-direction: column; gap: var(--space-3xs); color: var(--color-ink-2); font-size: var(--text-sm); }
+  .room-price strong { color: var(--color-accent); font-size: var(--text-lg); font-weight: 500; }
+  .room-price__from, .room-price__basis { color: var(--color-muted); }
+  .room-price__split, .room-price__note { color: var(--color-muted); font-size: var(--text-xs); }
+  .dish__price { grid-row: 1; grid-column: 2; color: var(--color-accent); font-size: var(--text-md); }
 
   /* What a room has: icon and name. */
   .amenity-row { display: flex; flex-wrap: wrap; gap: var(--space-xs) var(--space-md); color: var(--color-ink-2); font-size: var(--text-sm); }

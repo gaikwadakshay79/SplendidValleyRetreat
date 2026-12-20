@@ -149,11 +149,15 @@ export function ViewCloud({ callout }: { callout?: { label: string; figure: stri
       };
       const sheetAt = locate(sheet);
       const dotsAt = locate(dots);
-      gl.useProgram(sheet);
-      gl.uniform3fv(gl.getUniformLocation(sheet, 'paper'), readColour('--color-paper'));
-      gl.uniform3fv(gl.getUniformLocation(sheet, 'gold'), readColour('--color-accent'));
-      gl.useProgram(dots);
-      gl.uniform3fv(gl.getUniformLocation(dots, 'hi'), readColour('--point-hi'));
+      // The colours follow the theme: they are read again whenever it switches.
+      const paint = () => {
+        gl.useProgram(sheet);
+        gl.uniform3fv(gl.getUniformLocation(sheet, 'paper'), readColour('--color-paper'));
+        gl.uniform3fv(gl.getUniformLocation(sheet, 'gold'), readColour('--color-accent'));
+        gl.useProgram(dots);
+        gl.uniform3fv(gl.getUniformLocation(dots, 'hi'), readColour('--point-hi'));
+      };
+      paint();
 
       const attribute = (program: WebGLProgram, name: string, size: number, stride: number, offset: number) => {
         const location = gl.getAttribLocation(program, name);
@@ -267,6 +271,11 @@ export function ViewCloud({ callout }: { callout?: { label: string; figure: stri
       watcher.observe(canvas);
       const resize = new ResizeObserver(wake);
       resize.observe(canvas);
+      const themeWatch = new MutationObserver(() => {
+        paint();
+        wake();
+      });
+      themeWatch.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
       // Mouse: where it is over the hero. It settles back to the centre when it leaves the page.
       const onMouse = (event: PointerEvent) => {
         if (event.pointerType !== 'mouse') return;
@@ -326,6 +335,7 @@ export function ViewCloud({ callout }: { callout?: { label: string; figure: stri
         window.removeEventListener('deviceorientation', onTilt);
         watcher.disconnect();
         resize.disconnect();
+        themeWatch.disconnect();
         gl.deleteBuffer(vertexBuffer);
         gl.deleteBuffer(indexBuffer);
         gl.deleteBuffer(pointBuffer);

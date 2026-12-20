@@ -1,6 +1,6 @@
 import { Phone } from 'lucide-react';
 import { WhatsAppIcon } from '@/components/brand/BrandIcons';
-import { phoneHref, siteConfig, whatsappHref } from '@/config/site';
+import { phoneHref, siteConfig, whatsappLink } from '@/config/site';
 
 /** The people who take reservations, the primary contact first. `others` leaves the primary contact out. */
 export function People({ others = false }: { others?: boolean }) {
@@ -16,15 +16,17 @@ export function People({ others = false }: { others?: boolean }) {
             </a>
           </div>
           <div className="flex gap-xs">
-            <a
-              className="icon-btn"
-              href={whatsappHref(person.phone)}
-              target="_blank"
-              rel="noreferrer"
-              aria-label={`Message ${person.name} on WhatsApp`}
-            >
-              <WhatsAppIcon size={20} />
-            </a>
+            {whatsappLink(person) ? (
+              <a
+                className="icon-btn"
+                href={whatsappLink(person) ?? undefined}
+                target="_blank"
+                rel="noreferrer"
+                aria-label={`Message ${person.name} on WhatsApp`}
+              >
+                <WhatsAppIcon size={20} />
+              </a>
+            ) : null}
             <a className="icon-btn" href={phoneHref(person.phone)} aria-label={`Call ${person.name}`}>
               <Phone size={18} strokeWidth={1.5} aria-hidden="true" />
             </a>

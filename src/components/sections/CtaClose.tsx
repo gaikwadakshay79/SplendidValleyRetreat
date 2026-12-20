@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { WhatsAppIcon } from '@/components/brand/BrandIcons';
 import { Icon } from '@/components/common/Icon';
 import { Reveal } from '@/components/motion/Reveal';
-import { mainContact, phoneHref, siteConfig, whatsappHref } from '@/config/site';
+import { mainContact, phoneHref, siteConfig, whatsappMain } from '@/config/site';
 
 interface CtaCloseProps {
   title?: string;
@@ -33,7 +33,7 @@ export function CtaClose({
               <Link to="/contact" className="btn">
                 Book your stay
               </Link>
-              <a className="btn btn--line" href={whatsappHref(mainContact.phone)} target="_blank" rel="noreferrer">
+              <a className="btn btn--line" href={whatsappMain()} target="_blank" rel="noreferrer">
                 <WhatsAppIcon size={18} />
                 WhatsApp us
               </a>

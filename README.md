@@ -12,28 +12,44 @@ The website of Splendid Valley Retreat (SVR), Vadghar, Panshet. A static site on
 
 ## Changing content
 
+Everything the site says lives in JSON files in `content/`. Edit a file, then `npm run dev` to look or push to `main` to publish. Each file starts with a `$comment` that explains its fields. Every build first runs `npm run check:content`, which stops with a plain message if a file has a typo, names a picture or icon that does not exist, or has a phone number or price in the wrong form.
+
 | What | File |
 | --- | --- |
-| Phone numbers | `src/data/contacts.ts` |
-| Name, email, tagline | `src/data/business.ts` |
-| Rooms and prices | `src/data/rooms.ts` |
-| Food package | `src/data/package.ts` |
-| Menu | `src/data/menu.ts` |
-| Places list on The retreat page | `src/pages/Amenities.tsx` |
-| Page titles and descriptions | `src/data/seo.ts` |
-| Address, map position, site address | `src/data/business.ts` |
+| Name, tagline, email, check-in times, Google rating, booking form key | `content/site.json` |
+| Address, map pin, map link, drive from Pune | `content/location.json` |
+| Phone numbers and WhatsApp (per person: `true`, another number, or `false`) | `content/contacts.json` |
+| Rooms, guests, amenities, room photos | `content/rooms.json` |
+| Room charges (weekday and weekend), and whether they show on the site | `content/charges.json` |
+| Every picture: file path, alt text, crop position, credit | `content/media.json` |
+| Food package | `content/food-package.json` |
+| Menu (and dish prices) | `content/menu.json` |
+| Facilities and the retreat page's gallery | `content/facilities.json` |
+| Booking terms and FAQ | `content/policies.json` |
+| Guest reviews | `content/reviews.json` |
+| 360° views | `content/panoramas.json` |
+| Page titles, descriptions, keywords, AI crawlers | `content/seo.json` |
+| Header menu | `content/navigation.json` |
+| Light and dark colours, default theme, theme switch | `content/theme.json` |
+| Picture sizes, formats and quality; which SEO files to write | `content/build.json` |
+
+Prices stay hidden until `showOnSite` in `content/charges.json` is `true`; a room whose price is `null` keeps its "Ask for rates" button. When prices show, the Rooms page, the home page cards, the structured data and `llms.txt` all carry them.
+
+## Light and dark themes
+
+`content/theme.json` holds both palettes. `"default"` is what a first visitor sees (`"dark"`, `"light"` or `"system"` to follow their device), and `"showToggle"` adds the sun/moon button to the header (in the menu on phones). The visitor's choice is remembered. The theme is picked by a small script in the page's `<head>` before anything is drawn, so the page never flashes the wrong colours.
 
 ## Pictures
 
-Save a file over `media/originals/<key>.jpg` and run `npm run media`. Entries with `placeholder: true` in `src/data/media.ts` (the deluxe room) are licensed stand-ins from Wikimedia Commons, credited on `/credits`. When you replace one, set `placeholder: false` and delete its `credit`. To add room photographs, add the file, describe it in `src/data/media.ts`, list its key in the room's `images` and set `pictureKind` in `src/data/rooms.ts`.
+Put the original anywhere under `media/` and list it in `content/media.json` with its `src`, `alt` and, if needed, `position`. Every build (and `npm run dev`) runs `npm run media`, which writes AVIF and WebP at every width in `content/build.json` plus a JPEG fallback into `public/media/`, strips camera and GPS data, records each size so pages never jump while pictures load, deletes files no longer used and warns about originals nobody listed. After changing `content/build.json`, run `npm run media -- --force`. Entries with `placeholder: true` are licensed stand-ins credited on `/credits`. To show photos of a room, add their keys to the room's `images` in `content/rooms.json`: the first replaces the drawing.
 
 ## Booking form
 
-Enquiries are emailed through [Web3Forms](https://web3forms.com) to the inbox of the access key `web3formsKey` in `src/config/site.ts`. The key is public by design. After sending, and if sending fails, the guest is also offered WhatsApp to the first contact with the enquiry written out. Set `VITE_CONTACT_ENDPOINT` to post enquiries there as JSON instead. With neither, the form opens WhatsApp. All of it is in `src/lib/api/booking.ts`.
+Enquiries are emailed through [Web3Forms](https://web3forms.com) to the inbox of the access key `booking.web3formsKey` in `content/site.json`. The key is public by design. After sending, and if sending fails, the guest is also offered WhatsApp to the first contact with the enquiry written out. Set `VITE_CONTACT_ENDPOINT` to post enquiries there as JSON instead. With neither, the form opens WhatsApp. All of it is in `src/lib/api/booking.ts`.
 
 ## 360° views and the hero
 
-Five scenes exported from OpenPanoStudio are in `public/tours/svr/tiles/`; `data.js` there sets their names, order and opening views. Empty the list in `src/data/panoramas.ts` to hide the viewer. The exports are 8K a face; the 8192 level (folder `5` of each scene) was left out, so the tiles stop at 4096 and total about 140 MB.
+Five scenes exported from OpenPanoStudio are in `public/tours/svr/tiles/`; `data.js` there sets their names, order and opening views. Empty the list in `content/panoramas.json` to hide the viewer. The exports are 8K a face; the 8192 level (folder `5` of each scene) was left out, so the tiles stop at 4096 and total about 140 MB.
 
 The home hero is scene `0-1` bent to its estimated depth for the parallax. `python -I scripts/hero-view.py` rebuilds its picture and depth map in `public/hero/`.
 
@@ -43,7 +59,7 @@ The logo was traced into `src/assets/brand/`: `logo.svg` (whole), `emblem.svg` (
 
 ## SEO
 
-`npm run build` writes every page's own title, description, canonical address, link preview, structured data and no-JavaScript text into its static HTML, plus `sitemap.xml`, `robots.txt` and `404.html`. The address is `business.url` in `src/data/business.ts`; `VITE_SITE_URL` overrides it. Structured data is in `src/data/schema.ts`. After going live, add the site to Google Search Console and submit `/sitemap.xml`.
+`npm run build` writes every page's own title, description, canonical address, link preview, structured data and no-JavaScript text into its static HTML, plus `sitemap.xml` (with each page's pictures), `robots.txt`, `llms.txt`, `site.webmanifest` and `404.html`. Titles and descriptions are in `content/seo.json`. The address is `url` in `content/site.json`; `VITE_SITE_URL` overrides it. Structured data is in `src/data/schema.ts`. After going live, add the site to Google Search Console and submit `/sitemap.xml`.
 
 ## Deployment
 

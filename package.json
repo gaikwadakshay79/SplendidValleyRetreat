@@ -11,9 +11,10 @@
     "typecheck": "tsc -b --noEmit",
     "lint": "eslint .",
     "media": "node scripts/build-media.mjs",
+    "check:content": "node scripts/check-content.mjs",
     "icons": "node scripts/build-icons.mjs",
-    "predev": "npm run media",
-    "prebuild": "npm run media",
+    "predev": "npm run check:content && npm run media",
+    "prebuild": "npm run check:content && npm run media",
     "icons:preview": "node scripts/icons-preview.mjs"
   },
   "dependencies": {
