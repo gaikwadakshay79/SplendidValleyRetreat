@@ -7,15 +7,15 @@ import { useSeo } from '@/hooks/useSeo';
  * What happens to the details a guest sends with the booking form.
  *
  * Draft written for the retreat to read and approve (December 2026). It says
- * only what the site does: the form emails the enquiry through Web3Forms, or
- * WhatsApp opens with it written out. Change it here if the retreat handles
+ * only what the site does: the form opens WhatsApp with the enquiry written
+ * out, and the site itself stores and sends nothing. Change it here if the retreat handles
  * enquiries differently.
  */
 const sections: LegalSection[] = [
   {
     title: 'What we ask for',
     body: [
-      'When you send an enquiry we ask for your name, phone number, dates, room and number of guests. Your email address and a note are optional.',
+      'When you send an enquiry we ask for your name, dates, room and number of guests. A note is optional. We also see the WhatsApp number you write from.',
       'The site does not ask you to make an account, and it does not take payments.',
     ],
   },
@@ -28,8 +28,7 @@ const sections: LegalSection[] = [
   {
     title: 'Where it goes',
     body: [
-      'The form sends your enquiry to the retreat’s email inbox through Web3Forms, an email service that passes the message on.',
-      'If you choose WhatsApp instead, WhatsApp opens with your enquiry written out, and nothing is sent until you press send there. WhatsApp’s own privacy terms apply to that chat.',
+      'The form opens WhatsApp with your enquiry written out, and nothing is sent until you press send there. This site does not keep a copy. WhatsApp’s own privacy terms apply to that chat.',
     ],
   },
   {

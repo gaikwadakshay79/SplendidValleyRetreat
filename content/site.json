@@ -38,9 +38,5 @@
     "count": 11,
     "asOf": "December 2026",
     "url": "https://maps.app.goo.gl/nbdXBECsJC5xMsHA7"
-  },
-  "booking": {
-    "$comment": "Web3Forms access key: enquiries are emailed to the inbox it belongs to. The key is public by design.",
-    "web3formsKey": "657c1eb1-cfbb-4a74-9da0-748dcac66bcd"
   }
 }

@@ -18,7 +18,7 @@ export function Component() {
     <>
       <PageHero
         title="Book your stay."
-        lead={`Send your dates, or call us. Check in ${checkIn.shown}, check out ${checkOut.shown}.`}
+        lead={`Send your dates on WhatsApp, or call us. Check in ${checkIn.shown}, check out ${checkOut.shown}.`}
       />
       <section className="pb-3xl" aria-label="Booking">
         <div className="shell grid grid-cols-1 gap-x-col gap-y-xl lg:grid-cols-12 lg:gap-y-2xl">

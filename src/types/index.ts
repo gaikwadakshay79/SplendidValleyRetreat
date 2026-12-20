@@ -138,19 +138,12 @@ export interface Contact {
 
 export interface BookingPayload {
   name: string;
-  phone: string;
-  email?: string;
   room: string;
   guests: number;
   /** Dates as shown to the retreat, for example "12 Dec 2026". */
   checkIn: string;
   checkOut: string;
   message?: string;
-}
-
-export interface BookingResult {
-  /** `sent`: a service accepted the enquiry. `whatsapp`: the guest still has to send it there. */
-  channel: 'sent' | 'whatsapp';
 }
 
 export interface NavItem {

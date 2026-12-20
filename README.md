@@ -45,7 +45,7 @@ Put the original anywhere under `media/` and list it in `content/media.json` wit
 
 ## Booking form
 
-Enquiries are emailed through [Web3Forms](https://web3forms.com) to the inbox of the access key `booking.web3formsKey` in `content/site.json`. The key is public by design. After sending, and if sending fails, the guest is also offered WhatsApp to the first contact with the enquiry written out. Set `VITE_CONTACT_ENDPOINT` to post enquiries there as JSON instead. With neither, the form opens WhatsApp. All of it is in `src/lib/api/booking.ts`.
+The form opens WhatsApp, addressed to the first contact in `content/contacts.json` that has WhatsApp, with the enquiry written out. Nothing is sent until the guest presses send there. The message is built in `src/lib/booking.ts`.
 
 ## 360° views and the hero
 

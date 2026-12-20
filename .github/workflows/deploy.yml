@@ -18,7 +18,6 @@
 #                          https://<PAGES_PREVIEW_HOST>/<repository>/ instead,
 #                          kept out of search results.
 #   PAGES_PREVIEW_HOST     host of that preview, agbuilds.online when not set.
-#   VITE_CONTACT_ENDPOINT  where the booking form posts (see the README).
 #   VITE_API_BASE_URL      a content API, if one is ever used (see the README).
 
 name: Publish to the deploy branch
@@ -78,7 +77,6 @@ jobs:
 
       - name: Typecheck and build
         env:
-          VITE_CONTACT_ENDPOINT: ${{ vars.VITE_CONTACT_ENDPOINT }}
           VITE_API_BASE_URL: ${{ vars.VITE_API_BASE_URL }}
         run: npm run build
 
