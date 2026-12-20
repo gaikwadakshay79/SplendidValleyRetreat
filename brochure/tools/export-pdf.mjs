@@ -25,7 +25,7 @@ const browser = await chromium.launch({ channel: 'chrome' });
 const printPath = join(root, 'Splendid-Valley-Retreat-Brochure-print.pdf');
 const page = await browser.newPage({ viewport: { width: 900, height: 900 } });
 await page.goto(url, { waitUntil: 'networkidle' });
-await page.evaluate(() => document.fonts.ready);
+await page.waitForSelector('html[data-framed]');
 await page.pdf({ path: printPath, width: '794px', height: '794px', printBackground: true, preferCSSPageSize: true });
 console.log('wrote Splendid-Valley-Retreat-Brochure-print.pdf');
 
@@ -35,7 +35,7 @@ rmSync(out, { recursive: true, force: true });
 mkdirSync(out, { recursive: true });
 const shot = await browser.newPage({ viewport: { width: 900, height: 900 }, deviceScaleFactor: 2 });
 await shot.goto(url, { waitUntil: 'networkidle' });
-await shot.evaluate(() => document.fonts.ready);
+await shot.waitForSelector('html[data-framed]');
 const pages = await shot.$$('.page');
 const links = [];
 for (const [i, el] of pages.entries()) {
