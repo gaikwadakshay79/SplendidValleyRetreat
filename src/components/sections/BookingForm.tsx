@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { WhatsAppIcon } from '@/components/brand/BrandIcons';
 import { siteConfig } from '@/config/site';
 import { useRooms } from '@/hooks/useContent';
-import { bookingWhatsApp } from '@/lib/booking';
+import { bookingWhatsApp, copyToDesk, isPhone } from '@/lib/booking';
 import { capacity } from '@/lib/rooms';
 import type { BookingPayload } from '@/types';
 
@@ -12,7 +12,7 @@ interface BookingFormProps {
   initialRoom?: string | null;
 }
 
-type Field = 'name' | 'checkIn' | 'checkOut' | 'room' | 'guests';
+type Field = 'name' | 'phone' | 'checkIn' | 'checkOut' | 'room' | 'guests';
 type Errors = Partial<Record<Field, string>>;
 
 const ANY_ROOM = 'any';
@@ -34,8 +34,9 @@ const nextDay = (iso: string) => {
 
 /**
  * The booking enquiry, on the browser's own fields: native date pickers on
- * phones. It opens WhatsApp with the enquiry written out (src/lib/booking.ts);
- * nothing is sent until the guest presses send there, so it never claims it was.
+ * phones. It opens WhatsApp with the enquiry written out, and sends a copy to
+ * the booking desk (src/lib/booking.ts). The WhatsApp message itself goes only
+ * when the guest presses send there, so the form never claims it was sent.
  */
 export function BookingForm({ initialRoom }: BookingFormProps) {
   const id = useId();
@@ -54,6 +55,7 @@ export function BookingForm({ initialRoom }: BookingFormProps) {
     const value = (field: string) => String(data.get(field) ?? '').trim();
     const found: Errors = {};
     if (!value('name')) found.name = 'Write your name.';
+    if (!isPhone(value('phone'))) found.phone = 'Write your 10-digit mobile number, or start with + and the country code.';
     if (!value('checkIn')) found.checkIn = 'Choose the day you arrive.';
     else if (value('checkIn') < isoDay()) found.checkIn = 'Choose today or a later day.';
     if (!value('checkOut')) found.checkOut = 'Choose the day you leave.';
@@ -84,12 +86,14 @@ export function BookingForm({ initialRoom }: BookingFormProps) {
     const value = (field: string) => String(data.get(field) ?? '').trim();
     const payload: BookingPayload = {
       name: value('name'),
+      phone: value('phone'),
       room: bookable.find((room) => room.id === value('room'))?.name ?? 'Not sure yet',
       guests: Number(value('guests')),
       checkIn: showDate(value('checkIn')),
       checkOut: showDate(value('checkOut')),
       message: value('message') || undefined,
     };
+    copyToDesk(payload, value('checkIn'), value('checkOut'));
     const href = bookingWhatsApp(payload);
     window.open(href, '_blank', 'noopener');
     setOpened(href);
@@ -139,6 +143,9 @@ export function BookingForm({ initialRoom }: BookingFormProps) {
     >
       {field('name', 'Name', (props) => (
         <input {...props} className="input" name="name" autoComplete="name" maxLength={120} required />
+      ))}
+      {field('phone', 'WhatsApp number', (props) => (
+        <input {...props} className="input" name="phone" type="tel" inputMode="tel" autoComplete="tel" maxLength={20} required />
       ))}
       <div className="grid grid-cols-1 gap-x-col sm:grid-cols-2">
         {field('checkIn', 'Check in', (props) => (
@@ -191,7 +198,7 @@ export function BookingForm({ initialRoom }: BookingFormProps) {
         <p className="min-h-[1lh] text-sm text-ink-2" role="status" aria-live="polite">
           {opened ? (
             <>
-              WhatsApp opens with your enquiry written to us. Press send there to deliver it.{' '}
+              WhatsApp opens with your enquiry written to us. Press send there to start the chat.{' '}
               <a className="link" href={opened} target="_blank" rel="noreferrer">
                 Open WhatsApp again
               </a>
@@ -199,7 +206,7 @@ export function BookingForm({ initialRoom }: BookingFormProps) {
           ) : null}
         </p>
         <p className="text-sm text-ink-2">
-          We use these details only to reply about your stay, and never share them. See our{' '}
+          The button also sends a copy to our booking desk. We use your details only to reply about your stay. See our{' '}
           <Link to="/terms" className="link">
             booking terms
           </Link>{' '}

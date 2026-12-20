@@ -138,6 +138,7 @@ export interface Contact {
 
 export interface BookingPayload {
   name: string;
+  phone: string;
   room: string;
   guests: number;
   /** Dates as shown to the retreat, for example "12 Dec 2026". */

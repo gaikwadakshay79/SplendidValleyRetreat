@@ -111,7 +111,8 @@ function originOf(address: string | undefined): string | null {
  * A Content Security Policy for the built pages. GitHub Pages cannot send
  * headers, so it goes in a meta tag. Scripts run only from the site itself plus
  * the inline scripts of the page, each allowed by its hash. The booking form
- * posts nowhere: it opens WhatsApp. Styles stay 'unsafe-inline'
+ * also sends a copy to the booking desk (DESK in src/lib/booking.ts), so its
+ * origin must stay in connect-src. Styles stay 'unsafe-inline'
  * because Ant Design and the motion library write style attributes at runtime.
  */
 function contentSecurityPolicy(env: Record<string, string>): Plugin {
@@ -125,7 +126,7 @@ function contentSecurityPolicy(env: Record<string, string>): Plugin {
         const hashes = [...html.matchAll(/<script(?![^>]*\bsrc=)(?![^>]*type="application\/ld\+json")[^>]*>([\s\S]*?)<\/script>/g)].map(
           ([, body]) => `'sha256-${createHash('sha256').update(body).digest('base64')}'`,
         );
-        const connect = ["'self'", originOf(env.VITE_API_BASE_URL)];
+        const connect = ["'self'", 'https://svr.agbuilds.online', originOf(env.VITE_API_BASE_URL)];
         const policy = [
           "default-src 'self'",
           `script-src 'self' ${hashes.join(' ')}`.trim(),
