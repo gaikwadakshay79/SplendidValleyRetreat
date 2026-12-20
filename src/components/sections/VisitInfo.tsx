@@ -7,7 +7,7 @@ import { siteConfig } from '@/config/site';
 export function VisitInfo() {
   const { address, checkIn, checkOut, drive, mapUrl } = siteConfig;
   const items = [
-    { icon: 'car' as const, title: `${drive.km} km from ${drive.from}`, line: `${drive.time} by road to ${address.line}, on the Panshet backwaters. Free parking.` },
+    { icon: 'car' as const, title: `${drive.time} by car from ${drive.from}`, line: `Drive to ${address.line}, on the Panshet backwaters. Free parking.` },
     { icon: 'clock' as const, title: `Check in ${checkIn.shown}, out ${checkOut.shown}`, line: 'The package starts with a welcome drink when you arrive and ends with breakfast.' },
     { icon: 'paw' as const, title: 'Children and pets welcome', line: 'There is a baby pool. Tell us about your pet when you book.' },
     { icon: 'signal' as const, title: 'Weak mobile signal', line: 'Download music and maps before you leave. Wi-Fi is free.' },

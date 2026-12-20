@@ -1,4 +1,4 @@
-import { Icon } from '@/components/common/Icon';
+import { RoomSketch } from './RoomSketch';
 import { Picture } from '@/components/common/Picture';
 import { artNote } from '@/lib/rooms';
 import type { Room } from '@/types';
@@ -18,7 +18,7 @@ export function RoomArt({ room, className = '', sizes = '(min-width: 64rem) 55vw
   }
   return (
     <figure className={`frame room-art ${className}`}>
-      <Icon name={room.art} size={112} className="room-art__icon" />
+      <RoomSketch room={room} />
       <figcaption className="room-art__note">{artNote()}</figcaption>
     </figure>
   );

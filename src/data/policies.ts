@@ -13,9 +13,8 @@ export interface Answer {
 const values: Record<string, string | number> = {
   checkIn: business.checkIn.shown,
   checkOut: business.checkOut.shown,
-  driveKm: business.drive.km,
   driveFrom: business.drive.from,
-  driveTime: business.drive.time,
+  driveTime: business.drive.time.toLowerCase(),
 };
 
 /** Fills {checkIn} and the like from content/site.json and content/location.json. */

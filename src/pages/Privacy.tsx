@@ -41,7 +41,7 @@ const sections: LegalSection[] = [
   {
     title: 'Asking about your details',
     body: [
-      'To see, correct or delete what you sent us, email us or call reservations. We reply as soon as we can.',
+      'To see, correct or delete what you sent us, call reservations. We reply as soon as we can.',
     ],
   },
 ];

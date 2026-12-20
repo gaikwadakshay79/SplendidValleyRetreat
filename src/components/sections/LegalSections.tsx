@@ -1,4 +1,4 @@
-import { mainContact, phoneHref, siteConfig } from '@/config/site';
+import { mainContact, phoneHref } from '@/config/site';
 
 export interface LegalSection {
   title: string;
@@ -22,11 +22,7 @@ export function LegalSections({ sections, label }: { sections: LegalSection[]; l
             </div>
           ))}
           <p className="text-md">
-            Questions? Email{' '}
-            <a className="link" href={`mailto:${siteConfig.email}`}>
-              {siteConfig.email}
-            </a>{' '}
-            or call{' '}
+            Questions? Call{' '}
             <a className="link num" href={phoneHref(mainContact.phone)}>
               {mainContact.phone}
             </a>

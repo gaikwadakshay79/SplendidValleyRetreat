@@ -3,6 +3,7 @@ import { basePath } from '@/lib/paths';
 import { ContactBar } from './ContactBar';
 import { Footer } from './Footer';
 import { Header } from './Header';
+import { MarginDoodles } from './MarginDoodles';
 
 const SCROLL_STORAGE_KEY = 'svr-scroll-positions';
 
@@ -55,6 +56,8 @@ export function RootLayout() {
         <Outlet />
       </main>
       <Footer />
+      <MarginDoodles side="left" />
+      <MarginDoodles side="right" />
       <ContactBar />
       <ScrollRestoration getKey={scrollKey} storageKey={SCROLL_STORAGE_KEY} />
     </>

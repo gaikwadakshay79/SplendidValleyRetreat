@@ -46,17 +46,19 @@ export function Component() {
                 </a>
               </div>
             </div>
-            <div>
-              <h2 className="side-head">Or call</h2>
-              <People others />
-            </div>
+            {siteConfig.contacts.length > 1 && (
+              <div>
+                <h2 className="side-head">Or call</h2>
+                <People others />
+              </div>
+            )}
             <div>
               <h2 className="side-head">Find us</h2>
               <address className="side-text not-italic">
                 Backwaters, {address.line}, {address.town}, {address.state} {address.postcode}
               </address>
               <p className="side-text text-ink-2">
-                {drive.km} km from {drive.from}, {drive.time} by road.
+                {drive.time} by car from {drive.from}
               </p>
               <ul className="foot-list mt-xs">
                 <li>
@@ -71,12 +73,14 @@ export function Component() {
                     {instagram.handle}
                   </a>
                 </li>
-                <li>
-                  <a className="foot-link min-w-0 break-all" href={`mailto:${email}`}>
-                    <GmailIcon size={18} />
-                    {email}
-                  </a>
-                </li>
+                {email && (
+                  <li>
+                    <a className="foot-link min-w-0 break-all" href={`mailto:${email}`}>
+                      <GmailIcon size={18} />
+                      {email}
+                    </a>
+                  </li>
+                )}
               </ul>
             </div>
           </div>

@@ -56,7 +56,7 @@ export function CtaClose({
               </li>
               <li>
                 <Icon name="car" size={18} />
-                {drive.km} km from Pune
+                {drive.time} by car from {drive.from}
               </li>
             </ul>
           </div>

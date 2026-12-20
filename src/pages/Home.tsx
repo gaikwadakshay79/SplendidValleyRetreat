@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import { Icon } from '@/components/common/Icon';
-import { Picture } from '@/components/common/Picture';
+// import { Picture } from '@/components/common/Picture';
 import { Reveal } from '@/components/motion/Reveal';
 import { CtaClose } from '@/components/sections/CtaClose';
 import { Facilities } from '@/components/sections/Facilities';
@@ -45,10 +45,8 @@ export function Component() {
                 </dd>
               </div>
               <div>
-                <dt>From Pune</dt>
-                <dd className="num">
-                  {drive.km} <span className="u">km</span>
-                </dd>
+                <dt>Drive from {drive.from}</dt>
+                <dd className="num">{drive.time}</dd>
               </div>
             </dl>
           </div>
@@ -78,6 +76,7 @@ export function Component() {
         </div>
       </section>
 
+      {/* Temporarily hidden. Restore the Picture import when re-enabling this section.
       <section className="wide-photo" aria-labelledby="valley-title">
         <Picture media="valley" sizes="100vw" />
         <Reveal className="shell flex flex-col items-start gap-lg pb-2xl">
@@ -89,6 +88,8 @@ export function Component() {
           </Link>
         </Reveal>
       </section>
+
+      */}
 
       <section className="section" aria-labelledby="retreat-title">
         <div className="shell">

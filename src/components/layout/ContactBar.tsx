@@ -27,11 +27,13 @@ export function ContactBar() {
               <InstagramIcon size={18} />
             </a>
           </li>
-          <li>
-            <a className="icon-btn contact-bar__btn" href={`mailto:${siteConfig.email}`} aria-label="Email" title="Email">
-              <GmailIcon size={18} />
-            </a>
-          </li>
+          {siteConfig.email && (
+            <li>
+              <a className="icon-btn contact-bar__btn" href={`mailto:${siteConfig.email}`} aria-label="Email" title="Email">
+                <GmailIcon size={18} />
+              </a>
+            </li>
+          )}
           <li>
             <a className="icon-btn contact-bar__btn" href={whatsappMain()} aria-label="WhatsApp" title="WhatsApp" target="_blank" rel="noreferrer">
               <WhatsAppIcon size={18} />
