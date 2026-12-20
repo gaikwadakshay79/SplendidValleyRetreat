@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { Pause, Play } from 'lucide-react';
 import { Picture } from '@/components/common/Picture';
 import { AZ, direction, loadViewScene, MESH_STRIDE, POINT_STRIDE, type ViewScene } from './viewScene';
 
@@ -98,13 +99,33 @@ const RIDGE = { azimuth: -37.9, elevation: -13.4 } as const;
  * up or down, and follows the mouse, a sideways drag on a phone and the
  * phone's tilt where the browser allows it without asking. It never turns past
  * the slice's edges. A band of light scans it as points. It stops off screen,
- * holds one still frame under reduced motion, and without WebGL shows a
- * photograph.
+ * holds one still frame under reduced motion or when the visitor pauses it,
+ * and without WebGL shows a photograph.
  */
+const REDUCED_MOTION = '(prefers-reduced-motion: reduce)';
+
 export function ViewCloud({ callout }: { callout?: { label: string; figure: string; unit: string } }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const calloutRef = useRef<HTMLDivElement>(null);
   const [failed, setFailed] = useState(false);
+  const [ready, setReady] = useState(false);
+  const [paused, setPaused] = useState(false);
+  const [reduced, setReduced] = useState(() => window.matchMedia(REDUCED_MOTION).matches);
+  // Read by the draw loop, which runs outside React.
+  const stillRef = useRef(paused || reduced);
+  const wakeRef = useRef(() => {});
+
+  useEffect(() => {
+    const query = window.matchMedia(REDUCED_MOTION);
+    const onChange = () => setReduced(query.matches);
+    query.addEventListener('change', onChange);
+    return () => query.removeEventListener('change', onChange);
+  }, []);
+
+  useEffect(() => {
+    stillRef.current = paused || reduced;
+    wakeRef.current();
+  }, [paused, reduced]);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -117,7 +138,6 @@ export function ViewCloud({ callout }: { callout?: { label: string; figure: stri
       return;
     }
 
-    const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     let cancelled = false;
     let stop = () => {};
 
@@ -216,6 +236,7 @@ export function ViewCloud({ callout }: { callout?: { label: string; figure: stri
         // A slow look left and right. It quietens while someone steers.
         const t = seconds * 0.12;
         const calm = 1 - 0.7 * Math.min(1, Math.abs(easedX));
+        const still = stillRef.current;
         const turn = still ? 0 : clamp(Math.sin(t) * 0.6 * calm + easedX * 0.9) * reach;
         const yaw = Math.max(lowest, Math.min(highest, home + turn));
         const [movedX, movedY] = project(yaw, focalX, focalY);
@@ -259,7 +280,7 @@ export function ViewCloud({ callout }: { callout?: { label: string; figure: stri
 
       const loop = (now: number) => {
         draw(now);
-        frame = visible && !still ? window.requestAnimationFrame(loop) : 0;
+        frame = visible && !stillRef.current ? window.requestAnimationFrame(loop) : 0;
       };
       const wake = () => {
         if (!frame) frame = window.requestAnimationFrame(loop);
@@ -320,11 +341,14 @@ export function ViewCloud({ callout }: { callout?: { label: string; figure: stri
       window.addEventListener('pointermove', onDrag, { passive: true });
       window.addEventListener('pointerup', onUp);
       window.addEventListener('pointercancel', onUp);
-      if (askless && coarse && !still) window.addEventListener('deviceorientation', onTilt);
+      if (askless && coarse) window.addEventListener('deviceorientation', onTilt);
       canvas.dataset.ready = 'true';
+      wakeRef.current = wake;
+      setReady(true);
       wake();
 
       stop = () => {
+        wakeRef.current = () => {};
         window.cancelAnimationFrame(frame);
         window.removeEventListener('pointermove', onMouse);
         document.documentElement.removeEventListener('pointerleave', onMouseLeave);
@@ -386,6 +410,18 @@ export function ViewCloud({ callout }: { callout?: { label: string; figure: stri
             </span>
           </div>
         </div>
+      ) : null}
+      {ready && !reduced ? (
+        <button
+          type="button"
+          className="icon-btn cloud__pause"
+          aria-pressed={paused}
+          aria-label={paused ? 'Play the moving view' : 'Pause the moving view'}
+          title={paused ? 'Play' : 'Pause'}
+          onClick={() => setPaused((value) => !value)}
+        >
+          {paused ? <Play size={18} aria-hidden="true" /> : <Pause size={18} aria-hidden="true" />}
+        </button>
       ) : null}
     </div>
   );

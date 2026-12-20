@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath, URL } from 'node:url';
 import { defineConfig, loadEnv, type Plugin } from 'vite';
@@ -87,6 +88,59 @@ function themeFromContent(): Plugin {
   };
 }
 
+/** The origin of an address, or nothing when it is empty or relative. */
+function originOf(address: string | undefined): string | null {
+  try {
+    return address ? new URL(address).origin : null;
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * A Content Security Policy for the built pages. GitHub Pages cannot send
+ * headers, so it goes in a meta tag. Scripts run only from the site itself plus
+ * the inline scripts of the page, each allowed by its hash; the form posts only
+ * to Web3Forms or the endpoint the build was given. Styles stay 'unsafe-inline'
+ * because Ant Design and the motion library write style attributes at runtime.
+ */
+function contentSecurityPolicy(env: Record<string, string>): Plugin {
+  return {
+    name: 'svr:csp',
+    apply: 'build',
+    enforce: 'post',
+    transformIndexHtml: {
+      order: 'post',
+      handler(html) {
+        const hashes = [...html.matchAll(/<script(?![^>]*\bsrc=)(?![^>]*type="application\/ld\+json")[^>]*>([\s\S]*?)<\/script>/g)].map(
+          ([, body]) => `'sha256-${createHash('sha256').update(body).digest('base64')}'`,
+        );
+        const connect = ["'self'", 'https://api.web3forms.com', originOf(env.VITE_CONTACT_ENDPOINT), originOf(env.VITE_API_BASE_URL)];
+        const policy = [
+          "default-src 'self'",
+          `script-src 'self' ${hashes.join(' ')}`.trim(),
+          "style-src 'self' 'unsafe-inline'",
+          "img-src 'self' data: blob:",
+          "font-src 'self'",
+          `connect-src ${[...new Set(connect.filter(Boolean))].join(' ')}`,
+          "worker-src 'self' blob:",
+          "object-src 'none'",
+          "base-uri 'self'",
+          "form-action 'self'",
+          'upgrade-insecure-requests',
+        ].join('; ');
+        return {
+          html,
+          tags: [
+            { tag: 'meta', attrs: { 'http-equiv': 'Content-Security-Policy', content: policy }, injectTo: 'head-prepend' },
+            { tag: 'meta', attrs: { name: 'referrer', content: 'strict-origin-when-cross-origin' }, injectTo: 'head-prepend' },
+          ],
+        };
+      },
+    },
+  };
+}
+
 export default defineConfig(({ mode }) => {
   // VITE_BASE_PATH comes from the shell (the deploy workflow sets it) or from an .env file.
   const env = loadEnv(mode, fileURLToPath(new URL('.', import.meta.url)), 'VITE_');
@@ -94,7 +148,7 @@ export default defineConfig(({ mode }) => {
 
   return {
     base,
-    plugins: [react(), tailwindcss(), preloadDisplayFont(base), themeFromContent()],
+    plugins: [react(), tailwindcss(), preloadDisplayFont(base), themeFromContent(), contentSecurityPolicy(env)],
     resolve: {
       alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) },
     },
