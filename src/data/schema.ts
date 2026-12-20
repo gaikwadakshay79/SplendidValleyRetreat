@@ -17,7 +17,7 @@ const tel = (phone: string) => phone.replace(/\s/g, '');
 
 /** Only prices the site itself shows: none while content/charges.json hides them. */
 function priceRange(): Json {
-  const prices = rooms.map(fromPrice).filter((price): price is number => price !== null);
+  const prices = rooms.filter((room) => !room.comingSoon).map(fromPrice).filter((price): price is number => price !== null);
   if (!prices.length) return {};
   return { priceRange: `${charges.currency} ${Math.min(...prices)}–${Math.max(...prices)}` };
 }
@@ -26,7 +26,7 @@ function priceRange(): Json {
 function offers(site: string): Json {
   const priced = rooms.flatMap((room) => {
     const price = fromPrice(room);
-    return price === null ? [] : [{ room, price }];
+    return price === null || room.comingSoon ? [] : [{ room, price }];
   });
   if (!priced.length) return {};
   return {

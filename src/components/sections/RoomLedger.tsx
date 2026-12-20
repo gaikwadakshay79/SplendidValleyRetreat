@@ -46,9 +46,9 @@ export function RoomLedger() {
               <Link
                 to={`/contact?room=${room.id}`}
                 className="btn"
-                aria-label={hasPrice(room) ? `Book the ${room.name}` : `Ask for rates for the ${room.name}`}
+                aria-label={hasPrice(room) ? `Book the ${room.name}` : room.comingSoon ? `Ask when the ${room.name} opens` : `Ask for rates for the ${room.name}`}
               >
-                {hasPrice(room) ? 'Book this room' : 'Ask for rates'}
+                {hasPrice(room) ? 'Book this room' : room.comingSoon ? 'Ask when it opens' : 'Ask for rates'}
               </Link>
             </div>
           </Reveal>

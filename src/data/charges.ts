@@ -7,9 +7,9 @@ export const charges = data as typeof data & { extraGuest: RoomCharges & { label
 const rupees = new Intl.NumberFormat('en-IN', { maximumFractionDigits: 0 });
 export const formatPrice = (amount: number): string => `₹${rupees.format(amount)}`;
 
-/** The lowest published price of a room, or null when it is on request or prices are hidden. */
-export function fromPrice(room: Pick<Room, 'charges' | 'comingSoon'>): number | null {
-  if (!charges.showOnSite || room.comingSoon || !room.charges) return null;
+/** The lowest published price of a room, opening soon or not, or null when it is on request or prices are hidden. */
+export function fromPrice(room: Pick<Room, 'charges'>): number | null {
+  if (!charges.showOnSite || !room.charges) return null;
   const prices = [room.charges.weekday, room.charges.weekend].filter((price): price is number => typeof price === 'number' && price > 0);
   return prices.length ? Math.min(...prices) : null;
 }

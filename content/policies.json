@@ -2,7 +2,7 @@
   "$comment": "Booking terms and the questions guests ask. The FAQ and the Terms page both read \"terms\", so the two never disagree. An FAQ answer is either written out (\"answer\") or made of terms (\"terms\": [\"change\", \"closure\"]). Words in {braces} are filled in from site.json and location.json: {checkIn}, {checkOut}, {driveFrom}, {driveTime}.",
   "terms": {
     "times": "Check in from {checkIn}. Check out by {checkOut} the next day, after breakfast.",
-    "rates": "Rates depend on the room, your dates and how many of you come, so we quote them when you send your dates or call. Every stay includes the food package: welcome drink, evening tea and snacks, barbecue, unlimited dinner and breakfast. Extra guests sleep on an added mattress.",
+    "rates": "The Rooms page shows what each room costs per guest, per night. We confirm the total when you send your dates. Every stay includes the food package: welcome drink, evening tea and snacks, barbecue, unlimited dinner and breakfast. Extra guests sleep on an added mattress.",
     "advance": "Send your dates and we confirm on WhatsApp or by phone. An advance of half the stay holds your rooms, and the rest is paid at check-in. Your booking is confirmed once we receive the advance.",
     "cancel": "Cancel 7 days or more before you arrive and we refund the full advance. Cancel 3 to 6 days before and we refund half of it. Within 2 days of arrival, or if you do not come, the advance is not refunded.",
     "change": "You can change your dates once, if you tell us at least 3 days before you arrive. Your advance moves to the new dates within three months, if rooms are free then.",

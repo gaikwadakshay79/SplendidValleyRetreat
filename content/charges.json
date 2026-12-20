@@ -1,17 +1,17 @@
 {
   "$comment": "Room charges in rupees. Leave a price null to show \"Ask for rates\" for that room. Prices appear on the site only when \"showOnSite\" is true. \"weekday\" is Monday to Thursday nights, \"weekend\" Friday to Sunday nights and public holidays. \"basis\" says what one price covers.",
-  "showOnSite": false,
+  "showOnSite": true,
   "currency": "INR",
   "basis": "per guest, per night",
   "includes": "Food package included",
   "extraGuest": { "label": "Extra guest on a mattress", "weekday": null, "weekend": null },
   "childrenFreeUnder": null,
   "rooms": {
-    "small-cottage": { "weekday": null, "weekend": null },
-    "cottage": { "weekday": null, "weekend": null },
-    "dormitory": { "weekday": null, "weekend": null },
-    "duplex": { "weekday": null, "weekend": null },
-    "deluxe-room": { "weekday": null, "weekend": null }
+    "small-cottage": { "weekday": 2000, "weekend": 2000 },
+    "cottage": { "weekday": 2200, "weekend": 2200 },
+    "dormitory": { "weekday": 2000, "weekend": 2000 },
+    "duplex": { "weekday": 4000, "weekend": 4000 },
+    "deluxe-room": { "weekday": 2500, "weekend": 2500 }
   },
   "showMenuPrices": false
 }

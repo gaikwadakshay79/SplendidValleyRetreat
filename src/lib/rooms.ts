@@ -18,5 +18,5 @@ export function capacity(room: Room): number {
 /** Said over a room's drawing, in place of a photograph. Every room is still being built. */
 export const artNote = (): string => 'Photos soon';
 
-/** Whether the room shows a price, so its button can say "Book" instead of "Ask for rates". */
-export const hasPrice = (room: Room): boolean => fromPrice(room) !== null;
+/** Whether the room is open and shows a price, so its button can say "Book" instead of "Ask for rates". */
+export const hasPrice = (room: Room): boolean => !room.comingSoon && fromPrice(room) !== null;

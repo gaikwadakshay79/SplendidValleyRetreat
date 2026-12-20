@@ -13,6 +13,7 @@ export function RoomPrice({ room, detailed = false }: { room: Room; detailed?: b
       <p>
         <span className="room-price__from">From</span> <strong className="num">{formatPrice(from)}</strong> <span className="room-price__basis">{charges.basis}</span>
       </p>
+      {room.comingSoon ? <p className="room-price__note">Opening soon</p> : null}
       {both ? (
         <p className="room-price__split num">
           Weekdays {formatPrice(weekday)} · Weekends {formatPrice(weekend)}
