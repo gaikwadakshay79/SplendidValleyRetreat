@@ -1,13 +1,13 @@
 """Builds brochure/index.html from brochure/brochure.src.html.
 
 It inlines the drawings in art/ (copied from the website: its icons, its room
-drawings and its doodles), scatters the doodles and draws the QR codes, so the
+drawings and its doodles), frames each page with doodles and draws the QR codes, so the
 page opens from disk with no network and prints the same everywhere.
 
     pip install qrcode
     python brochure/tools/build.py
 
-Tags: {{ICON|name}}  {{ROOM|id}}  {{DOODLE|number}}  {{SCATTER|width|height|seed}}
+Tags: {{ICON|name}}  {{ROOM|id}}  {{DOODLE|number}}  {{FRAME|width|height|seed}}
       {{QR|label|url}}  {{STAG}}
 """
 import math
@@ -19,6 +19,7 @@ import qrcode
 
 HERE = pathlib.Path(__file__).resolve().parent.parent
 MOTIFS = 16
+REACH = 130   # how far in from the edge the doodles go, in pixels
 
 
 def read(path):
@@ -42,24 +43,34 @@ def doodle(n):
     return '<svg class="doodle" viewBox="-48 -48 96 96" aria-hidden="true"><use href="#drawing-%s"/></svg>' % n
 
 
-def scatter(width, height, seed):
-    """Packs doodles into a box, large ones first, never touching or cut off."""
+def frame(width, height, seed):
+    """Crowds small doodles round the edges of a box, fading out towards its middle."""
     rnd = random.Random(int(seed))
     width, height = int(width), int(height)
     placed = []
-    for size in (36, 28, 20, 14):
-        for _ in range(1500):
-            r = size * rnd.uniform(.92, 1.08)
-            if 2 * r > height:
+    for size in (15, 12.5, 10, 7.5):
+        for _ in range(9000):
+            r = size * rnd.uniform(.93, 1.07)
+            x, y = rnd.uniform(-4, width + 4), rnd.uniform(-4, height + 4)
+            edge = min(x, y, width - x, height - y)
+            if edge > REACH:
                 continue
-            x, y = rnd.uniform(r, width - r), rnd.uniform(r, height - r)
             m = rnd.randrange(MOTIFS)
-            if all(math.dist((x, y), p[:2]) > max(r + p[2] + 5, 190 if p[3] == m else 0) for p in placed):
-                placed.append((x, y, r, m, rnd.uniform(-16, 16)))
-    uses = ''.join('<use href="#drawing-%d" transform="translate(%.1f %.1f) rotate(%.1f) scale(%.3f)"/>'
-                   % (m, x, y, a, r / 44) for x, y, r, m, a in placed)
-    return '<svg class="scatter" viewBox="0 0 %d %d" width="%d" height="%d" aria-hidden="true">%s</svg>' % (
+            if all(math.dist((x, y), p[:2]) > max(r + p[2] + 1, 62 if p[3] == m else 0) for p in placed):
+                placed.append((x, y, r, m, rnd.uniform(-22, 22), edge))
+    uses = ''.join('<use href="#drawing-%d" opacity="%.2f" transform="translate(%.1f %.1f) rotate(%.0f) scale(%.3f)"/>'
+                   % (m, fade(edge), x, y, a, r / 44) for x, y, r, m, a, edge in placed)
+    return '<svg class="frame" viewBox="0 0 %d %d" width="%d" height="%d" aria-hidden="true">%s</svg>' % (
         width, height, width, height, uses)
+
+
+def fade(edge):
+    """Full strength in the margin, faint once it is behind the words, then gone."""
+    if edge < 24:
+        return .85
+    if edge < 42:
+        return .85 - (edge - 24) / 18 * .69
+    return max(.03, .16 * (REACH - edge) / (REACH - 42))
 
 
 def qr(label, url):
@@ -80,7 +91,7 @@ def stag():
 
 
 TAGS = {'ICON': icon, 'ROOM': lambda n: read('art/rooms/%s.svg' % n).strip(), 'DOODLE': doodle,
-        'SCATTER': scatter, 'QR': qr, 'STAG': stag, 'SPRITE': sprite}
+        'FRAME': frame, 'QR': qr, 'STAG': stag, 'SPRITE': sprite}
 
 
 def main():

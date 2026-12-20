@@ -28,6 +28,8 @@ a { color: inherit; text-decoration: none; }
 svg { display: block; fill: none; }
 
 .page { position: relative; width: 794px; height: 794px; margin: 24px auto; padding: 48px; overflow: hidden; background: var(--paper); color: var(--ink-2); font-size: 19px; line-height: 1.45; break-after: page; }
+.page > * { position: relative; }
+.page > .frame { position: absolute; right: 0; top: 0; }
 h1, h2, .num { color: var(--ink); font-family: Head, sans-serif; font-weight: 300; letter-spacing: -.035em; line-height: 1.02; }
 h1 { font-size: 66px; }
 h2 { font-size: 34px; font-weight: 400; letter-spacing: -.025em; line-height: 1.1; }
@@ -35,12 +37,11 @@ p, li span { text-wrap: pretty; }
 h3 { color: var(--ink); font-size: 21px; font-weight: 600; line-height: 1.3; }
 b { color: var(--ink); font-weight: 600; }
 .lead { margin-top: 14px; font-size: 22px; }
-.foot { position: absolute; left: 0; right: 0; bottom: 0; }
 
 .brand { display: flex; align-items: center; gap: 12px; color: var(--ink); font-family: Head, sans-serif; font-size: 21px; letter-spacing: -.02em; }
 .stag { width: 34px; height: 38px; color: var(--accent); }
 .ic { flex: none; width: 26px; height: 26px; stroke: var(--accent); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
-.scatter, .doodle { stroke: var(--accent); stroke-width: 2.7; stroke-linecap: round; stroke-linejoin: round; }
+.frame, .doodle { stroke: var(--accent); stroke-width: 2.7; stroke-linecap: round; stroke-linejoin: round; }
 .room-sketch { width: 100%; height: auto; color: var(--ink); stroke: var(--ink);
   --color-paper: #faf9f3; --color-paper-2: #f0f2e9; --color-paper-3: #e2e9df; --color-accent: #88501e;
   --sketch-roof: #ccb99e; --sketch-glass: #bac6bc; --sketch-ochre: #bd9a74; }
@@ -50,17 +51,16 @@ b { color: var(--ink); font-weight: 600; }
 
 /* Cover */
 .cover { padding: 0; }
-.cover .photo { position: absolute; inset: 0 0 254px; background: linear-gradient(90deg, rgb(11 33 29 / .78), rgb(11 33 29 / .1) 72%), url(img/cover.jpg) 43% 50% / cover; }
-.cover .brand { position: absolute; left: 48px; top: 44px; }
-.cover h1 { position: absolute; left: 48px; top: 150px; font-size: 92px; }
-.cover .lead { position: absolute; left: 48px; top: 450px; margin: 0; color: var(--ink); font-size: 25px; }
-.cover .call { position: absolute; left: 48px; right: 48px; bottom: 82px; display: flex; align-items: center; justify-content: space-between; }
+.cover > .photo { position: absolute; inset: 0 0 254px; background: linear-gradient(90deg, rgb(11 33 29 / .78), rgb(11 33 29 / .1) 72%), url(img/cover.jpg) 43% 50% / cover; }
+.cover > .brand { position: absolute; left: 48px; top: 44px; }
+.cover > h1 { position: absolute; left: 48px; top: 150px; font-size: 92px; }
+.cover > .lead { position: absolute; left: 48px; top: 450px; margin: 0; color: var(--ink); font-size: 25px; }
+.cover > .call { position: absolute; left: 48px; right: 48px; bottom: 82px; display: flex; align-items: center; justify-content: space-between; }
 .cover .call p { margin-bottom: 14px; font-size: 22px; color: var(--ink); }
-.cover .foot { opacity: .62; bottom: 10px; }
 .cover .qr { width: 106px; height: 106px; }
 
 /* Photos */
-.mosaic { position: absolute; left: 48px; right: 48px; top: 178px; height: 494px; display: grid; gap: 10px; grid-template: 1.15fr 1fr 1.1fr / 1.35fr 1fr .8fr; }
+.page > .mosaic { position: absolute; left: 48px; right: 48px; top: 178px; height: 564px; display: grid; gap: 10px; grid-template: 1.15fr 1fr 1.1fr / 1.35fr 1fr .8fr; }
 .mosaic div { background-size: cover; border-radius: 4px; }
 
 /* Rooms */
@@ -71,7 +71,7 @@ b { color: var(--ink); font-weight: 600; }
 .pair p.rate { margin-top: auto; padding-top: 14px; }
 .rate { margin-top: 12px; color: var(--ink-2); font-size: 18px; }
 .rate strong { color: var(--accent); font-family: Head, sans-serif; font-weight: 400; font-size: 32px; letter-spacing: -.03em; }
-.strip { position: absolute; left: 0; right: 0; bottom: 0; padding: 26px 48px; background: var(--paper-3); font-size: 20px; }
+.strip { margin-top: 30px; padding-top: 22px; border-top: 1px solid var(--rule); font-size: 20px; }
 .rows { margin-top: 22px; }
 .rows article { display: grid; grid-template-columns: 292px 1fr; gap: 30px; align-items: center; padding: 13px 0; border-top: 1px solid var(--rule); }
 .rows .art { border-radius: 4px; overflow: hidden; background: var(--paper-2); }
@@ -80,7 +80,7 @@ b { color: var(--ink); font-weight: 600; }
 .soon { margin-left: 8px; padding: 4px 12px; border-radius: 999px; background: var(--cream); color: #783e28; font: 600 17px Text; letter-spacing: 0; vertical-align: 5px; }
 
 /* Food */
-.side { position: absolute; left: 0; top: 0; bottom: 0; width: 270px; background-size: cover; }
+.page > .side { position: absolute; left: 0; top: 0; bottom: 0; width: 270px; background-size: cover; }
 .with-side { padding-left: 312px; }
 .with-side h1 { font-size: 58px; }
 .meal { display: grid; grid-template-columns: 76px 1fr; gap: 18px; padding: 16px 0; border-bottom: 1px solid var(--rule); }
@@ -93,25 +93,24 @@ b { color: var(--ink); font-weight: 600; }
 .times { display: flex; gap: 54px; margin-top: 26px; padding-bottom: 22px; border-bottom: 1px solid var(--rule); }
 .times .num { font-size: 58px; }
 .know { list-style: none; }
-.know li { display: grid; grid-template-columns: 30px 1fr; gap: 16px; padding-top: 17px; }
+.know li { display: grid; grid-template-columns: 30px 1fr; gap: 16px; padding-top: 26px; }
 .know .ic { width: 30px; height: 30px; }
 .know span { display: block; }
 
 /* Booking */
-.steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; margin-top: 28px; padding: 24px 0; border-block: 1px solid var(--rule); list-style: none; }
+.steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; margin-top: 36px; padding: 36px 0; border-block: 1px solid var(--rule); list-style: none; }
 .steps .num { color: var(--accent); font-size: 40px; }
 .steps h3 { margin: 8px 0 4px; }
-.terms { display: grid; grid-template-columns: 1fr 1fr; gap: 24px 38px; margin-top: 26px; }
+.terms { display: grid; grid-template-columns: 1fr 1fr; gap: 38px 38px; margin-top: 38px; }
 .terms p { margin-top: 5px; }
 
 /* Find us */
 .find .where { display: flex; justify-content: space-between; align-items: center; margin-top: 26px; }
 .find .where p { margin-bottom: 20px; font-size: 21px; }
-.people { display: grid; grid-template-columns: 1fr 1fr; gap: 20px 38px; margin-top: 30px; padding-top: 26px; border-top: 1px solid var(--rule); }
+.people { display: grid; grid-template-columns: 1fr 1fr; gap: 32px 38px; margin-top: 42px; padding-top: 36px; border-top: 1px solid var(--rule); }
 .people a { display: block; color: var(--accent); font-size: 23px; font-weight: 600; }
 .people span { display: block; }
-.web { display: flex; justify-content: space-between; margin-top: 26px; padding-top: 22px; border-top: 1px solid var(--rule); color: var(--ink); font-size: 21px; }
-.find .foot { opacity: .62; bottom: 12px; }
+.web { display: flex; justify-content: space-between; margin-top: 38px; padding-top: 30px; border-top: 1px solid var(--rule); color: var(--ink); font-size: 21px; }
 
 @media print { body { background: none; } .page { margin: 0; } }
 @media screen and (max-width: 840px) { .page { margin: 0 auto 12px; zoom: calc(100vw / 794px); } }
@@ -122,6 +121,7 @@ b { color: var(--ink); font-weight: 600; }
 
 <section class="page cover dark">
   <div class="photo" role="img" aria-label="The café and its lights at sunset"></div>
+  {{FRAME|794|794|7}}
   <div class="brand">{{STAG}}Panshet, about an hour from Pune</div>
   <h1>Splendid<br>Valley<br>Retreat</h1>
   <p class="lead">Good food. Great view.<br>Memories that stay.</p>
@@ -129,10 +129,10 @@ b { color: var(--ink); font-weight: 600; }
     <div><p>Rooms from ₹2,000 per person, meals included</p><a class="button" href="https://wa.me/917588287879">WhatsApp +91 75882 87879</a></div>
     <div class="code">{{QR|Chat with Splendid Valley Retreat on WhatsApp|https://wa.me/917588287879}}</div>
   </div>
-  <div class="foot">{{SCATTER|794|58|4}}</div>
 </section>
 
 <section class="page dark">
+  {{FRAME|794|794|14}}
   <h1>Days on the hillside</h1>
   <p class="lead">Swim, eat by the fire, climb to the treehouse.</p>
   <div class="mosaic" role="img" aria-label="Photos of the retreat: the café at sunset, the cottages, the deluxe room, the pool, the barbecue and the treehouse">
@@ -144,10 +144,10 @@ b { color: var(--ink); font-weight: 600; }
     <div style="background-image: url(img/bbq.jpg); background-position: 50% 70%"></div>
     <div style="background-image: url(img/treehouse.jpg); background-position: 40% 50%"></div>
   </div>
-  <div class="foot" style="bottom: 14px">{{SCATTER|794|92|11}}</div>
 </section>
 
 <section class="page">
+  {{FRAME|794|794|21}}
   <h1>Rooms for two</h1>
   <div class="pair">
     <article>
@@ -167,6 +167,7 @@ b { color: var(--ink); font-weight: 600; }
 </section>
 
 <section class="page">
+  {{FRAME|794|794|28}}
   <h1>Room for more</h1>
   <div class="rows">
     <article>
@@ -185,9 +186,10 @@ b { color: var(--ink); font-weight: 600; }
 </section>
 
 <section class="page with-side">
+  {{FRAME|524|794|35}}
   <div class="side" role="img" aria-label="The barbecue at night below the treehouse" style="background-image: url(img/bbq.jpg); background-position: 48% 50%"></div>
   <h1>Your meals</h1>
-  <p class="lead">Tea, dinner and breakfast are in the price.</p>
+  <p class="lead">Tea, dinner and breakfast included.</p>
   <div class="meal">{{DOODLE|1}}<div><h3>Evening tea <span class="when">5 pm</span></h3><p>Tea with kanda bhaji, batata bhaji and batata wada.</p></div></div>
   <div class="meal">{{DOODLE|12}}<div><h3>Unlimited dinner <span class="when">8:30 pm</span></h3><p><b>Veg thali:</b> paneer masala, sukki bhaji, dal, rice, chapati or bhakri, sweet, papad, pickle.</p><p><b>Chicken thali:</b> chicken masala, sukka, rassa, alani, dal, rice, chapati or bhakri, sweet, papad, pickle.</p></div></div>
   <div class="meal">{{DOODLE|5}}<div><h3>Breakfast <span class="when">9 am</span></h3><p>Pohe, upma or idli with chutney, and tea or coffee.</p></div></div>
@@ -195,6 +197,7 @@ b { color: var(--ink); font-weight: 600; }
 </section>
 
 <section class="page with-side">
+  {{FRAME|524|794|42}}
   <div class="side" role="img" aria-label="The pool looking over the valley" style="background-image: url(img/pool.jpg); background-position: 52% 100%"></div>
   <h1>Good to know</h1>
   <div class="times"><div>Check in<div class="num">3 pm</div></div><div>Check out<div class="num">11 am</div></div></div>
@@ -206,10 +209,10 @@ b { color: var(--ink); font-weight: 600; }
     <li>{{ICON|guests}}<div><h3>Bring photo ID for every guest</h3></div></li>
     <li>{{ICON|clock}}<div><h3>Quiet hours from 10:30 pm</h3><span>Music and the bonfire end before then.</span></div></li>
   </ul>
-  <div class="foot" style="left: 290px; bottom: 18px">{{SCATTER|490|84|8}}</div>
 </section>
 
 <section class="page">
+  {{FRAME|794|794|49}}
   <h1>How to book</h1>
   <ol class="steps">
     <li><div class="num">1</div><h3>Send your dates</h3>Tell us how many guests, on WhatsApp.</li>
@@ -221,10 +224,10 @@ b { color: var(--ink); font-weight: 600; }
     <div><h3>If your dates change</h3><p>Move them once, with 3 days’ notice. Your advance stays valid for three months, if rooms are free.</p></div>
     <div style="grid-column: 1 / -1"><h3>If we have to close</h3><p>For weather or official orders, we move your advance to new dates or refund all of it.</p></div>
   </div>
-  <div class="foot" style="bottom: 20px">{{SCATTER|794|104|23}}</div>
 </section>
 
 <section class="page find dark">
+  {{FRAME|794|794|56}}
   <h1>Come and find us</h1>
   <div class="where">
     <div><p><b>Vadghar, Panshet, Maharashtra 412107</b><br>About 38 km and an hour from Pune, via Khadakwasla.<br>The last stretch is narrow, so go slowly after dark.</p><a class="button" href="https://maps.app.goo.gl/nbdXBECsJC5xMsHA7">Open in Google Maps</a></div>
@@ -237,7 +240,6 @@ b { color: var(--ink); font-weight: 600; }
     <div><b>Vishal Bharekar</b><span>Manager</span><a href="tel:+919763579869">+91 97635 79869</a></div>
   </div>
   <div class="web"><a href="https://svrpanshet.com">svrpanshet.com</a><a href="https://www.instagram.com/splendid_valley_retreat_/">@splendid_valley_retreat_</a></div>
-  <div class="foot">{{SCATTER|794|74|31}}</div>
 </section>
 
 </body>

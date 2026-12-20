@@ -21,6 +21,8 @@ python brochure/tools/fonts.py           # only to cut the fonts again
 `art/` holds the website's own drawings: its icons, the room drawings from
 `RoomSketch.tsx` and `retreat-doodles.svg`.
 
+`{{FRAME|width|height|seed}}` crowds small doodles round a page's edges, fading inward; change the seed for a new arrangement.
+
 Text is never smaller than 17 px on the 794 px page, so a page picture stays readable on a phone.
 
 Room rates, room descriptions and contacts match the website (`content/*.json` on `main`).
