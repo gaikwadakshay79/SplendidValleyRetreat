@@ -1,12 +1,6 @@
+import data from '../../content/navigation.json' with { type: 'json' };
 import type { NavItem } from '@/types';
 
-/** The addresses match the previous site, so old links keep working. */
-export const primaryNav: NavItem[] = [
-  { label: 'Home', to: '/' },
-  { label: 'Rooms', to: '/rooms' },
-  { label: 'Food', to: '/dining' },
-  { label: 'The retreat', to: '/amenities' },
-  { label: 'Contact', to: '/contact' },
-];
-
-export const contactCta: NavItem = { label: 'Book your stay', to: '/contact' };
+/** The header menu. Edit content/navigation.json. Keep the addresses: old links depend on them. */
+export const primaryNav: NavItem[] = data.primary;
+export const contactCta: NavItem = data.cta;

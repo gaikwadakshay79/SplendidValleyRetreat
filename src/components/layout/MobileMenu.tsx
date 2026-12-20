@@ -4,6 +4,7 @@ import * as m from 'motion/react-m';
 import { useEffect, useRef } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { LogoMark } from '@/components/brand/Mark';
+import { ThemeToggle } from '@/components/common/ThemeToggle';
 import { AntdProvider } from '@/app/AntdProvider';
 import { contactCta, primaryNav } from '@/config/navigation';
 import { mainContact, phoneHref, siteConfig } from '@/config/site';
@@ -49,9 +50,12 @@ export default function MobileMenu({ open, onClose }: MobileMenuProps) {
               <LogoMark className="wordmark__mark" />
               <span className="visually-hidden">{siteConfig.name}, home</span>
             </Link>
-            <button type="button" className="icon-btn" aria-label="Close the menu" onClick={onClose}>
-              <X size={20} strokeWidth={1.5} aria-hidden="true" />
-            </button>
+            <div className="flex items-center gap-sm">
+              <ThemeToggle />
+              <button type="button" className="icon-btn" aria-label="Close the menu" onClick={onClose}>
+                <X size={20} strokeWidth={1.5} aria-hidden="true" />
+              </button>
+            </div>
           </div>
 
           <nav aria-label="Main" className="shell flex-1 py-xl">

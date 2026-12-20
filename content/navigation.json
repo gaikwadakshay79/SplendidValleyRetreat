@@ -1,0 +1,11 @@
+{
+  "$comment": "The header menu, in order. Keep the addresses: old links depend on them. \"cta\" is the button at the right of the header.",
+  "primary": [
+    { "label": "Home", "to": "/" },
+    { "label": "Rooms", "to": "/rooms" },
+    { "label": "Food", "to": "/dining" },
+    { "label": "The retreat", "to": "/amenities" },
+    { "label": "Contact", "to": "/contact" }
+  ],
+  "cta": { "label": "Book your stay", "to": "/contact" }
+}

@@ -1,3 +1,4 @@
+import { fromPrice } from '@/data/charges';
 import type { Room } from '@/types';
 
 /** "2 guests", or "2 guests + 1 on a mattress" when extra guests can stay on mattresses. */
@@ -16,3 +17,6 @@ export function capacity(room: Room): number {
 
 /** Said over a room's drawing, in place of a photograph. Every room is still being built. */
 export const artNote = (): string => 'Photos soon';
+
+/** Whether the room shows a price, so its button can say "Book" instead of "Ask for rates". */
+export const hasPrice = (room: Room): boolean => fromPrice(room) !== null;

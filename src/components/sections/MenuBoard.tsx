@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
+import { charges, formatPrice } from '@/data/charges';
 import { useMenu } from '@/hooks/useContent';
 import type { Dish, MenuGroupId } from '@/types';
 import { LoadError } from './LoadError';
@@ -10,6 +11,7 @@ function DishList({ dishes }: { dishes: Dish[] }) {
       {dishes.map((dish) => (
         <li key={dish.name} className="dish">
           <p className="dish__name">{dish.name}</p>
+          {charges.showMenuPrices && dish.price ? <p className="dish__price num">{formatPrice(dish.price)}</p> : null}
           <p className="dish__line">{dish.line}</p>
         </li>
       ))}

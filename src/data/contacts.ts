@@ -1,9 +1,11 @@
-import type { Contact } from '@/types';
+import data from '../../content/contacts.json' with { type: 'json' };
+import type { Contact } from '../types/index.ts';
 
-/** Reservations, main contact first. */
-export const contacts: [Contact, ...Contact[]] = [
-  { name: 'Monali Gaikwad', phone: '+91 75882 87879' },
-  { name: 'Swapnil Agale', phone: '+91 83808 96471' },
-  { name: 'Raj Dhone', phone: '+91 84211 26437' },
-  { name: 'Vishal Bharekar', phone: '+91 97635 79869' },
-];
+/** Reservations, main contact first. Edit content/contacts.json. */
+export const contacts = data.contacts as [Contact, ...Contact[]];
+
+/** The number to open WhatsApp with, or null when the contact has none. */
+export function whatsappNumber(contact: Contact): string | null {
+  if (contact.whatsapp === false) return null;
+  return typeof contact.whatsapp === 'string' ? contact.whatsapp : contact.phone;
+}

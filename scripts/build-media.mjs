@@ -1,16 +1,18 @@
 /**
- * Media pipeline.
+ * Media pipeline. Runs before every `npm run dev` and `npm run build`.
  *
- * Reads every image in media/originals/ and writes responsive AVIF and WebP
- * variants (plus one JPEG fallback) into public/media/, then records each
- * image's dimensions in src/data/media.manifest.json.
+ * Reads every picture listed in content/media.json (its "src" is the original
+ * file) and writes responsive variants into public/media/: one file per width
+ * and format in content/build.json (AVIF and WebP by default, never enlarged),
+ * plus one JPEG fallback for old browsers and link previews. Each picture's
+ * size is recorded in src/data/media.manifest.json, so every <img> gets its
+ * width and height and the page never shifts while pictures load.
  *
- * The file name without its extension is the media key the site uses
- * (media/originals/hero-home.jpg -> key "hero-home"). To replace a picture,
- * overwrite the original with the same name and run `npm run media`.
+ * Generated files of pictures no longer listed are deleted. An original that
+ * is not listed is reported, so nothing is published by accident.
  *
- * Usage: npm run media            (only images that changed)
- *        npm run media -- --force (rebuild everything)
+ * Usage: npm run media            (only pictures that changed)
+ *        npm run media -- --force (rebuild everything, e.g. after changing build.json)
  */
 import fs from 'node:fs/promises';
 import path from 'node:path';
@@ -18,36 +20,40 @@ import { fileURLToPath } from 'node:url';
 import sharp from 'sharp';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const SRC = path.join(root, 'media', 'originals');
 const OUT = path.join(root, 'public', 'media');
 const MANIFEST = path.join(root, 'src', 'data', 'media.manifest.json');
+const readJson = async (file) => JSON.parse(await fs.readFile(path.join(root, 'content', file), 'utf8'));
 
-const WIDTHS = [480, 800, 1200, 1600, 2400];
-const FALLBACK_WIDTH = 1200;
+const { images: library } = await readJson('media.json');
+const { images: settings } = await readJson('build.json');
+const WIDTHS = [...settings.widths].sort((a, b) => a - b);
+const FORMATS = Object.entries(settings.formats);
+const FALLBACK_WIDTH = settings.fallback.width;
 const force = process.argv.includes('--force');
 
 const exists = (file) => fs.access(file).then(() => true, () => false);
 
 async function main() {
   await fs.mkdir(OUT, { recursive: true });
-  const files = (await fs.readdir(SRC)).filter((f) => /\.(jpe?g|png|webp|tiff?)$/i.test(f)).sort();
-  if (files.length === 0) {
-    console.log('No images in media/originals/.');
-    return;
-  }
-
+  const entries = Object.entries(library).sort(([, a], [, b]) => (a.src < b.src ? -1 : 1));
   const manifest = {};
+  const expected = new Set();
   let built = 0;
+  let failed = 0;
 
-  for (const file of files) {
-    const key = path.parse(file).name;
+  for (const [key, item] of entries) {
     if (!/^[a-z0-9-]+$/.test(key)) {
-      console.warn(`skipped ${file}: use lowercase letters, digits and hyphens in the file name`);
+      console.error(`media.json: "${key}": use lowercase letters, digits and hyphens in picture names`);
+      failed += 1;
       continue;
     }
-    const input = path.join(SRC, file);
-    const image = sharp(input).rotate();
-    const meta = await image.metadata();
+    const input = path.join(root, item.src ?? `media/originals/${key}.jpg`);
+    if (!(await exists(input))) {
+      console.error(`media.json: "${key}": no file at ${path.relative(root, input)}`);
+      failed += 1;
+      continue;
+    }
+    const meta = await sharp(input).metadata();
     const landscape = (meta.orientation ?? 1) < 5;
     const width = landscape ? meta.width : meta.height;
     const height = landscape ? meta.height : meta.width;
@@ -57,11 +63,8 @@ async function main() {
 
     const srcStat = await fs.stat(input);
     const fallback = path.join(OUT, `${key}-${FALLBACK_WIDTH}.jpg`);
-    // A valid JPEG alone does not guarantee that the browser's AVIF/WebP sources exist.
-    const outputs = [
-      fallback,
-      ...widths.flatMap((width) => ['avif', 'webp'].map((format) => path.join(OUT, `${key}-${width}.${format}`))),
-    ];
+    const outputs = [fallback, ...widths.flatMap((w) => FORMATS.map(([format]) => path.join(OUT, `${key}-${w}.${format}`)))];
+    outputs.forEach((file) => expected.add(path.basename(file)));
     const fresh = !force && (await Promise.all(outputs.map(async (output) => {
       try {
         return (await fs.stat(output)).mtimeMs >= srcStat.mtimeMs;
@@ -73,24 +76,53 @@ async function main() {
 
     if (!fresh) {
       for (const w of widths) {
+        // sharp drops EXIF and GPS data unless asked to keep it, so phone locations never leak.
         const resized = sharp(input).rotate().resize({ width: w, withoutEnlargement: true });
-        await resized.clone().avif({ quality: 52, effort: 4 }).toFile(path.join(OUT, `${key}-${w}.avif`));
-        await resized.clone().webp({ quality: 76 }).toFile(path.join(OUT, `${key}-${w}.webp`));
+        for (const [format, options] of FORMATS) {
+          await resized.clone().toFormat(format, options).toFile(path.join(OUT, `${key}-${w}.${format}`));
+        }
       }
       await sharp(input)
         .rotate()
         .resize({ width: FALLBACK_WIDTH, withoutEnlargement: true })
-        .jpeg({ quality: 80, mozjpeg: true })
+        .jpeg({ quality: settings.fallback.quality, mozjpeg: true, progressive: true })
         .toFile(fallback);
       built += 1;
-      console.log(`built   ${key} (${width}x${height}) -> ${widths.join(', ')}`);
+      console.log(`built   ${key} (${width}x${height}) -> ${widths.join(', ')} as ${FORMATS.map(([f]) => f).join(', ')}`);
     }
+    if (!item.alt?.trim()) console.warn(`media.json: "${key}" has no alt text. Describe the picture for people who cannot see it.`);
+    if (srcStat.size > 15 * 1024 * 1024) console.warn(`media.json: "${key}" is ${(srcStat.size / 1048576).toFixed(0)} MB. It works, but a smaller original keeps the repository light.`);
 
     manifest[key] = { width, height, widths };
   }
 
+  // Remove generated files nothing uses any more.
+  let removed = 0;
+  for (const file of await fs.readdir(OUT)) {
+    if (!expected.has(file) && /-\d+\.(avif|webp|jpe?g|png)$/.test(file)) {
+      const key = file.replace(/-\d+\.\w+$/, '');
+      if (library[key] && failed) continue;
+      await fs.rm(path.join(OUT, file));
+      removed += 1;
+    }
+  }
+
+  // Originals nobody listed.
+  const originals = path.join(root, 'media', 'originals');
+  if (await exists(originals)) {
+    const listed = new Set(Object.values(library).map((item) => path.resolve(root, item.src ?? '')));
+    for (const file of await fs.readdir(originals)) {
+      if (/\.(jpe?g|png|webp|tiff?)$/i.test(file) && !listed.has(path.join(originals, file))) {
+        console.warn(`media/originals/${file} is not in content/media.json, so the site does not use it.`);
+      }
+    }
+  }
+
+  if (failed) {
+    throw new Error(`${failed} picture${failed === 1 ? '' : 's'} in content/media.json could not be built (see above).`);
+  }
   await fs.writeFile(MANIFEST, `${JSON.stringify(manifest, null, 2)}\n`);
-  console.log(`${files.length} images in the manifest, ${built} rebuilt.`);
+  console.log(`${entries.length} pictures in the manifest, ${built} rebuilt${removed ? `, ${removed} unused files removed` : ''}.`);
 }
 
 /**

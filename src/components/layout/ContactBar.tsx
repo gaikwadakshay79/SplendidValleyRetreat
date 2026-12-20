@@ -1,6 +1,6 @@
 import { MapPin, Phone } from 'lucide-react';
 import { GmailIcon, InstagramIcon, WhatsAppIcon } from '@/components/brand/BrandIcons';
-import { mainContact, phoneHref, siteConfig, whatsappHref } from '@/config/site';
+import { mainContact, phoneHref, siteConfig, whatsappMain } from '@/config/site';
 
 /** Reservations held at the bottom of every page: the map, Instagram, email, WhatsApp and a call. */
 export function ContactBar() {
@@ -33,7 +33,7 @@ export function ContactBar() {
             </a>
           </li>
           <li>
-            <a className="icon-btn contact-bar__btn" href={whatsappHref(phone)} aria-label="WhatsApp" title="WhatsApp" target="_blank" rel="noreferrer">
+            <a className="icon-btn contact-bar__btn" href={whatsappMain()} aria-label="WhatsApp" title="WhatsApp" target="_blank" rel="noreferrer">
               <WhatsAppIcon size={18} />
             </a>
           </li>

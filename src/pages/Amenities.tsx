@@ -6,6 +6,7 @@ import { LoadError } from '@/components/sections/LoadError';
 import { PageHero } from '@/components/sections/PageHero';
 import { Reviews } from '@/components/sections/Reviews';
 import { PanoViewer } from '@/components/three-d/PanoViewer';
+import { retreatGallery } from '@/data/facilities';
 import { pageSeo } from '@/data/seo';
 import { usePanoramas } from '@/hooks/useContent';
 import { useSeo } from '@/hooks/useSeo';
@@ -35,7 +36,7 @@ export function Component() {
             </div>
             <div className="pic-fill lg:col-span-7">
               <Carousel
-                images={['dusk-deck', 'cafe-treehouse', 'roof-terrace', 'treehouse', 'gardens', 'ridge']}
+                images={retreatGallery}
                 label="Pictures of the retreat"
                 sizes="(min-width: 64rem) 55vw, 100vw"
                 frameClassName="h-full"

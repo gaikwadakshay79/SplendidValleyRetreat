@@ -2,6 +2,7 @@ import { Menu } from 'lucide-react';
 import { lazy, Suspense, useCallback, useEffect, useState } from 'react';
 import { Link, NavLink } from 'react-router-dom';
 import { LogoMark } from '@/components/brand/Mark';
+import { ThemeToggle } from '@/components/common/ThemeToggle';
 import { contactCta, primaryNav } from '@/config/navigation';
 import { siteConfig } from '@/config/site';
 
@@ -81,6 +82,8 @@ export function Header() {
         </nav>
 
         <div className="flex items-center gap-sm">
+          {/* On phones it is in the menu, where the wordmark leaves it room. */}
+          <ThemeToggle className="hidden sm:inline-grid" />
           <Link to={contactCta.to} className="btn btn--compact hidden sm:inline-flex">
             {contactCta.label}
           </Link>

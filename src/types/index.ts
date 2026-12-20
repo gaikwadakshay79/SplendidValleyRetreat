@@ -11,6 +11,8 @@ export interface MediaCredit {
 }
 
 export interface MediaItem {
+  /** The original file, from the repository root, e.g. media/originals/valley.jpg. */
+  src?: string;
   /** What the picture shows, written for someone who cannot see it. */
   alt: string;
   /** CSS object-position that keeps the subject in frame when the picture is cropped. */
@@ -48,6 +50,16 @@ export interface Room {
   art: IconName;
   /** Shown, but not bookable yet: no price, size or booking button. */
   comingSoon?: boolean;
+  /** Photographs (media keys). The first replaces the drawing once there is one. */
+  images?: MediaKey[];
+  /** Prices from content/charges.json. null means "on request". */
+  charges?: RoomCharges;
+}
+
+/** Rupees for one guest, one night. */
+export interface RoomCharges {
+  weekday: number | null;
+  weekend: number | null;
 }
 
 export type PackageIcon = 'drink' | 'tea' | 'grill' | 'dinner' | 'breakfast';
@@ -120,6 +132,8 @@ export interface Panorama {
 export interface Contact {
   name: string;
   phone: string;
+  /** true: WhatsApp on the same number. A number: WhatsApp on that one. false: no WhatsApp button. */
+  whatsapp?: boolean | string;
 }
 
 export interface BookingPayload {

@@ -5,6 +5,7 @@ import { useRooms } from '@/hooks/useContent';
 import { guestsLine } from '@/lib/rooms';
 import { LoadError } from './LoadError';
 import { RoomArt } from './RoomArt';
+import { RoomPrice } from './RoomPrice';
 
 /** Amenities a card shows before "+ N more". */
 const SHOWN = 6;
@@ -31,7 +32,7 @@ export function RoomCards({ only }: RoomCardsProps) {
       {shown?.map((room, index) => (
         <Reveal as="li" key={room.id} index={index} className="flex">
           <Link to={`/rooms#${room.id}`} className="room-card">
-            <RoomArt room={room} className="room-card__art" />
+            <RoomArt room={room} className="room-card__art" sizes="(min-width: 64rem) 30vw, (min-width: 40rem) 50vw, 100vw" />
             <div className="room-card__body">
               <div className="room-card__head">
                 <h3>{room.name}</h3>
@@ -40,6 +41,7 @@ export function RoomCards({ only }: RoomCardsProps) {
                   {guestsLine(room)}
                 </p>
               </div>
+              <RoomPrice room={room} />
               <ul className="room-card__amenities" aria-label={`${room.name} has`}>
                 {room.amenities.slice(0, SHOWN).map((item) => (
                   <li key={item.label}>

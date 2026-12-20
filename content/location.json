@@ -1,0 +1,34 @@
+{
+  "$comment": "Where the retreat is. Used on the Contact page, in the footer, the map link and the structured data search engines read.",
+  "address": {
+    "line": "Vadghar",
+    "town": "Panshet",
+    "postcode": "412107",
+    "state": "Maharashtra",
+    "country": "IN"
+  },
+  "geo": {
+    "latitude": 18.358113,
+    "longitude": 73.6016119
+  },
+  "mapUrl": "https://maps.app.goo.gl/nbdXBECsJC5xMsHA7",
+  "drive": {
+    "from": "Swargate, Pune",
+    "km": 47,
+    "time": "about 1 hr 45 min"
+  },
+  "areaServed": [
+    {
+      "type": "Place",
+      "name": "Panshet"
+    },
+    {
+      "type": "City",
+      "name": "Pune"
+    }
+  ],
+  "region": {
+    "name": "Panshet, Pune district, Maharashtra",
+    "code": "IN-MH"
+  }
+}

@@ -1,97 +1,18 @@
-import type { Room, RoomAmenity } from '@/types';
+import charges from '../../content/charges.json' with { type: 'json' };
+import data from '../../content/rooms.json' with { type: 'json' };
+import type { Room, RoomAmenity, RoomCharges } from '../types/index.ts';
 
 /**
- * The five kinds of stay. Every one is still being built, so none shows a
- * photograph: each has a drawing from the site's icon set instead. Rates are
- * not published; guests ask for them. Amenities are what each room has, with
- * the icon each shows beside it; bed sizes are left out on purpose. The duplex
- * is shown as coming soon.
+ * The kinds of stay. Edit content/rooms.json (rooms) and content/charges.json
+ * (prices). Each room lists what sets it apart, then what every room has.
  */
-/** What every room has, listed after the things that set each room apart. Confirmed by the retreat (December 2026). */
-const everyRoom: RoomAmenity[] = [
-  { icon: 'ac', label: 'Air conditioning' },
-  { icon: 'bathroom', label: 'Attached bathroom' },
-  { icon: 'wifi', label: 'Wi-Fi' },
-  { icon: 'wardrobe', label: 'Wardrobe' },
-  { icon: 'mirror', label: 'Mirror' },
-  { icon: 'room-service', label: 'Room service' },
-  { icon: 'pool', label: 'Shared pool' },
-  { icon: 'parking', label: 'Free parking' },
-];
+type RoomEntry = Omit<Room, 'amenities' | 'charges'> & { amenities: RoomAmenity[] };
 
-export const rooms: Room[] = [
-  {
-    id: 'small-cottage',
-    name: 'Small Cottage',
-    summary: 'A glass-fronted A-frame for two, with a verandah over the valley.',
-    units: 2,
-    guests: 2,
-    art: 'stay-a-frame',
-    amenities: [
-      { icon: 'glass-front', label: 'Glass front' },
-      { icon: 'verandah', label: 'Shared verandah' },
-      ...everyRoom,
-    ],
-  },
-  {
-    id: 'cottage',
-    name: 'Cottage',
-    summary: 'A pitched-roof cottage on stilts, with its own tea deck.',
-    units: 2,
-    guests: 2,
-    extra: '1',
-    art: 'stay-cottage',
-    amenities: [
-      { icon: 'tea', label: 'Private tea deck' },
-      { icon: 'mattress', label: 'Extra mattress' },
-      ...everyRoom,
-    ],
-  },
-  {
-    id: 'dormitory',
-    name: 'Dormitory',
-    summary: 'One big room for a group, with a sitting area and a deep verandah.',
-    units: 2,
-    guests: 6,
-    extra: '6',
-    art: 'stay-dorm',
-    amenities: [
-      { icon: 'mattress', label: 'Extra mattresses' },
-      { icon: 'tv', label: 'TV' },
-      { icon: 'sofa', label: 'Sofa' },
-      { icon: 'verandah', label: 'Verandah' },
-      ...everyRoom,
-    ],
-  },
-  {
-    id: 'duplex',
-    name: 'Duplex',
-    summary: 'Two floors under a tiled roof, with its own pool inside.',
-    units: 2,
-    guests: 2,
-    extra: '2',
-    art: 'stay-duplex',
-    comingSoon: true,
-    amenities: [
-      { icon: 'pool', label: 'Private pool inside' },
-      { icon: 'stairs', label: 'Two floors' },
-      { icon: 'tv', label: 'TV' },
-      { icon: 'sofa', label: 'Sofa' },
-      { icon: 'mattress', label: 'Extra mattress' },
-      ...everyRoom,
-    ],
-  },
-  {
-    id: 'deluxe-room',
-    name: 'Deluxe Room',
-    summary: 'A large room for two, with space for one more.',
-    units: 2,
-    guests: 2,
-    extra: '1',
-    art: 'stay-room',
-    amenities: [
-      { icon: 'mattress', label: 'Extra mattress' },
-      ...everyRoom,
-    ],
-  },
-];
+const everyRoom = data.everyRoom as RoomAmenity[];
+const priced = charges.rooms as Record<string, RoomCharges | undefined>;
+
+export const rooms: Room[] = (data.rooms as RoomEntry[]).map((room) => ({
+  ...room,
+  amenities: [...room.amenities, ...everyRoom.filter((item) => !room.amenities.some((own) => own.label === item.label))],
+  charges: priced[room.id],
+}));

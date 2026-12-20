@@ -1,0 +1,82 @@
+{
+  "$comment": "Search titles and descriptions for each page. Titles under about 60 characters, descriptions about 120 to 155. image is a key from media.json for the link preview.",
+  "siteName": "Splendid Valley Retreat",
+  "titleSuffix": " | SVR Panshet",
+  "pages": {
+    "home": {
+      "path": "/",
+      "title": "Resort in Panshet near Pune | Splendid Valley Retreat",
+      "description": "Forest resort at Panshet, 47 km from Pune: cottages and group dorms for couples, families and groups, with a swimming pool and all meals. 4.9 on Google.",
+      "crumb": "Home"
+    },
+    "rooms": {
+      "path": "/rooms",
+      "title": "Cottages, Dorms and Villas in Panshet",
+      "description": "Rooms at our Panshet resort near Pune: A-frame cottages, cottages with a tea deck, group dorms for up to 12 and deluxe rooms, food included. Pool villas soon.",
+      "crumb": "Rooms",
+      "image": "valley"
+    },
+    "dining": {
+      "path": "/dining",
+      "title": "Food Package and Maharashtrian Menu",
+      "description": "Five meals with every stay, from welcome drink and barbecue to unlimited thali dinner and breakfast, plus a veg and non-veg Maharashtrian menu.",
+      "crumb": "Food"
+    },
+    "amenities": {
+      "path": "/amenities",
+      "title": "Resort with Pool near Pune: 360° Tour",
+      "description": "Look around our Panshet resort in 360°: the swimming pool and shacks, café, roof terrace, treehouse, bonfire nights and the hills above the backwaters.",
+      "crumb": "The retreat",
+      "image": "dusk-deck"
+    },
+    "contact": {
+      "path": "/contact",
+      "title": "Book a Resort Stay in Panshet near Pune",
+      "description": "Book a cottage, dorm or room at Splendid Valley Retreat, Vadghar, Panshet, 47 km from Pune. Check in 1 pm, out 11 am. Call or WhatsApp +91 75882 87879.",
+      "crumb": "Contact"
+    },
+    "terms": {
+      "path": "/terms",
+      "title": "Booking Terms",
+      "description": "Advance, cancellation, date changes, check-in times and what every stay includes at Splendid Valley Retreat, Panshet.",
+      "crumb": "Terms"
+    },
+    "privacy": {
+      "path": "/privacy",
+      "title": "Privacy Policy",
+      "description": "What Splendid Valley Retreat does with the name, phone and dates you send with a booking enquiry, and how to ask us to delete them.",
+      "crumb": "Privacy"
+    },
+    "credits": {
+      "path": "/credits",
+      "title": "Photo Credits",
+      "description": "Credits and sources of any stand-in photographs shown on this site.",
+      "crumb": "Photo credits",
+      "noindex": true
+    }
+  },
+  "keywords": "resort in Panshet, resort near Pune, Panshet resort, cottages near Pune, villa near Pune, weekend getaway near Pune, resort with pool near Pune, group stay near Pune",
+  "touristType": [
+    "Couples",
+    "Families",
+    "Groups of friends",
+    "Corporate groups"
+  ],
+  "structuredDataImages": [
+    "valley",
+    "cafe-treehouse",
+    "roof-terrace"
+  ],
+  "aiCrawlers": [
+    "GPTBot",
+    "OAI-SearchBot",
+    "ChatGPT-User",
+    "ClaudeBot",
+    "Claude-SearchBot",
+    "Claude-User",
+    "PerplexityBot",
+    "Google-Extended",
+    "Applebot-Extended",
+    "Bingbot"
+  ]
+}

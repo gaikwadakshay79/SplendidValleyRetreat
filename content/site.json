@@ -1,0 +1,46 @@
+{
+  "$comment": "The retreat itself: name, address, map, times and the links shown in the footer. Read by every page and by the build (SEO, sitemap, llms.txt).",
+  "name": "Splendid Valley Retreat",
+  "shortName": "SVR",
+  "place": "Panshet",
+  "url": "https://svrpanshet.com",
+  "locale": "en_IN",
+  "language": "en-IN",
+  "tagline": "Good food. Great view. Memories that stay.",
+  "closing": "Relax in nature. Indulge in goodness.",
+  "description": "Splendid Valley Retreat is a hillside stay in the Panshet forest at Vadghar, 47 km from Pune, with cottages, dormitories, a shared pool and Maharashtrian food included.",
+  "email": "swapnilagale26@gmail.com",
+  "checkIn": {
+    "shown": "1 pm",
+    "iso": "13:00"
+  },
+  "checkOut": {
+    "shown": "11 am",
+    "iso": "11:00"
+  },
+  "petsAllowed": true,
+  "amenities": [
+    "Shared swimming pool",
+    "Baby pool",
+    "Open-air café",
+    "Roof terrace",
+    "Treehouse deck",
+    "Free parking",
+    "Wi-Fi",
+    "Food package"
+  ],
+  "instagram": {
+    "url": "https://www.instagram.com/splendid_valley_retreat_/",
+    "handle": "@splendid_valley_retreat_"
+  },
+  "google": {
+    "rating": 4.9,
+    "count": 11,
+    "asOf": "December 2026",
+    "url": "https://maps.app.goo.gl/nbdXBECsJC5xMsHA7"
+  },
+  "booking": {
+    "$comment": "Web3Forms access key: enquiries are emailed to the inbox it belongs to. The key is public by design.",
+    "web3formsKey": "657c1eb1-cfbb-4a74-9da0-748dcac66bcd"
+  }
+}

@@ -3,7 +3,8 @@ import { contacts } from './contacts.ts';
 import { menu } from './menu.ts';
 import { policies } from './policies.ts';
 import { rooms } from './rooms.ts';
-import type { PageSeo } from './seo.ts';
+import { charges, fromPrice } from './charges.ts';
+import { seoExtras, type PageSeo } from './seo.ts';
 
 /**
  * Structured data (schema.org) for each page. scripts/postbuild.mjs writes it
@@ -13,6 +14,34 @@ import type { PageSeo } from './seo.ts';
 type Json = Record<string, unknown>;
 
 const tel = (phone: string) => phone.replace(/\s/g, '');
+
+/** Only prices the site itself shows: none while content/charges.json hides them. */
+function priceRange(): Json {
+  const prices = rooms.map(fromPrice).filter((price): price is number => price !== null);
+  if (!prices.length) return {};
+  return { priceRange: `${charges.currency} ${Math.min(...prices)}–${Math.max(...prices)}` };
+}
+
+/** Each room's starting price, as an offer of the retreat. */
+function offers(site: string): Json {
+  const priced = rooms.flatMap((room) => {
+    const price = fromPrice(room);
+    return price === null ? [] : [{ room, price }];
+  });
+  if (!priced.length) return {};
+  return {
+    makesOffer: priced.map(({ room, price }) => ({
+      '@type': 'Offer',
+      itemOffered: { '@type': 'HotelRoom', name: room.name, url: `${site}/rooms#${room.id}` },
+      priceSpecification: {
+        '@type': 'UnitPriceSpecification',
+        price,
+        priceCurrency: charges.currency,
+        unitText: charges.basis,
+      },
+    })),
+  };
+}
 
 function lodging(site: string): Json {
   return {
@@ -24,7 +53,7 @@ function lodging(site: string): Json {
     description: business.description,
     slogan: business.tagline,
     logo: `${site}/brand/logo.png`,
-    image: ['valley', 'cafe-treehouse', 'roof-terrace'].map((key) => `${site}/media/${key}-1200.jpg`),
+    image: seoExtras.structuredDataImages.map((key) => `${site}/media/${key}-1200.jpg`),
     telephone: tel(contacts[0].phone),
     email: business.email,
     address: {
@@ -37,16 +66,14 @@ function lodging(site: string): Json {
     },
     geo: { '@type': 'GeoCoordinates', ...business.geo },
     hasMap: business.mapUrl,
-    areaServed: [
-      { '@type': 'Place', name: 'Panshet' },
-      { '@type': 'City', name: 'Pune' },
-    ],
-    containedInPlace: { '@type': 'Place', name: 'Panshet, Pune district, Maharashtra' },
-    keywords:
-      'resort in Panshet, resort near Pune, Panshet resort, cottages near Pune, villa near Pune, weekend getaway near Pune, resort with pool near Pune, group stay near Pune',
-    touristType: ['Couples', 'Families', 'Groups of friends', 'Corporate groups'],
+    areaServed: business.areaServed.map((place) => ({ '@type': place.type, name: place.name })),
+    containedInPlace: { '@type': 'Place', name: business.region.name },
+    keywords: seoExtras.keywords,
+    touristType: seoExtras.touristType,
     sameAs: [business.instagram.url],
-    currenciesAccepted: 'INR',
+    currenciesAccepted: charges.currency,
+    ...priceRange(),
+    ...offers(site),
     checkinTime: business.checkIn.iso,
     checkoutTime: business.checkOut.iso,
     petsAllowed: business.petsAllowed,

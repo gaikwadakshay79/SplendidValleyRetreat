@@ -1,4 +1,4 @@
-import { bookingEndpoint, mainContact, siteConfig, web3formsKey, whatsappHref } from '@/config/site';
+import { bookingEndpoint, siteConfig, web3formsKey, whatsappMain } from '@/config/site';
 import type { BookingPayload, BookingResult } from '@/types';
 
 /**
@@ -28,7 +28,7 @@ function bookingMessage(payload: BookingPayload): string {
 
 /** A WhatsApp chat with the main contact, the enquiry already written out. */
 export const bookingWhatsApp = (payload: BookingPayload): string =>
-  whatsappHref(mainContact.phone, bookingMessage(payload));
+  whatsappMain(bookingMessage(payload));
 
 const WEB3FORMS_URL = 'https://api.web3forms.com/submit';
 const WEB3FORMS_TIMEOUT = 15_000;
