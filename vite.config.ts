@@ -36,6 +36,8 @@ function preloadDisplayFont(base: string): Plugin {
 
 interface ThemeFile {
   default: 'dark' | 'light' | 'system';
+  footerInLightTheme?: 'dark' | 'light';
+  lightEdges?: number;
   palettes: Record<'dark' | 'light', Record<string, string>>;
   brand: Record<string, string>;
 }
@@ -67,7 +69,15 @@ function themeFromContent(): Plugin {
       const css =
         `:root{${declarations(theme.brand)}}` +
         `:root[data-theme="dark"]{color-scheme:dark;${declarations(dark)}}` +
-        `:root[data-theme="light"]{color-scheme:light;${declarations(light)}}`;
+        `:root[data-theme="light"]{color-scheme:light;${declarations(light)}}` +
+        // The light theme keeps a deep green footer, so long pages end on solid ground.
+        (theme.footerInLightTheme === 'dark'
+          ? `:root[data-theme="light"] .site-footer{color-scheme:dark;${declarations(dark)};background:var(--color-paper);color:var(--color-ink-2)}`
+          : '') +
+        // On wide screens the cream beyond the content fades to a faint forest green, so the sides are not bare.
+        (theme.lightEdges
+          ? `@media (min-width:1500px){:root[data-theme="light"] body{background:linear-gradient(90deg,color-mix(in oklab,${dark.paper} ${theme.lightEdges * 100}%,${light.paper}),${light.paper} 18%,${light.paper} 82%,color-mix(in oklab,${dark.paper} ${theme.lightEdges * 100}%,${light.paper})) fixed,${light.paper}}}`
+          : '');
       const colours = JSON.stringify({ dark: dark.paper, light: light.paper });
       const pick =
         `(function(){var d=document.documentElement,t;d.classList.add('js');` +
