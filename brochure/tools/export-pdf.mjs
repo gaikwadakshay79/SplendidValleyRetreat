@@ -6,8 +6,8 @@
 //
 //   node brochure/tools/export-pdf.mjs
 //
-// Needs Playwright with Chromium (installed locally or globally), Python 3 with
-// Pillow and pikepdf (pip install pillow pikepdf).
+// Needs playwright-core and Google Chrome, and Python 3 with Pillow and pikepdf.
+// Set PYTHON to use a Python other than python3.
 import { createRequire } from 'node:module';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { dirname, join } from 'node:path';
@@ -15,11 +15,11 @@ import { mkdirSync, writeFileSync, rmSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
 
 // require() so a global install works too (NODE_PATH=$(npm root -g)).
-const { chromium } = createRequire(import.meta.url)('playwright');
+const { chromium } = createRequire(import.meta.url)('playwright-core');
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const url = pathToFileURL(join(root, 'index.html')).href;
-const browser = await chromium.launch();
+const browser = await chromium.launch({ channel: 'chrome' });
 
 // 1. Vector PDF for print.
 const printPath = join(root, 'Splendid-Valley-Retreat-Brochure-print.pdf');
@@ -53,6 +53,6 @@ const linksPath = join(out, 'links.json');
 writeFileSync(linksPath, JSON.stringify(links));
 
 // 3. The phone PDF, built from the page images.
-const r = spawnSync('python3', [join(root, 'tools', 'flatten.py'), out, join(root, 'Splendid-Valley-Retreat-Brochure.pdf')], { stdio: 'inherit' });
+const r = spawnSync(process.env.PYTHON ?? 'python3', [join(root, 'tools', 'flatten.py'), out, join(root, 'Splendid-Valley-Retreat-Brochure.pdf')], { stdio: 'inherit' });
 rmSync(linksPath);
 if (r.status !== 0) process.exit(r.status ?? 1);

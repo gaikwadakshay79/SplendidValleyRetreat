@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-48 -48 96 96" fill="none" stroke="black" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round">
+  <!-- The A-frames on the hillside -->
+  <g id="drawing-0" transform="rotate(-9)">
+    <path d="M-35 21Q-23-6-17-26L1 20 15-21 34 21M-38 22Q1 19 37 22M-25 20V3h15v17M-18 4v16M9 20V6h13v14M-16-25l9 3 12 30M-30 26h16m30 1h11"/>
+  </g>
+  <!-- Chai -->
+  <defs>
+  <g id="drawing-1" transform="rotate(14)">
+    <ellipse cy="-5" rx="22" ry="5"/>
+    <path d="M-22-5Q-22 22 0 21T22-5M22-2C42-10 36 12 19 12M-29 20Q-4 32 27 20M-8-15c7-6-6-9 2-16M4-13c9-8-6-12 4-21"/>
+  </g>
+  <!-- Pool -->
+  <g id="drawing-2" transform="rotate(-10)">
+    <path d="M-18 8v-28c0-11 12-10 12-1M8 8v-28c0-11 13-10 13 0M-17-11H8M-17-1H8M-32 13q8 7 16 0 8 7 16 0 8 7 16 0 8 7 16 0M-24 24q8 6 16 0 8 6 16 0 8 6 16 0"/>
+  </g>
+  <!-- Bonfire -->
+  <g id="drawing-3" transform="rotate(8)">
+    <path d="M-3 10C-25 6-17-12-12-17Q-12-9-6-8C-10-22 5-24 1-36Q16-25 10-13L17-18Q27 6 5 10C11 3 5-5 2-7Q-7 0-3 10ZM-24 14l46 15 2-6-45-15ZM-22 23l10-4m21-6 13-5 2 6-8 3m-20 6-16 6-2-6M-24-17l-3-5m46-6 3-4"/>
+  </g>
+  <!-- Music -->
+  <g id="drawing-4" transform="rotate(9)">
+    <path d="M-13 17v-36l35-9V9M-13-10l35-9"/>
+    <ellipse cx="-20" cy="18" rx="8" ry="6"/><ellipse cx="15" cy="11" rx="8" ry="6"/>
+    <path d="M-28-10l-5-2m9-6-4-5M20 24l4 5"/>
+  </g>
+  <!-- Hills at sunrise -->
+  <g id="drawing-5" transform="rotate(-7)">
+    <path d="M-41 13Q-24-13-15-7T9 14M-4 3Q13-18 22-9L40 11M-33 18q35-6 65-1M-14 25h27M-10-11a11 11 0 0 1 22-4M0-28v-6M-15-24l-5-5M16-25l4-5"/>
+  </g>
+  <!-- Barbecue skewers -->
+  <g id="drawing-6" transform="rotate(32)">
+    <path d="M-12-32v7m0 41v16M12-28v8m0 39v13M-21-24l17-1 1 12-18 1ZM-20-6l16-1 1 9-17 1ZM-21 9h18v8h-18ZM3-20h18v10H3ZM3-4l17-1 1 12H3ZM4 12l17 1-1 8H4Z"/>
+  </g>
+  <!-- Poolside parasol -->
+  <g id="drawing-7" transform="rotate(13)">
+    <path d="M-34-5Q-29-26 0-26T34-5Q24-11 17-4 7-11 0-4-9-11-17-4-24-11-34-5ZM-17-5Q-16-19 0-26 15-21 17-5M0-32v57M-21 26q21-5 43 0"/>
+  </g>
+  <!-- Treehouse and ladder -->
+  <g id="drawing-8" transform="rotate(-5)">
+    <path d="M-22-5l19-15L16-6M-17-8V6h29V-8M-23 7h45M-9 7l-3 24M3 7 0 31M-9 15H2M-11 23H1M-24-10q-12-13 3-19 7-13 20-2Q16-41 21-24q17 7 2 21M16 8l4 21M-7 6V-5h7V6"/>
+  </g>
+  <!-- Welcome drink -->
+  <g id="drawing-9" transform="rotate(12)">
+    <path d="M-18-17h36l-6 45h-24ZM-15-4q8-4 15 0t15 0M4 5l7-35 13-4M-8-17a12 12 0 1 0-13 12M-20-17l-4-10M-5 9l2 2m8 5 1-1"/>
+  </g>
+  <!-- Badminton -->
+  <g id="drawing-10" transform="rotate(34)">
+    <ellipse cy="-11" rx="18" ry="22"/>
+    <path d="M0 11v25M-3 22v13h6V22M-7-29V8M1-32v42M9-28V6M-16-20h31M-17-11h34M-16-2h32M22 13l9-16 9 9-12 12q-9 2-6-5Z"/>
+  </g>
+  <!-- A tent on the terrace -->
+  <g id="drawing-11" transform="rotate(-11)">
+    <path d="M-36 18-12-19 14 18ZM-12-19l25-4 23 36-22 5M-23 17l11-21 1 21M-17-26l5 7 5-8M19-29l-6 6M-33 26l20-1M22 23l6-1"/>
+  </g>
+  <!-- Supper -->
+  <g id="drawing-12" transform="rotate(11)">
+    <path d="M-31 4h62Q20 26 0 25T-31 4ZM-25 2q-3-11 8-11 3-9 12-5 10-7 16 1 12-1 13 14M14-12l14-18q8-4 5 4L21-7M-10 13h19M-19-18l-5-7M-9-23l1-7"/>
+  </g>
+  <!-- Waterfall -->
+  <g id="drawing-13" transform="rotate(-7)">
+    <path d="M-30-16q12-14 23-8h22l14 13M-27-13h12l-5 15 6 3-7 12M24-8h-7l4 15-5 1 4 9M-8-22q3 12-2 32M2-16V4M9-23Q6-5 11 11M-34 20q9-8 17 0 10-7 18 0 9-7 17 0 8-8 15 0M-13 28H9"/>
+  </g>
+  <!-- Camera -->
+  <g id="drawing-14" transform="rotate(-14)">
+    <path d="M-30-13h15l5-9h20l6 9h14v36h-60ZM-26-18h6M17-5h6"/>
+    <circle cy="4" r="12"/><path d="M-6 3q0-5 5-5M24-22l5-7M31-18l6-2"/>
+  </g>
+  <!-- Starlit evenings -->
+  <g id="drawing-15" transform="rotate(13)">
+    <path d="M-1-27C-37-25-35 27 0 26Q22 26 27 4C7 17-13-7-1-27ZM16-29q0 13 11 13-11 1-11 12-1-11-11-12 10-1 11-13ZM-36 4h8m-4-4v8"/>
+  </g>
+  </defs>
+</svg>
