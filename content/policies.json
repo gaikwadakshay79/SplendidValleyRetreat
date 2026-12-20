@@ -1,5 +1,5 @@
 {
-  "$comment": "Booking terms and the questions guests ask. The FAQ and the Terms page both read \"terms\", so the two never disagree. An FAQ answer is either written out (\"answer\") or made of terms (\"terms\": [\"change\", \"closure\"]). Words in {braces} are filled in from site.json and location.json: {checkIn}, {checkOut}, {driveKm}, {driveFrom}, {driveTime}.",
+  "$comment": "Booking terms and the questions guests ask. The FAQ and the Terms page both read \"terms\", so the two never disagree. An FAQ answer is either written out (\"answer\") or made of terms (\"terms\": [\"change\", \"closure\"]). Words in {braces} are filled in from site.json and location.json: {checkIn}, {checkOut}, {driveFrom}, {driveTime}.",
   "terms": {
     "times": "Check in from {checkIn}. Check out by {checkOut} the next day, after breakfast.",
     "rates": "Rates depend on the room, your dates and how many of you come, so we quote them when you send your dates or call. Every stay includes the food package: welcome drink, evening tea and snacks, barbecue, unlimited dinner and breakfast. Extra guests sleep on an added mattress.",
@@ -17,8 +17,8 @@
     { "question": "Can we change our dates?", "terms": ["change", "closure"] },
     { "question": "Are children and pets welcome?", "terms": ["guests"] },
     {
-      "question": "How far is it from Pune, and how do we get there?",
-      "answer": "The retreat is at Vadghar on the Panshet backwaters, {driveKm} km from {driveFrom}, {driveTime} by road. Parking is free. Open the map for directions."
+      "question": "How long is the drive from Pune?",
+      "answer": "Allow about {driveTime} to drive from {driveFrom} to Vadghar on the Panshet backwaters. Travel time varies with your starting point and traffic. Parking is free. Open the map for directions."
     },
     {
       "question": "Is it good for couples, families and groups?",

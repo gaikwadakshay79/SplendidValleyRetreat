@@ -59,7 +59,7 @@ if (!errors.length) {
   } catch {
     error('site.json', `"url" must be a full address such as https://svrpanshet.com.`);
   }
-  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(site.email ?? '')) error('site.json', `"email" does not look like an email address.`);
+  if (site.email && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(site.email)) error('site.json', `"email" does not look like an email address.`);
   const { geo } = content['location.json'];
   if (!(Math.abs(geo?.latitude) <= 90 && Math.abs(geo?.longitude) <= 180)) error('location.json', '"geo" needs a latitude and longitude.');
 

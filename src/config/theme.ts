@@ -13,17 +13,17 @@ const tokens = (name: ThemeName) => {
   const p = palettes[name];
   const at = (key: string, fallback: string) => p[key] ?? fallback;
   return {
-    paper: at('paper', '#05170e'),
-    paper2: at('paper-2', '#0a2116'),
-    paper3: at('paper-3', '#122d1f'),
-    ink: at('ink', '#f6f0e0'),
-    ink2: at('ink-2', '#d3ceba'),
-    muted: at('muted', '#a0a48f'),
-    rule: at('rule', '#1e3729'),
-    field: at('field', '#6e806a'),
-    accent: at('accent', '#e3b662'),
-    error: at('error', '#f68675'),
-    success: at('success', '#7ccd8e'),
+    paper: at('paper', '#0b211d'),
+    paper2: at('paper-2', '#12312b'),
+    paper3: at('paper-3', '#1c4038'),
+    ink: at('ink', '#faf7ed'),
+    ink2: at('ink-2', '#d4e1d9'),
+    muted: at('muted', '#a9bfb5'),
+    rule: at('rule', '#29483f'),
+    field: at('field', '#829e91'),
+    accent: at('accent', '#efbf72'),
+    error: at('error', '#ff9d89'),
+    success: at('success', '#8ddca9'),
   };
 };
 

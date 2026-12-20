@@ -54,12 +54,14 @@ export function Footer() {
                   Instagram
                 </a>
               </li>
-              <li>
-                <a className="foot-link min-w-0 break-all" href={`mailto:${email}`}>
-                  <GmailIcon size={18} />
-                  {email}
-                </a>
-              </li>
+              {email && (
+                <li>
+                  <a className="foot-link min-w-0 break-all" href={`mailto:${email}`}>
+                    <GmailIcon size={18} />
+                    {email}
+                  </a>
+                </li>
+              )}
             </ul>
           </div>
 

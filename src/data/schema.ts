@@ -55,7 +55,7 @@ function lodging(site: string): Json {
     logo: `${site}/brand/logo.png`,
     image: seoExtras.structuredDataImages.map((key) => `${site}/media/${key}-1200.jpg`),
     telephone: tel(contacts[0].phone),
-    email: business.email,
+    email: business.email || undefined,
     address: {
       '@type': 'PostalAddress',
       streetAddress: business.address.line,

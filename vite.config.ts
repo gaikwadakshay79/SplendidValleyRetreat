@@ -68,7 +68,7 @@ function themeFromContent(): Plugin {
       const { dark, light } = theme.palettes;
       const css =
         `:root{${declarations(theme.brand)}}` +
-        `:root[data-theme="dark"]{color-scheme:dark;${declarations(dark)}}` +
+        `:root[data-theme="dark"], :root[data-theme="light"] .card-print__head{color-scheme:dark;${declarations(dark)}}` +
         `:root[data-theme="light"]{color-scheme:light;${declarations(light)}}` +
         // The light theme keeps a deep green footer, so long pages end on solid ground.
         (theme.footerInLightTheme === 'dark'

@@ -166,7 +166,7 @@ const llms = [
   `> ${business.description}`,
   '',
   `${business.name} (${business.shortName}) is a forest resort at ${business.address.line}, ${business.address.town}, Pune district, Maharashtra ${business.address.postcode}, India: ` +
-    `${business.drive.km} km from ${business.drive.from}, ${business.drive.time} by road. It suits couples, families and groups looking for a weekend getaway, ` +
+    `about a ${business.drive.time.toLowerCase()} drive from ${business.drive.from}. It suits couples, families and groups looking for a weekend getaway, ` +
     `a resort with a swimming pool, or cottages and villas near Pune. Rated ${business.google.rating} on Google (${business.google.count} reviews, ${business.google.asOf}).`,
   '',
   `- Check in ${business.checkIn.shown}, check out ${business.checkOut.shown}. Children and pets welcome.`,

@@ -20,28 +20,28 @@
    ------------------------------------------------------------------ */
 @theme static {
   --color-*: initial;
-  --color-paper: oklch(18.5% 0.032 160);
-  --color-paper-2: oklch(22.5% 0.037 160);
-  --color-paper-3: oklch(27% 0.042 160);
-  --color-ink: oklch(95.5% 0.022 88);
-  --color-ink-2: oklch(85% 0.028 95);
-  --color-muted: oklch(71% 0.03 115);
-  --color-rule: oklch(31% 0.04 158);
-  --color-rule-2: oklch(39% 0.042 155);
-  --color-field: oklch(58% 0.04 140);
-  --color-accent: oklch(80% 0.115 82);
-  --color-accent-hi: oklch(86% 0.11 86);
-  --color-accent-ink: oklch(21% 0.04 90);
-  --color-focus: oklch(86% 0.11 86);
-  --color-error: oklch(74% 0.14 30);
-  --color-success: oklch(78% 0.12 150);
-  --color-slot: oklch(27% 0.042 160);
-  --color-cream: oklch(94.5% 0.035 86);
-  --color-cream-2: oklch(89% 0.045 84);
-  --color-cream-rule: oklch(80% 0.06 82);
-  --color-forest: oklch(27% 0.05 158);
-  --color-bark: oklch(36% 0.07 45);
-  --color-bronze: oklch(48% 0.08 70);
+  --color-paper: #0b211d;
+  --color-paper-2: #12312b;
+  --color-paper-3: #1c4038;
+  --color-ink: #faf7ed;
+  --color-ink-2: #d4e1d9;
+  --color-muted: #a9bfb5;
+  --color-rule: #29483f;
+  --color-rule-2: #46675b;
+  --color-field: #829e91;
+  --color-accent: #efbf72;
+  --color-accent-hi: #fbd490;
+  --color-accent-ink: #241c0e;
+  --color-focus: #fbd490;
+  --color-error: #ff9d89;
+  --color-success: #8ddca9;
+  --color-slot: #1c4038;
+  --color-cream: #fbefd8;
+  --color-cream-2: #f2dfbb;
+  --color-cream-rule: #d8bf97;
+  --color-forest: #143d33;
+  --color-bark: #783e28;
+  --color-bronze: #834c1c;
   --color-transparent: transparent;
   --color-current: currentColor;
 
@@ -151,6 +151,38 @@
 @layer components {
   /* One container, capped and centred: at 1920 the gutters grow, the measure does not. */
   .shell { width: 100%; max-width: var(--container); margin-inline: auto; padding-inline: var(--gutter); }
+
+  #root { position: relative; isolation: isolate; }
+  .margin-doodles { display: none; }
+  @media (width > 60rem) {
+    .margin-doodles {
+      display: block;
+      position: absolute;
+      top: 0;
+      left: 0;
+      z-index: -1;
+      pointer-events: none;
+      width: max(52px, calc((100% - var(--container)) / 2 + 44px));
+      height: 100%;
+      color: var(--color-ink);
+      opacity: 0.22;
+    }
+    .margin-doodles--right { left: auto; right: 0; scale: -1 1; }
+  }
+  @media (22.5rem <= width <= 60rem) {
+    .stage-hero__copy::after {
+      content: "";
+      position: absolute;
+      top: calc(var(--space-md) + 1.5rem);
+      right: 0;
+      width: 56px;
+      height: 56px;
+      pointer-events: none;
+      background: var(--color-ink);
+      opacity: 0.42;
+      mask: url("../assets/brand/retreat-doodles.svg") center / contain no-repeat;
+    }
+  }
 
   .section { padding-block: calc(var(--section-gap) / 2); }
   .section--s { padding-block: calc(var(--section-gap-s) / 2); }
@@ -550,19 +582,34 @@
   .num .u, .u { color: var(--color-muted); font-size: 0.75em; font-weight: 300; }
 
   /* Home hero: words on plain ground, the point cloud beside them. */
-  .stage-hero { position: relative; display: flex; align-items: center; min-height: max(100svh, 700px); isolation: isolate; overflow: clip; touch-action: pan-y pinch-zoom; }
+  .stage-hero { --copy-width: 520px; position: relative; display: flex; align-items: center; isolation: isolate; overflow: clip; touch-action: pan-y pinch-zoom; }
   .stage-hero h1 { max-width: 12ch; font-size: clamp(2.75rem, 5.4vw, 5.25rem); line-height: 1; }
-  .stage-hero__copy { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-lg); max-width: 520px; padding-block: calc(var(--header-h) + var(--space-lg)) calc(var(--contact-bar-h) + var(--space-lg)); }
+  .stage-hero__copy { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-lg); max-width: var(--copy-width); padding-block: calc(var(--header-h) + var(--space-xl)) var(--space-xl); }
   .cloud { position: absolute; inset: 0; z-index: -1; }
   .cloud__canvas, .cloud--photo img { width: 100%; height: 100%; object-fit: cover; }
-  .cloud__canvas { -webkit-mask: linear-gradient(to right, transparent 24%, var(--color-ink) 50%), linear-gradient(to top, transparent 4%, var(--color-ink) 26%); mask: linear-gradient(to right, transparent 24%, var(--color-ink) 50%), linear-gradient(to top, transparent 4%, var(--color-ink) 26%); -webkit-mask-composite: source-in; mask-composite: intersect; }
+  @media (width > 60rem) {
+    .stage-hero + .section { padding-top: clamp(40px, 4vw, 56px); }
+    .cloud__canvas, .cloud__still {
+      mask: linear-gradient(to right, transparent 24%, var(--color-ink) 50%),
+            linear-gradient(to top, transparent, var(--color-ink) var(--space-xl));
+      mask-composite: intersect;
+    }
+  }
   .cloud--photo { opacity: 0.4; }
   .cloud__canvas { opacity: 0; transition: opacity 900ms var(--ease-out); }
   .cloud__canvas[data-ready] { opacity: 1; }
-  /* Lets the moving view be stopped (WCAG 2.2.2). The words' column keeps its clicks; the rest of the row lets them through to the button. */
-  .stage-hero > .shell { pointer-events: none; }
-  .stage-hero__copy { pointer-events: auto; }
-  .cloud__pause { position: absolute; right: var(--gutter); bottom: calc(var(--contact-bar-h) + var(--space-md)); z-index: 1; }
+  [data-theme="light"] .stage-hero .lead { color: var(--color-ink); }
+  /* Keep the light hero photograph clear of the copy and navigation. */
+  [data-theme="light"] .cloud :is(.cloud__canvas, .cloud__still) { mask: none; }
+  [data-theme="light"] .cloud--photo { opacity: 1; }
+  [data-theme="light"] .cloud::after { display: none; }
+  [data-theme="light"] .site-header:has(+ #main .stage-hero) { background: var(--color-paper); }
+  @media (width > 60rem) {
+    [data-theme="light"] .cloud {
+      --photo-start: calc(max(0px, (100% - var(--container)) / 2) + var(--gutter) + var(--copy-width) + var(--space-lg));
+      clip-path: ellipse(calc(100% - var(--photo-start)) 140% at 100% 50%);
+    }
+  }
   .cloud::after { content: ""; position: absolute; inset: 0 0 auto; height: calc(var(--header-h) * 2); background: linear-gradient(to bottom, var(--scrim), var(--scrim-none)); pointer-events: none; }
   .callout { position: absolute; left: 0; top: 0; opacity: 0; pointer-events: none; }
   .callout::before { content: ""; position: absolute; left: 0; bottom: 0; width: 1px; height: 64px; background: var(--color-ink-2); }
@@ -580,7 +627,6 @@
     .stage-hero { flex-direction: column; align-items: stretch; min-height: 0; padding-bottom: 0; }
     .stage-hero__copy { max-width: none; padding-block: calc(var(--header-h) + var(--space-xl)) 0; }
     .cloud { position: relative; inset: auto; z-index: 0; height: min(56svh, 460px); }
-    .cloud__pause { bottom: var(--space-md); }
     .cloud__canvas { -webkit-mask: linear-gradient(to top, transparent 2%, var(--color-ink) 22%, var(--color-ink) 82%, transparent); mask: linear-gradient(to top, transparent 2%, var(--color-ink) 22%, var(--color-ink) 82%, transparent); }
   }
   @media (max-width: 40rem) {
@@ -726,12 +772,7 @@
 
   /* Home hero: the drone photograph shows at once; the moving scene fades in over it. */
   .cloud__still, .cloud__still img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 72% 50%; }
-  .cloud__still {
-    transition: opacity 900ms var(--ease-out);
-    -webkit-mask: linear-gradient(to right, transparent 24%, var(--color-ink) 50%), linear-gradient(to top, transparent 4%, var(--color-ink) 26%);
-    mask: linear-gradient(to right, transparent 24%, var(--color-ink) 50%), linear-gradient(to top, transparent 4%, var(--color-ink) 26%);
-    -webkit-mask-composite: source-in; mask-composite: intersect;
-  }
+  .cloud__still { transition: opacity 900ms var(--ease-out); }
   .cloud__still img { filter: saturate(0.85) contrast(1.04); }
   .cloud__canvas { position: relative; }
   .cloud:has(.cloud__canvas[data-ready]) .cloud__still { opacity: 0; }
@@ -1010,7 +1051,16 @@
     background: radial-gradient(120% 90% at 50% 40%, var(--color-paper-3), var(--color-paper-2));
     color: var(--color-accent);
   }
-  .room-art__icon { width: clamp(88px, 22%, 132px); height: auto; stroke-width: 1; }
+  .room-sketch {
+    --sketch-roof: color-mix(in srgb, var(--color-accent) 35%, var(--color-paper-2));
+    --sketch-glass: color-mix(in srgb, var(--color-ink) 19%, var(--color-paper-3));
+    --sketch-ochre: color-mix(in srgb, var(--color-accent) 54%, var(--color-cream));
+    position: absolute; inset: 0; width: 100%; height: 100%;
+    color: var(--color-ink);
+  }
+  [data-theme="dark"] .room-sketch {
+    --sketch-ochre: color-mix(in srgb, var(--color-accent) 46%, var(--color-paper-2));
+  }
   .room-art__note {
     position: absolute; left: var(--space-sm); bottom: var(--space-sm); padding: var(--space-3xs) var(--space-sm);
     border-radius: var(--radius-pill); background: var(--scrim); color: var(--color-ink-2); font-size: var(--text-xs);

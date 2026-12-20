@@ -263,13 +263,15 @@ export function BookingForm({ initialRoom }: BookingFormProps) {
           </Link>
           .
         </p>
-        <p className="label">
-          Prefer email? Write to{' '}
-          <a className="link" href={`mailto:${siteConfig.email}`}>
-            {siteConfig.email}
-          </a>
-          .
-        </p>
+        {siteConfig.email && (
+          <p className="label">
+            Prefer email? Write to{' '}
+            <a className="link" href={`mailto:${siteConfig.email}`}>
+              {siteConfig.email}
+            </a>
+            .
+          </p>
+        )}
       </div>
     </form>
   );
