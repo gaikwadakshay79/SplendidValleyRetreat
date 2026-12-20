@@ -34,3 +34,9 @@ shots/
 
 # 360° stitching work files
 stitch-work/
+
+# Agent skills: restored from skills-lock.json by scripts/claude-session-setup.sh
+.agents/
+.claude/skills/*
+!.claude/skills/graphify/
+graphify-out/

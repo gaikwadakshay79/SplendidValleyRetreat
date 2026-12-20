@@ -4,7 +4,7 @@
  *
  * It checks that every file is valid JSON, that pictures, icons and rooms
  * named in one file exist where they are defined, that phone numbers and
- * prices look right, and that search titles and descriptions are a sensible
+ * prices look right, that links are https, phone, mail or on-site, and that search titles and descriptions are a sensible
  * length. Problems that would break the site are errors; the rest are warnings.
  *
  * Usage: npm run check:content
@@ -122,6 +122,18 @@ if (!errors.length) {
     if (page.image) imageOk('seo.json', key, page.image);
   }
   seo.structuredDataImages.forEach((key) => imageOk('seo.json', 'structuredDataImages', key));
+
+  // Links: every address a visitor can open must be https, a phone or mail link, or a path
+  // on this site. A javascript: or plain http address in a JSON file would end up in an <a href>.
+  const safeLink = /^(https:\/\/|tel:|mailto:|\/(?!\/))/i;
+  const visit = (file, where, value) => {
+    if (Array.isArray(value)) value.forEach((item, index) => visit(file, `${where}[${index}]`, item));
+    else if (value && typeof value === 'object') for (const [key, item] of Object.entries(value)) visit(file, where ? `${where}.${key}` : key, item);
+    else if (typeof value === 'string' && /(^|\.)(url|href|link|source|mapUrl)$/i.test(where) && value && !safeLink.test(value)) {
+      error(file, `${where}: "${value}" must start with https://, tel:, mailto: or /.`);
+    }
+  };
+  for (const [file, data] of Object.entries(content)) visit(file, '', data);
 
   // Theme
   const theme = content['theme.json'];
