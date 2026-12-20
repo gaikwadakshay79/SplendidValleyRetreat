@@ -21,7 +21,7 @@ python brochure/tools/fonts.py           # only to cut the fonts again
 `art/` holds the website's own drawings: its icons, the room drawings from
 `RoomSketch.tsx` and `retreat-doodles.svg`.
 
-The doodle frame is drawn by the script at the end of the page: random sizes, kept clear of the words and pictures, faint towards the middle.
+The doodles along the bottom of the cover are drawn by the script at the end of the page, clear of the words and the edge.
 
 Text is never smaller than 17 px on the 794 px page, so a page picture stays readable on a phone.
 

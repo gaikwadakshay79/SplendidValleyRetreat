@@ -1,12 +1,13 @@
 """Builds brochure/index.html from brochure/brochure.src.html.
 
 It inlines the drawings in art/ (copied from the website: its icons, its room
-drawings and its doodles) and draws the QR codes, so the page opens from disk with no network and prints the same everywhere.
+drawings and its doodles) and draws the QR codes, so the page opens from disk
+with no network and prints the same everywhere.
 
     pip install qrcode
     python brochure/tools/build.py
 
-Tags: {{ICON|name}}  {{ROOM|id}}  {{DOODLE|number}}
+Tags: {{ICON|name}}  {{ROOM|id}}
       {{QR|label|url}}  {{STAG}}
 """
 import pathlib
@@ -15,6 +16,7 @@ import re
 import qrcode
 
 HERE = pathlib.Path(__file__).resolve().parent.parent
+
 
 def read(path):
     return (HERE / path).read_text(encoding='utf-8')
@@ -31,10 +33,6 @@ def icon(name):
 def sprite():
     return ('<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>%s</defs></svg>'
             % re.sub(r'</?defs>', '', inner(read('art/doodles.svg'))))
-
-
-def doodle(n):
-    return '<svg class="doodle" viewBox="-48 -48 96 96" aria-hidden="true"><use href="#drawing-%s"/></svg>' % n
 
 
 def qr(label, url):
@@ -54,8 +52,7 @@ def stag():
         re.search(r'viewBox="([^"]+)"', svg).group(1), paths)
 
 
-TAGS = {'ICON': icon, 'ROOM': lambda n: read('art/rooms/%s.svg' % n).strip(), 'DOODLE': doodle,
-        'QR': qr, 'STAG': stag, 'SPRITE': sprite}
+TAGS = {'ICON': icon, 'ROOM': lambda n: read('art/rooms/%s.svg' % n).strip(), 'QR': qr, 'STAG': stag, 'SPRITE': sprite}
 
 
 def main():

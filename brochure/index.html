@@ -41,7 +41,7 @@ b { color: var(--ink); font-weight: 600; }
 .brand { display: flex; align-items: center; gap: 12px; color: var(--ink); font-family: Head, sans-serif; font-size: 21px; letter-spacing: -.02em; }
 .stag { width: 34px; height: 38px; color: var(--accent); }
 .ic { flex: none; width: 26px; height: 26px; stroke: var(--accent); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
-.frame, .doodle { stroke: var(--accent); stroke-width: 2.7; stroke-linecap: round; stroke-linejoin: round; }
+.frame { stroke: var(--accent); stroke-width: 2.7; stroke-linecap: round; stroke-linejoin: round; }
 .room-sketch { width: 100%; height: auto; color: var(--ink); stroke: var(--ink);
   --color-paper: #faf9f3; --color-paper-2: #f0f2e9; --color-paper-3: #e2e9df; --color-accent: #88501e;
   --sketch-roof: #ccb99e; --sketch-glass: #bac6bc; --sketch-ochre: #bd9a74; }
@@ -83,8 +83,8 @@ b { color: var(--ink); font-weight: 600; }
 .page > .side { position: absolute; left: 0; top: 0; bottom: 0; width: 270px; background-size: cover; }
 .with-side { padding-left: 312px; }
 .with-side h1 { font-size: 58px; }
-.meal { display: grid; grid-template-columns: 76px 1fr; gap: 18px; padding: 16px 0; border-bottom: 1px solid var(--rule); }
-.meal .doodle { width: 76px; height: 76px; }
+.meal { display: grid; grid-template-columns: 44px 1fr; gap: 18px; padding: 16px 0; border-bottom: 1px solid var(--rule); }
+.meal .ic { width: 44px; height: 44px; stroke-width: 1.2; }
 .meal:last-child { border: 0; }
 .meal .when { color: var(--accent); font-weight: 400; }
 .meal p { margin-top: 4px; font-size: 18px; }
@@ -232,7 +232,7 @@ b { color: var(--ink); font-weight: 600; }
       <p class="rate"><strong>₹2,500</strong> per person, per night</p>
     </article>
   </div>
-  <div class="strip"><b>The price includes your meals.</b> Children 6 to 12 pay ₹1,000, and above 12 pay ₹1,500. Every room has an attached bathroom and Wi-Fi.</div>
+  <div class="strip"><b>The price includes your meals.</b> Children 6 to 12 pay ₹1,000, and above 12 pay ₹1,500. Every room has AC, an attached bathroom and Wi-Fi.</div>
 </section>
 
 <section class="page">
@@ -257,10 +257,10 @@ b { color: var(--ink); font-weight: 600; }
   <div class="side" role="img" aria-label="The barbecue at night below the treehouse" style="background-image: url(img/bbq.jpg); background-position: 48% 50%"></div>
   <h1>Your meals</h1>
   <p class="lead">Tea, dinner and breakfast included.</p>
-  <div class="meal"><svg class="doodle" viewBox="-48 -48 96 96" aria-hidden="true"><use href="#drawing-1"/></svg><div><h3>Evening tea <span class="when">5 pm</span></h3><p>Tea with kanda bhaji, batata bhaji and batata wada.</p></div></div>
-  <div class="meal"><svg class="doodle" viewBox="-48 -48 96 96" aria-hidden="true"><use href="#drawing-12"/></svg><div><h3>Unlimited dinner <span class="when">8:30 pm</span></h3><p><b>Veg thali:</b> paneer masala, sukki bhaji, dal, rice, chapati or bhakri, sweet, papad, pickle.</p><p><b>Chicken thali:</b> chicken masala, sukka, rassa, alani, dal, rice, chapati or bhakri, sweet, papad, pickle.</p></div></div>
-  <div class="meal"><svg class="doodle" viewBox="-48 -48 96 96" aria-hidden="true"><use href="#drawing-5"/></svg><div><h3>Breakfast <span class="when">9 am</span></h3><p>Pohe, upma or idli with chutney, and tea or coffee.</p></div></div>
-  <div class="meal"><svg class="doodle" viewBox="-48 -48 96 96" aria-hidden="true"><use href="#drawing-6"/></svg><div><h3>On request</h3><p>Barbecue at an extra charge, lunch, and Jain or special diets. Dishes can change with what is available.</p></div></div>
+  <div class="meal"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 11h11v4.5a4.5 4.5 0 0 1-4.5 4.5h-2A4.5 4.5 0 0 1 5 15.5z"/><path d="M16 12.5h1.5a2.25 2.25 0 0 1 0 4.5H16"/><path d="M8.5 3.5c-.8.8-.8 1.7 0 2.5s.8 1.7 0 2.5M12.5 3.5c-.8.8-.8 1.7 0 2.5s.8 1.7 0 2.5"/></svg><div><h3>Evening tea <span class="when">5 pm</span></h3><p>Tea with kanda bhaji, batata bhaji and batata wada.</p></div></div>
+  <div class="meal"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 14h19a9.5 4.5 0 0 1-19 0z"/><path d="M5.5 14a3 3 0 0 1 6 0M12.5 14a3 3 0 0 1 6 0"/><path d="M8.5 4.5c-.6.6-.6 1.4 0 2s.6 1.4 0 2M15.5 4.5c-.6.6-.6 1.4 0 2s.6 1.4 0 2"/></svg><div><h3>Unlimited dinner <span class="when">8:30 pm</span></h3><p><b>Veg thali:</b> paneer masala, sukki bhaji, dal, rice, chapati or bhakri, sweet, papad, pickle.</p><p><b>Chicken thali:</b> chicken masala, sukka, rassa, alani, dal, rice, chapati or bhakri, sweet, papad, pickle.</p></div></div>
+  <div class="meal"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 12.5h17a8.5 7 0 0 1-17 0z"/><path d="M12 3.5v3M7 5.5l1.5 2M17 5.5l-1.5 2"/></svg><div><h3>Breakfast <span class="when">9 am</span></h3><p>Pohe, upma or idli with chutney, and tea or coffee.</p></div></div>
+  <div class="meal"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 20.5l17-17"/><circle cx="8.5" cy="15.5" r="2.25"/><circle cx="12" cy="12" r="2.25"/><circle cx="15.5" cy="8.5" r="2.25"/></svg><div><h3>On request</h3><p>Barbecue at an extra charge, lunch, and Jain or special diets. Dishes can change with what is available.</p></div></div>
 </section>
 
 <section class="page with-side">
@@ -307,9 +307,9 @@ b { color: var(--ink); font-weight: 600; }
 </section>
 
 <script>
-/* Frames each page with doodles of random sizes, fading towards the middle.
+/* Doodles of random sizes along the bottom of the cover, fading upwards.
    They keep clear of the page edge, of each other and of everything on the page.
-   The seed is fixed, so every export comes out the same. The cover has them along the bottom only. */
+   The seed is fixed, so every export comes out the same. */
 const SIZE = 794, EDGE = 12, GAP = 9, REACH = 150, MOTIFS = 16;
 function random(seed) {
   return () => { seed = (seed + 0x6d2b79f5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
@@ -317,23 +317,17 @@ function random(seed) {
 function busy(page) {
   const box = page.getBoundingClientRect(), k = box.width / SIZE, found = [];
   const add = (r) => found.push([(r.left - box.left) / k, (r.top - box.top) / k, (r.right - box.left) / k, (r.bottom - box.top) / k]);
-  page.querySelectorAll('.side, .photo, .mosaic, .art, .code, .button, .ic, .doodle, .stag, .soon, .qr').forEach((e) => add(e.getBoundingClientRect()));
+  page.querySelectorAll('.photo, .code, .button').forEach((e) => add(e.getBoundingClientRect()));
   const texts = document.createTreeWalker(page, NodeFilter.SHOW_TEXT), range = document.createRange();
   while (texts.nextNode()) if (texts.currentNode.data.trim()) { range.selectNodeContents(texts.currentNode); [...range.getClientRects()].forEach(add); }
-  page.querySelectorAll('.steps, .meal, .times, .people, .web, .strip, .rows article').forEach((e) => {
-    const r = e.getBoundingClientRect(), s = getComputedStyle(e);
-    if (parseFloat(s.borderTopWidth)) add({ left: r.left, right: r.right, top: r.top, bottom: r.top + 1 });
-    if (parseFloat(s.borderBottomWidth)) add({ left: r.left, right: r.right, top: r.bottom - 1, bottom: r.bottom });
-  });
   return found;
 }
-function frame(page, n) {
-  const rnd = random(n * 97 + 5), taken = busy(page), placed = [], cover = page.classList.contains('cover');
-  const left = page.classList.contains('with-side') ? 270 : 0;
+function doodles(page) {
+  const rnd = random(5), taken = busy(page), placed = [];
   const sizes = Array.from({ length: 900 }, () => 6 + 20 * rnd() ** 1.7).sort((a, b) => b - a);
   for (const r of sizes) for (let go = 0; go < 60; go++) {
-    const x = left + EDGE + r + rnd() * (SIZE - left - 2 * (EDGE + r)), y = EDGE + r + rnd() * (SIZE - 2 * (EDGE + r));
-    const edge = (cover ? SIZE - y : Math.min(x - left, y, SIZE - x, SIZE - y)), m = Math.floor(rnd() * MOTIFS);
+    const x = EDGE + r + rnd() * (SIZE - 2 * (EDGE + r)), y = EDGE + r + rnd() * (SIZE - 2 * (EDGE + r));
+    const edge = SIZE - y, m = Math.floor(rnd() * MOTIFS);
     if (edge > REACH) continue;
     if (taken.some(([a, b, c, d]) => Math.hypot(x - Math.max(a, Math.min(x, c)), y - Math.max(b, Math.min(y, d))) < r + GAP)) continue;
     if (placed.some((p) => Math.hypot(x - p.x, y - p.y) < (p.m === m ? Math.max(80, r + p.r + 3) : r + p.r + 3))) continue;
@@ -345,7 +339,7 @@ function frame(page, n) {
 }
 addEventListener('load', async () => {
   await document.fonts.ready;
-  document.querySelectorAll('.page').forEach(frame);
+  doodles(document.querySelector('.cover'));
   document.documentElement.dataset.framed = '';
 });
 </script>
