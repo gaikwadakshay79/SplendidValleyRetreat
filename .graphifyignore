@@ -1,0 +1,11 @@
+.claude/
+.agents/
+node_modules/
+dist/
+media/
+public/
+marketing/
+icons/
+graphify-out/
+.taste-skill/
+.hallmark/
