@@ -1,6 +1,7 @@
-import { useId, useState, type FormEvent, type ReactElement, type SyntheticEvent } from 'react';
+import { useEffect, useId, useRef, useState, type FormEvent, type ReactElement, type SyntheticEvent } from 'react';
 import { Link } from 'react-router-dom';
 import { WhatsAppIcon } from '@/components/brand/BrandIcons';
+import { StayDates } from '@/components/sections/StayDates';
 import { siteConfig } from '@/config/site';
 import { useRooms } from '@/hooks/useContent';
 import { bookingWhatsApp, copyToDesk, isPhone } from '@/lib/booking';
@@ -20,21 +21,15 @@ const shown = new Intl.DateTimeFormat('en-IN', { day: 'numeric', month: 'short',
 /** "2026-12-12" as "12 Dec 2026", read as a calendar day with no time zone. */
 const showDate = (iso: string) => shown.format(new Date(`${iso}T00:00:00Z`));
 
-/** Today, or a day after it, as the browser's date field writes it. */
-function isoDay(offset = 0): string {
+/** Today on the guest's clock, as "2026-12-21". */
+function isoDay(): string {
   const day = new Date();
-  day.setDate(day.getDate() + offset);
   return `${day.getFullYear()}-${String(day.getMonth() + 1).padStart(2, '0')}-${String(day.getDate()).padStart(2, '0')}`;
 }
-const nextDay = (iso: string) => {
-  const day = new Date(`${iso}T00:00:00Z`);
-  day.setUTCDate(day.getUTCDate() + 1);
-  return day.toISOString().slice(0, 10);
-};
 
 /**
- * The booking enquiry, on the browser's own fields: native date pickers on
- * phones. It opens WhatsApp with the enquiry written out, and sends a copy to
+ * The booking enquiry: the browser's own fields, and one calendar for the
+ * stay's dates (StayDates). It opens WhatsApp with the enquiry written out, and sends a copy to
  * the booking desk (src/lib/booking.ts). The WhatsApp message itself goes only
  * when the guest presses send there, so the form never claims it was sent.
  */
@@ -45,6 +40,8 @@ export function BookingForm({ initialRoom }: BookingFormProps) {
   const [opened, setOpened] = useState<string | null>(null);
   const [errors, setErrors] = useState<Errors>({});
   const [checkIn, setCheckIn] = useState('');
+  const [checkOut, setCheckOut] = useState('');
+  const formRef = useRef<HTMLFormElement>(null);
   /** After the first send, every change re-checks the form so fixed fields clear at once. */
   const [tried, setTried] = useState(false);
 
@@ -79,7 +76,9 @@ export function BookingForm({ initialRoom }: BookingFormProps) {
     setOpened(null);
     const first = Object.keys(found)[0];
     if (first) {
-      form.querySelector<HTMLElement>(`[name="${first}"]`)?.focus();
+      // The dates live in hidden fields; their calendar button takes the focus.
+      const dates = first === 'checkIn' || first === 'checkOut';
+      form.querySelector<HTMLElement>(dates ? `#${CSS.escape(`${id}-dates`)}` : `[name="${first}"]`)?.focus();
       return;
     }
 
@@ -100,6 +99,17 @@ export function BookingForm({ initialRoom }: BookingFormProps) {
     else window.open(href, '_blank', 'noopener');
     setOpened(href);
   };
+
+  // The calendar sets the dates without a change event, so re-check them here.
+  useEffect(() => {
+    const form = formRef.current;
+    if (!form || (!checkIn && !checkOut)) return;
+    const found = validate(new FormData(form));
+    setErrors((current) =>
+      tried ? found : { ...current, checkIn: current.checkIn && found.checkIn, checkOut: current.checkOut && found.checkOut },
+    );
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [checkIn, checkOut]);
 
   /**
    * Before the first send, a field is checked when the guest leaves it with
@@ -137,6 +147,7 @@ export function BookingForm({ initialRoom }: BookingFormProps) {
 
   return (
     <form
+      ref={formRef}
       name="booking"
       onSubmit={onSubmit}
       onChange={(event) => recheck(event, false)}
@@ -150,20 +161,26 @@ export function BookingForm({ initialRoom }: BookingFormProps) {
         <input {...props} className="input" name="phone" type="tel" inputMode="tel" autoComplete="tel" maxLength={20} required />
       ))}
       <div className="grid grid-cols-1 gap-x-col sm:grid-cols-2">
-        {field('checkIn', 'Check in', (props) => (
-          <input
-            {...props}
-            className="input"
-            name="checkIn"
-            type="date"
+        <div className="field sm:col-span-2">
+          <label htmlFor={`${id}-dates`}>Dates</label>
+          <StayDates
+            id={`${id}-dates`}
+            checkIn={checkIn}
+            checkOut={checkOut}
             min={isoDay()}
-            required
-            onChange={(event) => setCheckIn(event.target.value)}
+            invalid={{ checkIn: Boolean(errors.checkIn), checkOut: Boolean(errors.checkOut) }}
+            describedBy={errors.checkIn || errors.checkOut ? `${id}-dates-error` : undefined}
+            onChange={(arrive, leave) => {
+              setCheckIn(arrive);
+              setCheckOut(leave);
+            }}
           />
-        ))}
-        {field('checkOut', 'Check out', (props) => (
-          <input {...props} className="input" name="checkOut" type="date" min={checkIn ? nextDay(checkIn) : isoDay(1)} required />
-        ))}
+          <input type="hidden" name="checkIn" value={checkIn} />
+          <input type="hidden" name="checkOut" value={checkOut} />
+          <p id={`${id}-dates-error`} className="field__error">
+            {errors.checkIn ?? errors.checkOut}
+          </p>
+        </div>
         {field('room', 'Room', (props) => (
           <select {...props} className="input" name="room" defaultValue={preselected} key={preselected}>
             {bookable.map((room) => (
