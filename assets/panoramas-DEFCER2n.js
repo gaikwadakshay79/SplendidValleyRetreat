@@ -1,0 +1,1 @@
+var e={$comment:`The 360° views. Empty the list to hide the viewer.`,panoramas:[{id:`svr`,title:`Splendid Valley Retreat`,alt:`Five 360° aerial views of the retreat: the A-frame cottages, the café and gardens, the poolside lawn, the treehouse, and the hilltop with the valley around`,tour:{path:`/tours/svr`},placeholder:!1}]}.panoramas;export{e as panoramas};

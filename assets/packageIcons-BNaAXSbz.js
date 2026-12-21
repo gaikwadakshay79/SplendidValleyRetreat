@@ -1,0 +1,1 @@
+var e={drink:`welcome-drink`,tea:`tea`,grill:`barbecue`,dinner:`thali`,breakfast:`breakfast`};export{e as t};
