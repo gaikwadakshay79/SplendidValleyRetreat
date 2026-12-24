@@ -1,0 +1,29 @@
+{
+  "$comment": "Everything that changes from one festival to the next. Edit, then run: npm run flyers",
+  "slug": "new-year-2027",
+  "festival": "New Year’s Eve",
+  "greeting": "Happy New Year",
+  "party": "New Year Party",
+  "big": "2027",
+  "last": "2026",
+  "date": "31 December",
+  "dateShort": "31 Dec 2026",
+  "dateLong": "Thursday 31 December 2026",
+  "price": "₹1,499",
+  "note": "*Price and inclusions vary with the stay and package you choose.",
+  "phone": "+91 75882 87879",
+  "place": "Splendid Valley Retreat, Panshet",
+  "lastLine": "60 min from Pune | svrpanshet.com",
+  "offerings": [
+    { "icon": "music", "label": "DJ night" },
+    { "icon": "bonfire", "label": "Bonfire" },
+    { "icon": "fireworks", "label": "Fireworks" },
+    { "icon": "cake", "label": "Midnight cake cutting" },
+    { "icon": "thali", "label": "Biryani dinner, veg or non-veg" },
+    { "icon": "welcome-drink", "label": "Welcome drink" },
+    { "icon": "tea", "label": "Evening tea and snacks" },
+    { "icon": "breakfast", "label": "Breakfast on 1 January" },
+    { "icon": "bar", "label": "Bring your own drinks" },
+    { "icon": "clock", "label": "Late check-out" }
+  ]
+}

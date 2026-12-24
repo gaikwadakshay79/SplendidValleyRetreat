@@ -1,0 +1,32 @@
+{
+  "name": "svr-flyers",
+  "private": true,
+  "description": "Festival flyers for Splendid Valley Retreat. Separate from the website build.",
+  "scripts": {
+    "flyers": "node render.js",
+    "art": "node art/render.js"
+  },
+  "dependencies": {
+    "@fontsource-variable/anek-latin": "^5.3.1",
+    "@fontsource/alfa-slab-one": "^5.3.1",
+    "@fontsource/anton": "^5.3.1",
+    "@fontsource/audiowide": "^5.3.1",
+    "@fontsource/bangers": "^5.3.1",
+    "@fontsource/bebas-neue": "^5.3.1",
+    "@fontsource/caveat": "^5.3.1",
+    "@fontsource/lilita-one": "^5.3.1",
+    "@fontsource/limelight": "^5.3.1",
+    "@fontsource/mr-dafoe": "^5.3.1",
+    "@fontsource/pacifico": "^5.3.1",
+    "@fontsource/playfair-display": "^5.3.1",
+    "@fontsource/press-start-2p": "^5.3.1",
+    "@fontsource/righteous": "^5.3.1",
+    "@fontsource/rozha-one": "^5.3.1",
+    "@fontsource/shrikhand": "^5.3.1",
+    "@fontsource/tilt-neon": "^5.3.1",
+    "@fontsource/titan-one": "^5.3.1",
+    "@fontsource/unifrakturcook": "^5.3.1",
+    "opentype.js": "^2.0.2",
+    "three": "^0.188.0"
+  }
+}
