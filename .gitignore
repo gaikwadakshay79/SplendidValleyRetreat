@@ -1,0 +1,42 @@
+node_modules/
+dist/
+build/
+coverage/
+.vite/
+.cache/
+*.local
+
+.env
+.env.*
+!.env.example
+
+.DS_Store
+Thumbs.db
+
+.idea/
+.vscode/*
+!.vscode/extensions.json
+
+*.log
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+
+*.tsbuildinfo
+
+# tool scratch output
+.taste-skill/
+shots/
+
+# Hallmark tool output
+.hallmark/shots/
+.hallmark/scaffold/
+
+# 360° stitching work files
+stitch-work/
+
+# Agent skills: restored from skills-lock.json by scripts/claude-session-setup.sh
+.agents/
+.claude/skills/*
+!.claude/skills/graphify/
+graphify-out/
