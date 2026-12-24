@@ -1,29 +1,34 @@
 # Splendid Valley Retreat brochure
 
-A seven-page square brochure (210 mm × 210 mm) in the site's own colours and fonts.
+An eight-page square brochure (210 mm × 210 mm) in the website's colours, font and drawings.
 
 - `index.html` opens in any browser; once deployed it is at `/brochure/`.
 - `Splendid-Valley-Retreat-Brochure.pdf` is for phones and WhatsApp: one picture a page, links kept, opens at once.
 - `Splendid-Valley-Retreat-Brochure-print.pdf` is the vector PDF for a print shop.
-- `pages/page-1.jpg` … `page-7.jpg` are the pages as images, for WhatsApp or Instagram.
+- `pages/page-1.jpg` … `page-8.jpg` are the pages as images, for WhatsApp or Instagram.
 
 ## Editing
 
 Edit `brochure.src.html` (not `index.html`), then rebuild:
 
 ```bash
-pip install qrcode fonttools brotli pikepdf
-python3 brochure/tools/fonts.py                       # static fonts (needs @fontsource/cormorant in /tmp/pkgs/fs)
-mkdir -p /tmp/pkgs && cd /tmp/pkgs && npm pack lucide-static simple-icons \
-  && for f in *.tgz; do mkdir -p "${f%.tgz}" && tar xzf "$f" -C "${f%.tgz}"; done && cd -
-python3 brochure/tools/build.py --icons /tmp/pkgs      # inlines icons and QR codes into index.html
-node brochure/tools/export-pdf.mjs                     # both PDFs and the page images (needs Playwright, Pillow, pikepdf)
+pip install qrcode fonttools brotli pikepdf pillow
+python brochure/tools/build.py           # drawings, doodles and QR codes into index.html
+node brochure/tools/export-pdf.mjs       # both PDFs and the page images (needs playwright-core and Chrome)
+python brochure/tools/fonts.py           # only to cut the fonts again
 ```
 
-Facts come from `src/data/*.ts` on `main` (rooms, food package, terms, contacts).
-Prices, check-in (3 PM) and the drive (about 38 km, 1 hour) come from the owner, December 2026.
-Meal times, the Khadakwasla driving tip, photo ID and quiet hours come from the
-reference design and are not on the website yet: check them with the retreat.
+`art/` holds the website's own drawings: its icons, the room drawings from
+`RoomSketch.tsx` and `retreat-doodles.svg`.
+
+The doodles along the bottom of the cover are drawn by the script at the end of the page, clear of the words and the edge.
+
+Text is never smaller than 17 px on the 794 px page, so a page picture stays readable on a phone.
+
+Room rates, room descriptions and contacts match the website (`content/*.json` on `main`).
+Check-in is 3 pm here, from the owner on 11 December 2026; the website still says 1 pm.
+Child prices, barbecue on request, the 38 km drive, meal times, photo ID and quiet hours
+come from the first brochure and are not on the website: check them with the retreat.
 
 The PDF is kept light for phones: photos are at most 1600 px, fonts are static
 TrueType (variable fonts print as slow Type 3 fonts on Android), and the file is
