@@ -19,6 +19,7 @@
     { "icon": "music", "label": "DJ night" },
     { "icon": "microphone", "label": "Live music" },
     { "icon": "bonfire", "label": "Bonfire" },
+    { "icon": "stargazing", "label": "Stargazing" },
     { "icon": "games-room", "label": "Fun games" },
     { "icon": "badminton", "label": "Activities" },
     { "icon": "tea", "label": "High tea" },
