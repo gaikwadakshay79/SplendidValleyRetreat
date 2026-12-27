@@ -2,7 +2,7 @@
 // headlines that belong to one idea ("NOW BOARDING", "First sunrise of") are written in its block.
 // page(background, text colour, content) makes a 1080 x 1350 flyer; text is placed by its "top" in px.
 // The footer starts at 1172, so keep everything else above about 1162.
-const { E, W, H, LOGO, PHOTOS, ART, R, page, svg, burst, conf, beams, ray, off, list, price, note, foot, logo } = require('./lib');
+const { E, W, H, LOGO, PHOTOS, ART, R, page, svg, conf, beams, ray, off, list, price, note, foot, logo } = require('./lib');
 const designs = {};
 
 // 1. black and gold glam
@@ -85,10 +85,7 @@ const designs = {};
     '#fff',
     svg(
       st +
-        burst(105, 330, 125, ['#ff7ad1', '#ffd23f'], 46) +
-        burst(965, 200, 160, ['#5ee7ff', '#fff'], 52) +
-        burst(95, 610, 85, ['#ffd23f', '#ff9f1c'], 38) +
-        burst(1000, 600, 100, ['#ff7ad1', '#fff'], 44) +
+        conf(W, H, 110, 20, 650, (x, y) => Math.hypot(x - cx, y - cy) < Rr + 50 || (x < 230 && y < 170)) +
         `<circle cx="${cx}" cy="${cy}" r="${Rr + 60}" fill="#ffd97a" opacity=".22" style="filter:blur(28px)"/><circle cx="${cx}" cy="${cy}" r="${Rr}" fill="#101c66" stroke="#f0bf55" stroke-width="18"/><circle cx="${cx}" cy="${cy}" r="${Rr - 14}" fill="none" stroke="#fff1c4" stroke-width="3"/>${tk}${hand(-6, 225, 10)}${hand(-0.5, 150, 15)}<circle cx="${cx}" cy="${cy}" r="22" fill="#f0bf55"/>`,
     ) +
       logo(32, 28, 170) +
@@ -97,7 +94,7 @@ const designs = {};
       price({ st: 'top:820px', s: 108, ff: 'Roz', c: '#fff' }) +
       note(934, '#dfe5ff') +
       off({ y: 976, ic: 42, f: 24, gap: 8, c: ['#ffd84f'] }) +
-      foot('#ffd84f', '#0a1550', 46),
+      foot('#ffd84f', '#0a1550'),
   );
 }
 
@@ -120,7 +117,7 @@ const designs = {};
       price({ st: 'top:798px', s: 108, ff: 'Shr', c: '#e4572e' }) +
       note(914, '#5b3a2e') +
       off({ y: 952, ic: 54, f: 24, gap: 8, disc: 1, ink: '#fff6e0', c: ['#e4572e', '#2a9d8f', '#d9820b', '#264653', '#c43c5e'] }) +
-      foot('#264653', '#fdf0d5', 42),
+      foot('#264653', '#fdf0d5'),
   );
 }
 
@@ -160,8 +157,6 @@ const designs = {};
     '#fff',
     svg(
       st +
-        burst(140, 150, 115, ['#ffd23f', '#fff'], 42) +
-        burst(945, 150, 125, ['#7df0ff', '#fff'], 44) +
         hill(560, 46, '#6d2a7d', 0.4) +
         hill(625, 38, '#4a2070', 2.2) +
         cot(160, 728, 78) +
@@ -186,7 +181,7 @@ const designs = {};
       price({ st: 'top:837px', s: 98, ff: 'Tit', c: '#ffd23f' }) +
       note(943, '#eadcff') +
       off({ y: 979, ic: 42, f: 24, gap: 7, c: ['#ffd23f', '#ff9bbd', '#7df0ff'] }) +
-      foot('#ff6f61', '#26124a', 44),
+      foot('#ff6f61', '#26124a'),
   );
 }
 
@@ -202,7 +197,7 @@ const designs = {};
       price({ st: 'top:798px', s: 116, ff: 'Lil', c: '#e0247f' }) +
       note(918, '#7a2a5e') +
       off({ y: 960, ic: 52, f: 24, gap: 7, disc: 1, ink: '#fff', c: ['#e0247f', '#f07a13', '#7a4dff', '#0fa3bd', '#d9428f'] }) +
-      foot('#4a0d3b', '#ffe5b8', 42),
+      foot('#4a0d3b', '#ffe5b8'),
   );
 }
 
@@ -275,22 +270,22 @@ const designs = {};
     '#12305c',
     '#12305c',
     `<img class=a src=${PHOTOS}/dusk-deck.jpg style="height:760px;left:-245px;top:0;filter:saturate(1.35) brightness(1.15)"><div class=a style="left:0;right:0;top:0;height:770px;background:linear-gradient(180deg,#12305ca0 0,#12305c00 45%,#12305c 100%)"></div>` +
-      svg(burst(140, 150, 120, ['#ffd23f', '#fff'], 44) + burst(950, 150, 130, ['#7df0ff', '#fff'], 46)) +
+      svg(conf(W, H, 60, 10, 300, (x, y) => (x > 410 && x < 670) || (y > 170 && x > 90 && x < 990))) +
       logo(460, 20, 160, '#12305c') +
       `<div class=t style="top:174px;font:400 118px/1 Ant;color:#fff;text-shadow:0 6px 24px #0b1f3f">NOW BOARDING: ${E.big}</div>` +
-      `<div class=a style="left:48px;top:322px;width:984px;height:820px;background:#fffaf0;border-radius:34px;box-shadow:0 24px 50px #0008;overflow:hidden"><div class=a style="left:0;right:0;top:0;height:78px;background:#ff5a4f;color:#fff;font-size:34px;font-weight:750;line-height:84px;padding:0 44px">Boarding pass<span style="float:right">${E.festival}</span></div></div>` +
+      `<div class=a style="left:48px;top:322px;width:984px;height:792px;background:#fffaf0;border-radius:34px;box-shadow:0 24px 50px #0008;overflow:hidden"><div class=a style="left:0;right:0;top:0;height:78px;background:#ff5a4f;color:#fff;font-size:34px;font-weight:750;line-height:84px;padding:0 44px">Boarding pass<span style="float:right">${E.festival}</span></div></div>` +
       `<div class=a style="left:92px;top:430px;font:400 158px/1 Ant">${E.last}</div><div class=a style="right:92px;top:430px;font:400 158px/1 Ant;color:#ff5a4f">${E.big}</div>` +
       svg(
-        `<path d="M408 566H652" stroke="#12305c" stroke-width="6" stroke-dasharray="4 16" stroke-linecap="round"/><g transform="translate(530 566) rotate(90) scale(3.700)"><path d="M0-14c1.600 0 2.600 2.400 2.600 5v5.500l12 7.500v3l-12-3.600v7l3.600 2.800v2.200L0 13.800l-6.200 1.600v-2.200l3.600-2.800v-7l-12 3.600v-3l12-7.500V-9c0-2.600 1-5 2.600-5z" fill="#ff5a4f"/></g><circle cx="48" cy="786" r="26" fill="#12305c"/><circle cx="1032" cy="786" r="26" fill="#12305c"/><path d="M92 786H988" stroke="#b9c6d8" stroke-width="5" stroke-dasharray="2 15" stroke-linecap="round"/>${bars(700, 1094, 290, 62)}`,
+        `<path d="M408 566H652" stroke="#12305c" stroke-width="6" stroke-dasharray="4 16" stroke-linecap="round"/><g transform="translate(530 566) rotate(90) scale(3.700)"><path d="M0-14c1.600 0 2.600 2.400 2.600 5v5.500l12 7.500v3l-12-3.600v7l3.600 2.800v2.200L0 13.800l-6.200 1.600v-2.200l3.600-2.800v-7l-12 3.600v-3l12-7.500V-9c0-2.600 1-5 2.600-5z" fill="#ff5a4f"/></g><circle cx="48" cy="786" r="26" fill="#12305c"/><circle cx="1032" cy="786" r="26" fill="#12305c"/><path d="M92 786H988" stroke="#b9c6d8" stroke-width="5" stroke-dasharray="2 15" stroke-linecap="round"/>${bars(700, 1072, 290, 62)}`,
         'top:-50px',
       ) +
       lab(92, 622, 'Date', E.dateShort) +
       lab(376, 622, 'Boarding', 'From 1 pm') +
       lab(640, 622, 'Destination', 'Panshet hills') +
-      list({ x: 92, y: 772, w: 900, ic: 38, f: 28, gap: 12, c: '#ff5a4f' }) +
-      price({ cls: 'a', st: 'left:92px;top:1036px;white-space:nowrap', s: 78, ff: 'Ant', c: '#ff5a4f' }) +
-      note(1160, '#e6eefb') +
-      foot('#ff5a4f', '#fff', 44),
+      list({ x: 92, y: 772, w: 900, ic: 32, f: 27, gap: 8, c: '#ff5a4f' }) +
+      price({ cls: 'a', st: 'left:92px;top:1014px;white-space:nowrap', s: 78, ff: 'Ant', c: '#ff5a4f' }) +
+      note(1129, '#e6eefb') +
+      foot('#ff5a4f', '#fff'),
   );
 }
 
@@ -299,8 +294,8 @@ const designs = {};
   const rows = [
     ['DJ NIGHT', '#ff3d2e', '#ffe14d'],
     ['BONFIRE', '#ffe14d', '#ff3d2e'],
-    ['FIREWORKS', '#5b2bff', '#8dffcf'],
-    ['BIRYANI', '#0fd19a', '#12124a'],
+    ['STARGAZING', '#5b2bff', '#8dffcf'],
+    ['LIVE MUSIC', '#0fd19a', '#12124a'],
   ];
   const hh = 137;
   designs['09-big-words'] = page(
@@ -318,8 +313,8 @@ const designs = {};
       price({ cls: 'a', st: 'left:48px;top:820px;white-space:nowrap', s: 136, ff: 'Ant', c: '#ffe14d' }) +
       `<div class=a style="right:48px;top:826px;font:400 128px/1 Ant;color:#ff5fc4">${E.big}</div>` +
       `<div class=a style="left:50px;top:968px;font-size:26px;font-weight:500;line-height:1">${E.note}</div>` +
-      list({ x: 50, y: 1014, w: 980, cols: 'auto auto auto', ic: 34, f: 24.5, gap: 9, c: '#8dffcf' }) +
-      foot('#ffe14d', '#12124a', 46),
+      list({ x: 50, y: 1014, w: 980, cols: 'auto auto auto', ic: 30, f: 24.5, gap: 6, c: '#8dffcf' }) +
+      foot('#ffe14d', '#12124a'),
   );
 }
 
@@ -349,23 +344,23 @@ const designs = {};
       price({ st: 'top:831px', s: 104, ff: 'Rig', c: '#ffe14d' }) +
       note(941, '#d8d3e8') +
       off({ y: 979, ic: 42, f: 24, gap: 7, c: ['#00e0d3', '#ff6fa5', '#ffe14d', '#b98bff'] }) +
-      foot('linear-gradient(90deg,#00d1c7,#a22bff 60%,#ff2f7d)', '#fff', 44),
+      foot('linear-gradient(90deg,#00d1c7,#a22bff 60%,#ff2f7d)', '#fff'),
   );
 }
 const ground = (d, c) => `<path d="${d}" fill="${c}"/>`;
-// 11. cheers, emerald
+// 11. two cups of chai, emerald
 {
-  const glass = (rot, x, y, f) =>
-    `<g transform="translate(${x} ${y}) rotate(${rot}) scale(${f} 1)"><path d="M-78-190h156c6 120-22 190-78 190s-84-70-78-190z" fill="#ffffff2e" stroke="#fff6dc" stroke-width="7"/><path d="M-76-122q38-22 76 0t76 0c-6 74-32 112-76 112s-70-38-76-112z" fill="#ffc23d"/><path d="M0 0v128M-58 132h116" stroke="#fff6dc" stroke-width="9" stroke-linecap="round"/><circle cx="-24" cy="-70" r="8" fill="#fff" opacity=".8"/><circle cx="16" cy="-46" r="6" fill="#fff" opacity=".8"/><circle cx="26" cy="-88" r="7" fill="#fff" opacity=".8"/><path d="M-54-172q-2 52 8 90" stroke="#fff" stroke-width="7" stroke-linecap="round" fill="none" opacity=".7"/></g>`;
+  const cup = (x, y, flip, c) =>
+    `<g transform="translate(${x} ${y}) scale(${flip} 1)"><ellipse cx="0" cy="104" rx="150" ry="24" fill="#fff6dc"/><ellipse cx="0" cy="99" rx="104" ry="13" fill="#d9cfae"/><path d="M-96-38c-66-14-84 74-8 82" fill="none" stroke="${c}" stroke-width="20" stroke-linecap="round"/><path d="M-106-62h212c2 104-34 160-106 160s-108-56-106-160z" fill="${c}"/><path d="M58 62c22-20 32-52 34-94" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" opacity=".5"/><ellipse cx="0" cy="-62" rx="106" ry="25" fill="#fff6dc"/><ellipse cx="0" cy="-59" rx="92" ry="18" fill="#a85a24"/>${[-36, 0, 36].map(q => `<path d="M${q}-96c-20-20 18-34 0-60" fill="none" stroke="#fff6dc" stroke-width="8" stroke-linecap="round" opacity=".75"/>`).join('')}</g>`;
   const star4 = (x, y, s, c) =>
     `<path d="M${x} ${y - s}Q${x} ${y} ${x + s} ${y}Q${x} ${y} ${x} ${y + s}Q${x} ${y} ${x - s} ${y}Q${x} ${y} ${x} ${y - s}z" fill="${c}"/>`;
-  designs['11-cheers'] = page(
+  designs['11-chai-hello'] = page(
     '#0c4b3c',
     '#fff6dc',
     svg(
-      `<circle cx="400" cy="600" r="175" fill="#e8553d"/><circle cx="680" cy="600" r="175" fill="#f39a2d"/>` +
-        glass(16, 412, 620, 1) +
-        glass(-16, 668, 620, -1) +
+      `<circle cx="540" cy="600" r="172" fill="#0f6550"/>` +
+        cup(372, 636, 1, '#e8553d') +
+        cup(708, 636, -1, '#f39a2d') +
         [
           [120, 130, 44, '#f39a2d'],
           [970, 150, 52, '#ffc23d'],
@@ -373,20 +368,17 @@ const ground = (d, c) => `<path d="${d}" fill="${c}"/>`;
           [1000, 520, 40, '#e8553d'],
           [180, 690, 26, '#fff6dc'],
           [905, 705, 28, '#fff6dc'],
-          [540, 412, 38, '#fff6dc'],
-          [480, 428, 18, '#ffc23d'],
-          [604, 430, 20, '#ffc23d'],
         ]
           .map(a => star4(...a))
           .join('') +
         conf(W, H, 70, 430, 760, (x, y) => x > 190 && x < 890),
     ) +
       logo(440, 26, 200) +
-      `<div class=t style="top:176px;font:400 122px/1 Roz">Cheers to</div><div class=t style="top:278px;font:400 146px/1 Roz;color:#ffc23d">${E.big}</div>` +
+      `<div class=t style="top:176px;font:400 112px/1 Roz">A warm hello to</div><div class=t style="top:278px;font:400 146px/1 Roz;color:#ffc23d">${E.big}</div>` +
       `<div class=t style="top:778px;font-size:36px;font-weight:700">${E.festival} stay, ${E.date}</div>` +
       price({ st: 'top:820px', s: 108, ff: 'Roz', c: '#ffc23d' }) +
       note(932, '#d5ead9') +
-      off({ y: 972, ic: 46, f: 24, gap: 8, c: ['#ffc23d', '#ff8f6b', '#fff6dc'] }) +
+      off({ y: 972, ic: 44, f: 24, gap: 8, c: ['#ffc23d', '#ff8f6b', '#fff6dc'] }) +
       foot('#ffc23d', '#0c3a2f'),
   );
 }
@@ -416,7 +408,7 @@ const ground = (d, c) => `<path d="${d}" fill="${c}"/>`;
       `<div class=t style="top:774px;font-size:36px;font-weight:700">Bookings open. Stay the night in the hills.</div>` +
       price({ st: 'top:818px', s: 108, ff: 'Ant', c: '#ffd84f' }) +
       note(934, '#f3d3cf') +
-      off({ y: 974, ic: 46, f: 24, gap: 7, c: ['#ffd84f'] }) +
+      off({ y: 974, ic: 44, f: 24, gap: 7, c: ['#ffd84f'] }) +
       foot('#ffd84f', '#3a0610'),
   );
 }
@@ -468,7 +460,7 @@ const ground = (d, c) => `<path d="${d}" fill="${c}"/>`;
       `<div class=t style="top:762px;font-size:38px;font-weight:700">${E.festival} stay, ${E.date}</div>` +
       price({ st: 'top:812px', s: 112, ff: 'Roz', c: '#ffd23f' }) +
       note(930, '#ffdcec') +
-      off({ y: 970, ic: 50, f: 24, gap: 6, disc: 1, ink: '#4a0540', c: ['#ffd23f', '#ff9a3d', '#ff8fbd', '#fff1c9', '#8fe3c0'] }) +
+      off({ y: 970, ic: 48, f: 24, gap: 5, disc: 1, ink: '#4a0540', c: ['#ffd23f', '#ff9a3d', '#ff8fbd', '#fff1c9', '#8fe3c0'] }) +
       foot('#ff7a1a', '#2d0326'),
   );
 }
@@ -492,7 +484,7 @@ const ground = (d, c) => `<path d="${d}" fill="${c}"/>`;
       bub(172, 'left', '31st ka kya plan hai?', '#fff', '#0c2f38', '7:58 pm') +
       bub(272, 'left', 'Har saal ghar pe nahi yaar', '#fff', '#0c2f38', '7:59 pm') +
       bub(378, 'right', 'SVR Panshet chalte hain!', '#ffc83d', '#0c2f38', '8:01 pm') +
-      bub(478, 'right', 'DJ, bonfire, biryani, fireworks', '#ffc83d', '#0c2f38', '8:01 pm') +
+      bub(478, 'right', 'DJ, live music, stargazing!', '#ffc83d', '#0c2f38', '8:01 pm') +
       bub(584, 'left', 'Done! Book kar abhi', '#fff', '#0c2f38', '8:02 pm') +
       `<div class=t style="top:694px;font-size:32px;font-weight:700;color:#0b6e75">${E.festival} stay, ${E.date}</div>` +
       price({ st: 'top:778px;color:#fff', s: 128, ff: 'Tit', c: '#ffc83d' }) +
@@ -502,27 +494,40 @@ const ground = (d, c) => `<path d="${d}" fill="${c}"/>`;
   );
 }
 
-// 15. sky full of fireworks
+// 15. night sky for stargazing
 {
-  const big = (x, y, r, c) =>
-    `<circle cx="${x}" cy="${y}" r="${r * 0.8}" fill="${c[0]}" opacity=".3" style="filter:blur(${r * 0.28}px)"/>` +
-    burst(x, y, r, c, 72) +
-    burst(x, y, r * 0.6, c, 48) +
-    burst(x, y, r * 0.3, ['#fff', c[1]], 26);
+  let stars = '';
+  for (let i = 0; i < 420; i++) {
+    // every second star falls near a diagonal band, which reads as the Milky Way
+    const x = R() * W;
+    const y = i % 2 ? 640 - x * 0.55 + (R() + R() + R() - 1.5) * 190 : R() * 760;
+    stars += `<circle cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="${(0.9 + R() * 2.3).toFixed(1)}" fill="${['#fff', '#ffe9b0', '#bfe6ff'][i % 3]}" opacity="${(0.45 + R() * 0.55).toFixed(2)}"/>`;
+  }
+  const sparkle = (x, y, s, c) =>
+    `<path d="M${x} ${y - s}Q${x} ${y} ${x + s} ${y}Q${x} ${y} ${x} ${y + s}Q${x} ${y} ${x - s} ${y}Q${x} ${y} ${x} ${y - s}z" fill="${c}"/>`;
+  const shooting = (x, y, l) =>
+    `<path d="M${x} ${y}l${l} ${-l * 0.5}l${-l + 5} ${l * 0.5 + 7}z" fill="#fff" opacity=".75"/><circle cx="${x + 2}" cy="${y + 3}" r="6" fill="#fff"/>`;
   const hl = (y, a, c, ph) => {
     let d = `M0 ${H}`;
     for (let x = 0; x <= W; x += 20) d += `L${x} ${(y + Math.sin(x / 170 + ph) * a + Math.sin(x / 70 + ph) * a * 0.3).toFixed(1)}`;
     return ground(d + `L${W} ${H}Z`, c);
   };
-  designs['15-fireworks'] = page(
+  designs['15-starry-night'] = page(
     'linear-gradient(180deg,#07051f 0,#1c0f57 45%,#53208f 62%,#120a38 64%)',
     '#fff',
     svg(
-      big(230, 270, 250, ['#ff4fa0', '#ffc2dd']) +
-        big(830, 230, 270, ['#ffb52e', '#fff0b8']) +
-        big(540, 560, 235, ['#2fd3ff', '#c9f6ff']) +
-        big(100, 640, 150, ['#9d6bff', '#e2d2ff']) +
-        big(985, 620, 165, ['#4dee9a', '#d2ffe6']) +
+      `<g transform="rotate(-29 540 340)" style="filter:blur(46px)"><ellipse cx="540" cy="340" rx="720" ry="105" fill="#8a5cff" opacity=".55"/><ellipse cx="560" cy="345" rx="520" ry="46" fill="#ff9ed8" opacity=".45"/></g>${stars}<circle cx="940" cy="140" r="150" fill="#ffe9a8" opacity=".22" style="filter:blur(26px)"/><path d="M990 196a86 86 0 1 1-62-140a70 70 0 0 0 62 140z" fill="#ffeeb5"/>` +
+        shooting(90, 300, 210) +
+        shooting(868, 590, 170) +
+        [
+          [130, 150, 34, '#fff'],
+          [300, 90, 22, '#ffe14d'],
+          [985, 400, 30, '#bfe6ff'],
+          [95, 560, 28, '#ffe14d'],
+          [930, 660, 24, '#fff'],
+        ]
+          .map(a => sparkle(...a))
+          .join('') +
         hl(742, 26, '#1b0f4a', 0.5) +
         hl(790, 20, '#0b0728', 2),
     ) +
@@ -531,7 +536,7 @@ const ground = (d, c) => `<path d="${d}" fill="${c}"/>`;
       `<div class=t style="top:782px;font-size:36px;font-weight:700">Stay with us on ${E.festival}, ${E.date}</div>` +
       price({ st: 'top:826px', s: 104, ff: 'Lil', c: '#ffe14d' }) +
       note(934, '#dcd3ff') +
-      off({ y: 974, ic: 46, f: 24, gap: 7, c: ['#ff7db8', '#ffc65c', '#6fe0ff', '#b592ff', '#6ff0b0'] }) +
+      off({ y: 974, ic: 44, f: 24, gap: 7, c: ['#ff7db8', '#ffc65c', '#6fe0ff', '#b592ff', '#6ff0b0'] }) +
       foot('#ff4fa0', '#fff'),
   );
 }
@@ -545,12 +550,12 @@ const ground = (d, c) => `<path d="${d}" fill="${c}"/>`;
     `<div class=t style="top:24px;font:700 116px/1 Unf">The SVR Times</div><div class=a style="left:44px;right:44px;top:150px;border-top:5px solid ${ink};border-bottom:2px solid ${ink};padding:9px 4px 3px;font-size:24px;font-weight:600;display:flex;justify-content:space-between;line-height:1.1"><span>Panshet, Pune</span><span>${E.dateLong}</span><span>Party edition</span></div>` +
       `<div class=t style="top:206px;font:400 151px/1 Ant;letter-spacing:-.01em;transform:scaleX(.985)">${E.big} ARRIVES AT</div><div class=t style="top:372px;font:400 151px/1 Ant;color:#c8201c">MIDNIGHT!</div>` +
       `<div class=a style="left:44px;top:548px;width:560px;height:262px;background:url(${PHOTOS}/dusk-deck.jpg) 80% 60%/760px auto;filter:grayscale(1) contrast(1.35) brightness(1.15);border:3px solid ${ink}"></div>` +
-      `<div class=a style="left:632px;top:544px;width:404px"><div style="font:400 44px/1.04 Alf">Guests to dance, feast and stay over</div><div style="font-size:24.500px;line-height:1.24;font-weight:500;margin-top:14px">The countdown party is on in the hills at Splendid Valley Retreat, with a DJ, a bonfire and fireworks. ${E.festival} bookings are open.</div></div>` +
+      `<div class=a style="left:632px;top:544px;width:404px"><div style="font:400 44px/1.04 Alf">Guests to dance, feast and stay over</div><div style="font-size:24.500px;line-height:1.24;font-weight:500;margin-top:14px">The countdown party is on in the hills at Splendid Valley Retreat, with a DJ, live music and a bonfire. ${E.festival} bookings are open.</div></div>` +
       `<div class=a style="left:44px;right:44px;top:826px;height:106px;border:5px solid #c8201c;background:#fffaf0"></div>` +
       price({ st: 'top:836px', s: 96, ff: 'Alf', c: '#c8201c' }) +
       `<div class=a style="left:49px;top:831px;width:160px;height:96px;background:#1b1713"></div><img class=a src=${LOGO} style="left:64px;top:839px;width:122px">` +
       note(944, ink) +
-      off({ y: 982, ic: 44, f: 24, gap: 4, c: [ink] }) +
+      off({ y: 982, ic: 42, f: 24, gap: 4, c: [ink] }) +
       foot('#c8201c', '#fffaf0'),
   );
 }
@@ -588,7 +593,7 @@ const ground = (d, c) => `<path d="${d}" fill="${c}"/>`;
       `<div class=t style="top:780px;font-size:36px;font-weight:700">${E.festival} stay, ${E.date}</div>` +
       price({ st: 'top:828px', s: 98, ff: 'Beb', c: '#ffe14d' }).replace('font:400 98px', 'font:400 118px') +
       note(938, '#d6d0ff') +
-      off({ y: 976, ic: 46, f: 24, gap: 6, c: ['#5ff0ff', '#ff7fcb', '#ffe14d', '#8bea3f'] }) +
+      off({ y: 976, ic: 44, f: 24, gap: 6, c: ['#5ff0ff', '#ff7fcb', '#ffe14d', '#8bea3f'] }) +
       foot('#5ff0ff', '#120b3a'),
   );
 }
@@ -632,7 +637,7 @@ const ground = (d, c) => `<path d="${d}" fill="${c}"/>`;
       `<div class=t style="top:792px;color:#fff;font-size:36px;font-weight:700">Party on ${E.date}, wake up in the hills</div>` +
       price({ st: 'top:836px;color:#fff', s: 100, ff: 'Shr', c: '#ffd76a' }) +
       note(938, '#cfe9e6') +
-      off({ y: 976, ic: 46, f: 24, gap: 6, st: 'color:#fff', c: ['#ffd76a', '#ff9d7d', '#8fe0d4'] }) +
+      off({ y: 976, ic: 44, f: 24, gap: 6, st: 'color:#fff', c: ['#ffd76a', '#ff9d7d', '#8fe0d4'] }) +
       foot('#ff7d5a', '#0a3037'),
   );
 }
@@ -657,7 +662,7 @@ const ground = (d, c) => `<path d="${d}" fill="${c}"/>`;
       `<div class=t style="top:786px;font-size:36px;font-weight:700">Stay with us on ${E.date}</div>` +
       price({ st: 'top:830px', s: 106, ff: 'Ant', c: '#5cecff', fx: 'text-shadow:0 0 22px #1fa8ff' }) +
       note(940, '#f0cdf0') +
-      off({ y: 978, ic: 46, f: 24, gap: 6, c: ['#5cecff', '#ff7fd6', '#ffd95c'] }) +
+      off({ y: 978, ic: 44, f: 24, gap: 6, c: ['#5cecff', '#ff7fd6', '#ffd95c'] }) +
       foot('linear-gradient(90deg,#ff2f92,#a52bff)', '#fff'),
   );
 }
@@ -678,7 +683,7 @@ const ground = (d, c) => `<path d="${d}" fill="${c}"/>`;
       `<div class=a style="left:0;right:0;top:776px;bottom:0;background:#0e4a52"></div><div class=t style="top:794px;font-size:36px;font-weight:700">Stay with us on ${E.date}</div>` +
       price({ st: 'top:836px', s: 102, ff: 'Lil', c: '#ffd23f' }) +
       note(942, '#cdeaec') +
-      off({ y: 980, ic: 46, f: 24, gap: 5, c: ['#ffd23f', '#ff9d7d', '#8fe8e0'] }) +
+      off({ y: 980, ic: 44, f: 24, gap: 5, c: ['#ffd23f', '#ff9d7d', '#8fe8e0'] }) +
       foot('#ffd23f', '#0e3a40'),
   );
 }
