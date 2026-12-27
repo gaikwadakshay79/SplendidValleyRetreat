@@ -15,11 +15,15 @@
   "place": "Splendid Valley Retreat, Panshet",
   "lastLine": "60 min from Pune | svrpanshet.com",
   "offerings": [
+    { "icon": "tent", "label": "Tent stay" },
     { "icon": "music", "label": "DJ night" },
+    { "icon": "microphone", "label": "Live music" },
     { "icon": "bonfire", "label": "Bonfire" },
+    { "icon": "games-room", "label": "Fun games" },
+    { "icon": "badminton", "label": "Activities" },
+    { "icon": "tea", "label": "High tea" },
     { "icon": "cake", "label": "Midnight cake cutting" },
     { "icon": "thali", "label": "Biryani dinner, veg or non-veg" },
-    { "icon": "tea", "label": "High tea" },
     { "icon": "breakfast", "label": "Breakfast on 1 January" },
     { "icon": "clock", "label": "Late check-out" }
   ]

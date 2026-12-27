@@ -145,7 +145,7 @@ const wa = s =>
 
 // offerings as an icon grid: y, ic (icon px), f (font px), c (icon colours), disc (icons on coloured circles)
 // a short last row sits in the middle
-const off = (o, cols = o.cols || (OFF.length < 9 ? 4 : 5)) =>
+const off = (o, cols = o.cols || (OFF.length < 9 ? 4 : OFF.length < 11 ? 5 : 6)) =>
   `<div class=g style="left:${o.x ?? 28}px;width:${o.w ?? 1024}px;top:${o.y}px;justify-content:center;gap:${o.gap || 16}px 6px;${o.st || ''}">${OFF.map(
     ([s, t], i) => {
       const c = o.c[i % o.c.length];

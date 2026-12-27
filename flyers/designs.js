@@ -696,10 +696,10 @@ designs['21-disco-ball'] = page(
     price({ st: 'top:752px', s: 118, ff: 'Ant', c: '#ffe14d', fx: 'text-shadow:0 6px 0 #c4126f,0 12px 30px #1a0330' }) +
     note(888, '#fff') +
     off({
-      y: 934,
-      ic: 58,
-      f: 26,
-      gap: 10,
+      y: 940,
+      ic: 62,
+      f: 24,
+      gap: 24,
       disc: 1,
       c: ['#ff2f92', '#ff7a1a', '#ffc21a', '#ff4d6d', '#a855f7', '#22c3e6', '#ff9f1c', '#ffd23f', '#ec4899', '#38d39f'],
     }) +
