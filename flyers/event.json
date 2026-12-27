@@ -25,7 +25,6 @@
     { "icon": "tea", "label": "High tea" },
     { "icon": "thali", "label": "Dinner" },
     { "icon": "party-popper", "label": "Midnight celebration" },
-    { "icon": "cake", "label": "Midnight cake cutting" },
     { "icon": "breakfast", "label": "Breakfast" },
     { "icon": "clock", "label": "Late check-out" }
   ]
