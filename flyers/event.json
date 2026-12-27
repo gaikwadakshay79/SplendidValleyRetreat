@@ -23,8 +23,8 @@
     { "icon": "badminton", "label": "Activities" },
     { "icon": "tea", "label": "High tea" },
     { "icon": "cake", "label": "Midnight cake cutting" },
-    { "icon": "thali", "label": "Biryani dinner, veg or non-veg" },
-    { "icon": "breakfast", "label": "Breakfast on 1 January" },
+    { "icon": "thali", "label": "Dinner" },
+    { "icon": "breakfast", "label": "Breakfast" },
     { "icon": "clock", "label": "Late check-out" }
   ]
 }
