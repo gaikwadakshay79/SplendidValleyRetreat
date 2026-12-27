@@ -23,7 +23,6 @@
     { "icon": "welcome-drink", "label": "Welcome drink" },
     { "icon": "tea", "label": "Evening tea and snacks" },
     { "icon": "breakfast", "label": "Breakfast on 1 January" },
-    { "icon": "bar", "label": "Bring your own drinks" },
     { "icon": "clock", "label": "Late check-out" }
   ]
 }

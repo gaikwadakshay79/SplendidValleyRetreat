@@ -54,7 +54,7 @@ const fonts = [
   ),
 ].join('');
 
-const CSS = `<style>${fonts}*{box-sizing:border-box;margin:0;padding:0}body{font-family:Geo;font-weight:450;font-variant-numeric:lining-nums;position:relative;overflow:hidden}.a{position:absolute}.t{position:absolute;left:0;right:0;text-align:center;white-space:nowrap;line-height:1}.g{position:absolute;display:grid}.g i{display:block;margin:0 auto 6px}.g i svg{display:block}.g b{display:block;text-align:center;line-height:1.1;font-weight:600;text-wrap:balance}</style>`;
+const CSS = `<style>${fonts}*{box-sizing:border-box;margin:0;padding:0}body{font-family:Geo;font-weight:450;font-variant-numeric:lining-nums;position:relative;overflow:hidden}.a{position:absolute}.t{position:absolute;left:0;right:0;text-align:center;white-space:nowrap;line-height:1}.g{position:absolute;display:flex;flex-wrap:wrap}.g i{display:block;margin:0 auto 6px}.g i svg{display:block}.g b{display:block;text-align:center;line-height:1.1;font-weight:600;text-wrap:balance}</style>`;
 
 const page = (background, color, body) =>
   `<!doctype html><meta charset=utf8>${CSS}<body style="width:${W}px;height:${H}px;background:${background};color:${color}">${body}`;
@@ -144,11 +144,12 @@ const wa = s =>
   `<svg width=${s} height=${s} viewBox="0 0 24 24" fill=none stroke=currentColor stroke-width=1.7 stroke-linecap=round stroke-linejoin=round style="vertical-align:-.12em"><path d="M3.5 20.5l1.2-4.2a8.5 8.5 0 1 1 3.2 3.1z"/><path d="M9 8.2c-.4 3.4 3.4 7 6.6 6.8l.8-1.8-2.2-1.1-1 1c-1.200-.5-2-1.300-2.500-2.500l1-1-1-2.200z"/></svg>`;
 
 // offerings as an icon grid: y, ic (icon px), f (font px), c (icon colours), disc (icons on coloured circles)
-const off = o =>
-  `<div class=g style="left:${o.x ?? 28}px;width:${o.w ?? 1024}px;top:${o.y}px;grid-template-columns:repeat(${o.cols || 5},1fr);gap:${o.gap || 16}px 6px;${o.st || ''}">${OFF.map(
+// a short last row sits in the middle
+const off = (o, cols = o.cols || 5) =>
+  `<div class=g style="left:${o.x ?? 28}px;width:${o.w ?? 1024}px;top:${o.y}px;justify-content:center;gap:${o.gap || 16}px 6px;${o.st || ''}">${OFF.map(
     ([s, t], i) => {
       const c = o.c[i % o.c.length];
-      return `<div><i style="width:${o.ic}px;height:${o.ic}px;${o.disc ? `border-radius:50%;padding:${o.ic * 0.2}px;background:${c};color:${o.ink || '#1d0730'}` : `color:${c}`};${o.ist || ''}">${s}</i><b style="font-size:${o.f || 25}px">${t}</b></div>`;
+      return `<div style="width:calc((100% - ${(cols - 1) * 6}px) / ${cols})"><i style="width:${o.ic}px;height:${o.ic}px;${o.disc ? `border-radius:50%;padding:${o.ic * 0.2}px;background:${c};color:${o.ink || '#1d0730'}` : `color:${c}`};${o.ist || ''}">${s}</i><b style="font-size:${o.f || 25}px">${t}</b></div>`;
     },
   ).join('')}</div>`;
 
