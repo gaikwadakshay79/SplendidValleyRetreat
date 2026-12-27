@@ -11,7 +11,7 @@
   "dateLong": "Thursday 31 December 2026",
   "price": "₹1,499",
   "note": "*Price and inclusions vary with the stay and package you choose.",
-  "phone": "+91 75882 87879",
+  "phones": ["+91 75882 87879", "+91 83808 96471", "+91 84211 26437", "+91 97635 79869"],
   "place": "Splendid Valley Retreat, Panshet",
   "lastLine": "60 min from Pune | svrpanshet.com",
   "offerings": [

@@ -1,7 +1,7 @@
 // The flyers, one block each. Words shared by all of them come from event.json (E.festival, E.date, E.big ...);
 // headlines that belong to one idea ("NOW BOARDING", "First sunrise of") are written in its block.
 // page(background, text colour, content) makes a 1080 x 1350 flyer; text is placed by its "top" in px.
-// The footer starts at 1200, so keep everything else above about 1190.
+// The footer starts at 1172, so keep everything else above about 1162.
 const { E, W, H, LOGO, PHOTOS, ART, R, page, svg, burst, conf, beams, ray, off, list, price, note, foot, logo } = require('./lib');
 const designs = {};
 
@@ -696,10 +696,10 @@ designs['21-disco-ball'] = page(
     price({ st: 'top:752px', s: 118, ff: 'Ant', c: '#ffe14d', fx: 'text-shadow:0 6px 0 #c4126f,0 12px 30px #1a0330' }) +
     note(888, '#fff') +
     off({
-      y: 940,
+      y: 930,
       ic: 62,
       f: 24,
-      gap: 24,
+      gap: 12,
       disc: 1,
       c: ['#ff2f92', '#ff7a1a', '#ffc21a', '#ff4d6d', '#a855f7', '#22c3e6', '#ff9f1c', '#ffd23f', '#ec4899', '#38d39f'],
     }) +

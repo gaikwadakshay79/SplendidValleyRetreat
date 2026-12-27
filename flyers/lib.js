@@ -163,9 +163,9 @@ const price = o =>
 
 const note = (y, c, x = '') => `<div class=t style="top:${y}px;font-size:25px;font-weight:500;color:${c};${x}">${E.note}</div>`;
 
-// three-line footer: phone, place, last line
+// footer: phones (two in a row), place, last line
 const foot = (bg, c) =>
-  `<div class=a style="left:0;right:0;top:1200px;height:150px;background:${bg};color:${c};display:flex;flex-direction:column;justify-content:center;align-items:center;white-space:nowrap;line-height:1"><div style="font-size:62px;font-weight:800;letter-spacing:-.005em">${wa(56)} ${E.phone}</div><div style="font-size:35px;font-weight:700;margin-top:5px">${E.place}</div><div style="font-size:24px;font-weight:500;margin-top:5px">${E.lastLine.replace(' | ', ' &nbsp;|&nbsp; ')}</div></div>`;
+  `<div class=a style="left:0;right:0;top:1172px;height:178px;background:${bg};color:${c};display:flex;flex-direction:column;justify-content:center;align-items:center;white-space:nowrap;line-height:1"><div style="display:grid;grid-template-columns:auto auto;gap:4px 56px;font-size:46px;font-weight:800;letter-spacing:-.005em">${E.phones.map(p => `<span>${wa(42)} ${p}</span>`).join('')}</div><div style="font-size:32px;font-weight:700;margin-top:6px">${E.place}</div><div style="font-size:23px;font-weight:500;margin-top:4px">${E.lastLine.replace(' | ', ' &nbsp;|&nbsp; ')}</div></div>`;
 
 const logo = (x, y, w, badge) =>
   badge

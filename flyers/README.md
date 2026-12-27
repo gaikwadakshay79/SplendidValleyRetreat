@@ -90,7 +90,7 @@ An offering in `event.json` is an icon name and a label. Any file name in the si
 - No tent photo.
 - Bright and festive, never dull.
 - Strong, different fonts.
-- A footer in three lines of different sizes: phone largest, then the place, then distance and website.
+- A footer in clear levels: all four WhatsApp numbers largest, two in a row, then the place, then distance and website.
 - "onwards" and the * next to the price, with the note under it.
 - Many different designs, delivered together in one zip.
 
