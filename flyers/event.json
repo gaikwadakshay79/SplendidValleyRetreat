@@ -17,11 +17,9 @@
   "offerings": [
     { "icon": "music", "label": "DJ night" },
     { "icon": "bonfire", "label": "Bonfire" },
-    { "icon": "fireworks", "label": "Fireworks" },
     { "icon": "cake", "label": "Midnight cake cutting" },
     { "icon": "thali", "label": "Biryani dinner, veg or non-veg" },
-    { "icon": "welcome-drink", "label": "Welcome drink" },
-    { "icon": "tea", "label": "Evening tea and snacks" },
+    { "icon": "tea", "label": "High tea" },
     { "icon": "breakfast", "label": "Breakfast on 1 January" },
     { "icon": "clock", "label": "Late check-out" }
   ]

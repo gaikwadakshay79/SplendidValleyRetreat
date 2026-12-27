@@ -81,9 +81,9 @@ Google image results cannot be opened by Claude. Send a screenshot of the ones y
 
 ## Offerings to tick
 
-Used for New Year: DJ night, bonfire, fireworks, midnight cake cutting, limited biryani dinner (veg or non-veg), welcome drink, evening tea and snacks, breakfast, late check-out. Never put alcohol or "bring your own drinks" on a flyer, in words or pictures.
+Used for New Year: DJ night, bonfire, midnight cake cutting, limited biryani dinner (veg or non-veg), high tea, breakfast, late check-out. Never put alcohol or "bring your own drinks" on a flyer, in words or pictures.
 
-An offering in `event.json` is an icon name and a label. Any file name in the site's `icons/` folder works, for example `barbecue`, `pool`, `waterfall`, `games-room`, `big-screen`, `kids`, `parking`. The icon grid has five in a row, so 5 or 10 look best.
+An offering in `event.json` is an icon name and a label. Any file name in the site's `icons/` folder works, for example `barbecue`, `pool`, `waterfall`, `games-room`, `big-screen`, `kids`, `parking`. The icon grid has four in a row for up to 8 items, five for more.
 
 ## What Akshay asked for, so keep doing it
 

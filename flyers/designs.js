@@ -689,13 +689,7 @@ designs['21-disco-ball'] = page(
   '#fff',
   `<img class=a src=${PHOTOS}/dusk-deck.jpg style="height:800px;left:-150px;top:30px;filter:saturate(1.45) brightness(1.18) contrast(1.05)"><div class=a style="inset:0;background:linear-gradient(180deg,#3a0a6e 0,#7a1296 90px,#d61f9a80 366px,#ff3d7a10 510px,#2a084500 670px,#3b0a5e 824px,#24063f 100%)"></div>` +
     beams(W, H) +
-    svg(
-      burst(120, 80, 120, ['#ffd23f', '#fff3c4'], 44) +
-        burst(965, 70, 135, ['#5ee7ff', '#fff'], 46) +
-        burst(60, 570, 90, ['#ff8ad0', '#fff'], 36) +
-        burst(1015, 530, 100, ['#ffd23f', '#ff9f1c'], 38) +
-        conf(W, H, 150, 0, 890, (x, y) => (x > 300 && x < 780 && y < 160) || (y > 140 && x > 70 && x < 1010)),
-    ) +
+    svg(conf(W, H, 230, 0, 890, (x, y) => (x > 300 && x < 780 && y < 160) || (y > 140 && x > 70 && x < 1010))) +
     `<img class=a src=${LOGO} style="left:445px;width:190px;top:18px;filter:brightness(1.25) drop-shadow(0 0 3px #1a0330) drop-shadow(0 2px 14px #1a0330)"><img class=a src=${ART}/disco.png style="left:-6px;width:1092px;top:92px;filter:drop-shadow(0 18px 22px #1a0330b0)">` +
     `<div class=t style="top:516px;font:400 122px/1 Pac;color:#ffe14d;text-shadow:0 0 18px #ff2f92,0 0 46px #ff2f92,0 4px 0 #c4126f">${E.party}</div>` +
     `<div class=t style="top:668px"><span style="display:inline-block;transform:rotate(-1.5deg);background:#ffe14d;color:#2a0845;font-size:40px;font-weight:750;line-height:1;padding:15px 34px 10px;border-radius:8px;box-shadow:0 8px 20px #1a033080">Stay bookings open for ${E.date}</span></div>` +
@@ -703,8 +697,8 @@ designs['21-disco-ball'] = page(
     note(888, '#fff') +
     off({
       y: 934,
-      ic: 62,
-      f: 24,
+      ic: 58,
+      f: 26,
       gap: 10,
       disc: 1,
       c: ['#ff2f92', '#ff7a1a', '#ffc21a', '#ff4d6d', '#a855f7', '#22c3e6', '#ff9f1c', '#ffd23f', '#ec4899', '#38d39f'],
